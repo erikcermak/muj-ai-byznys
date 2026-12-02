@@ -111,7 +111,22 @@
      },
      {
       "emoji": "",
+      "prefix": "Co udělá AI",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co uděláš ty",
+      "required": true
+     },
+     {
+      "emoji": "",
       "prefix": "Jak získáš zákazníky a peníze",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Druh výdělku",
       "required": true
      },
      {
@@ -151,7 +166,12 @@
      {
       "emoji": "",
       "prefix": "Příklad",
-      "required": false
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "První peníze",
+      "required": true
      },
      {
       "emoji": "",
@@ -165,23 +185,32 @@
       "Co budeš dělat",
       "Ukázka hotové věci",
       "Čím to uděláš nejsnáz",
+      "Co udělá AI",
+      "Co uděláš ty",
       "Jak získáš zákazníky a peníze",
+      "Druh výdělku",
       "Proč se to k tobě hodí",
       "Za kolik to prodávají jiní",
       "Kdo to už dělá",
       "Na co pozor",
-      "Příklad"
+      "Příklad",
+      "První peníze"
      ],
      [
       "Skupina",
       "Co budeš dělat",
       "Ukázka hotové věci",
       "Čím to uděláš nejsnáz",
+      "Co udělá AI",
+      "Co uděláš ty",
       "Pro koho a s jakým problémem",
       "Jak získáš zákazníky a peníze",
+      "Druh výdělku",
       "Proč se to k tobě hodí",
       "Za kolik to prodávají jiní",
-      "Kdo to už dělá"
+      "Kdo to už dělá",
+      "Příklad",
+      "První peníze"
      ]
     ]
    }
@@ -776,6 +805,11 @@
      },
      {
       "emoji": "",
+      "prefix": "Hotová věc",
+      "required": true
+     },
+     {
+      "emoji": "",
       "prefix": "Ukázka hotové věci",
       "required": true
      },
@@ -787,6 +821,11 @@
      {
       "emoji": "",
       "prefix": "Hodnocení 4 částí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Dárek",
       "required": true
      },
      {
@@ -998,7 +1037,7 @@
      },
      {
       "emoji": "",
-      "prefix": "Zdarma",
+      "prefix": "Cena",
       "required": false
      },
      {
@@ -1013,12 +1052,12 @@
       "Co v něm první týden uděláš",
       "Pro kterou nabídku",
       "Co přesně se ti bez toho nepovede",
-      "Zdarma"
+      "Cena"
      ],
      [
       "Co to je",
       "K čemu ho použiješ",
-      "Zdarma"
+      "Cena"
      ]
     ]
    }
@@ -1044,6 +1083,16 @@
      {
       "emoji": "",
       "prefix": "Zatím ne",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Jak to vyrobím s AI",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Čas na 1 hotovou věc",
       "required": true
      }
     ]
@@ -1865,8 +1914,8 @@
    "cast": "K01-P20",
    "section": null,
    "per": "obor",
-   "min": 7,
-   "max": 7,
+   "min": 9,
+   "max": 9,
    "part": "Moje nabídky",
    "src": "K01-P20:body:38"
   },
@@ -1876,7 +1925,7 @@
    "section": null,
    "per": "odpoved",
    "min": 1,
-   "max": 24,
+   "max": 30,
    "part": "Moje nabídky",
    "src": "K01-P20:body:37"
   },
@@ -1999,7 +2048,7 @@
    "section": null,
    "per": "odpoved",
    "min": 1,
-   "max": 8,
+   "max": 16,
    "part": "Nástroje na start",
    "src": "K01-P23:body:22"
   },
@@ -2190,13 +2239,28 @@
      },
      {
       "emoji": "",
+      "prefix": "Z čeho počítám",
+      "required": true
+     },
+     {
+      "emoji": "",
       "prefix": "Klienti do cíle",
       "required": true
      },
      {
       "emoji": "",
+      "prefix": "Kdy cíl vyjde",
+      "required": false
+     },
+     {
+      "emoji": "",
       "prefix": "Kolik klientů zvládnu",
-      "required": true
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Co mi AI ušetří",
+      "required": false
      },
      {
       "emoji": "",
@@ -2211,7 +2275,7 @@
      {
       "emoji": "",
       "prefix": "Kolik mi vyjde hodina",
-      "required": true
+      "required": false
      },
      {
       "emoji": "",
@@ -2349,26 +2413,6 @@
      {
       "emoji": "",
       "prefix": "První krok",
-      "required": true
-     },
-     {
-      "emoji": "",
-      "prefix": "Cíl na 1 pohled",
-      "required": true
-     },
-     {
-      "emoji": "",
-      "prefix": "Čas na 1 pohled",
-      "required": true
-     },
-     {
-      "emoji": "",
-      "prefix": "Cena na 1 pohled",
-      "required": true
-     },
-     {
-      "emoji": "",
-      "prefix": "K cíli na 1 pohled",
       "required": true
      }
     ]

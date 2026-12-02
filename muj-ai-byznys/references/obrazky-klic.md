@@ -4,7 +4,7 @@ Patří k části 5 v `obrazky-claude-code.md`. Jen pro volitelné fotky po hoto
 
 ## 3. Kdy fotky nabídnout (jen po hotovém plánu, jen v Claude Code s terminálem)
 Plán i nakreslené obrázky (`obrazky-claude-code.md`) dostane každý bez klíče. Na začátku a v plánu o klíči ani fotkách nic neříkej.
-Až po „Plán je hotový“ a po galerii nakreslených obrázků přidej 1 řádek: „Chceš k nabídce i fotky z generátoru obrázků? Potřebuješ na to vlastní účet na OpenRouteru s kreditem aspoň 20 dolarů (asi 460 Kč). Stačí napsat „fotky“.“ · SK „Chceš k ponuke aj fotky z generátora obrázkov? Potrebuješ na to vlastný účet na OpenRouteri s kreditom aspoň 20 dolárov (asi 17 €). Stačí napísať „fotky“.“
+Až po „Plán je hotový“ a po galerii nakreslených obrázků přidej 1 řádek: „Chceš k nabídce i fotky z generátoru obrázků? Potřebuješ na to vlastní účet na OpenRouteru s kreditem aspoň 20 dolarů (asi 400 Kč). Stačí napsat „fotky“.“ · SK „Chceš k ponuke aj fotky z generátora obrázkov? Potrebuješ na to vlastný účet na OpenRouteri s kreditom aspoň 20 dolárov (asi 18 €). Stačí napísať „fotky“.“
 - Na „fotky“, „obrázky“ nebo „klíč“ udělej krok z části 4. Po „hotovo“ z části 5 ho udělej znovu: při `ano` napiš „Klíč je uložený.“ a pokračuj krokem 2 z části 5 v `obrazky-claude-code.md`, při `ne` řekni 1 větou, co skript napsal, a pošli krok znovu.
 - Cenu řekni před každým placeným během podle `obrazky-claude-code.md`.
 
@@ -16,7 +16,7 @@ Pošli tohle:
 
 **🔑 Klíč k OpenRouteru (asi 5 minut, jednou)**
 1. Otevři https://openrouter.ai a vpravo nahoře klikni na „Sign up“. Přihlásit se můžeš přes Google.
-2. Otevři https://openrouter.ai/settings/credits, klikni na „Add Credits“ a nabij aspoň 20 dolarů (asi 460 Kč, k tomu malý poplatek za platbu kartou). Vystačí na několik sad obrázků.
+2. Otevři https://openrouter.ai/settings/credits, klikni na „Add Credits“ a nabij aspoň 20 dolarů (asi 400 Kč, k tomu malý poplatek za platbu kartou). Vystačí na několik sad obrázků.
 3. Otevři https://openrouter.ai/keys a klikni na „Create Key“. Jako jméno napiš třeba „muj-ai-byznys“. Do pole „Credit limit“ napiš 20, ať klíč nikdy neutratí víc než 20 dolarů. Klikni na „Create“.
 4. Klíč (začíná `sk-or-`) zkopíruj. Ukáže se jen jednou.
 5. **Do chatu ho nevkládej.** Napiš sem do Claude Code tenhle řádek i s vykřičníkem na začátku a zmáčkni Enter:

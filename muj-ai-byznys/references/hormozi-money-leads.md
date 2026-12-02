@@ -71,7 +71,7 @@ Pořadí drž, protože nová cesta trvá 3 až 6 měsíců, než začne spolehl
 | Druhou cestu chce přidat a první nemá stálá čísla | zatím ne |
 
 Jak vybrat druhou cestu: víc času než peněz ➜ obsah na 1 síti; potřebuje peníze brzy ➜ poptávky a po kurzu 03 cizí lidé; partner už obor zná ➜ partneři; peníze od klientů ➜ reklama. Jen cestu, kterou jeho „nechci“ a hodiny dovolí.
-Webinář, kurz ani dlouhý obsah v prvních 30 dnech nedělej, protože vezmou hodiny na oslovování.
+Webinář, kurz ani dlouhý obsah v prvních 30 dnech nepřidávej jako druhou cestu, protože vezmou hodiny na oslovování. Když je obsah hlavní cesta, je to ta 1 cesta.
 
 ## 7. Kdo může přivádět lidi za něj
 

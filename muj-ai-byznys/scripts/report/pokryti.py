@@ -2,13 +2,18 @@
 include list is on the page (the plan read here, so a renderer that loses a row fails); CR-1 grid guarantees."""
 import re
 
+from .html import URL
 from .precti import nums, shown_text, squash
 from .markdown import Para, Row, Table, clean, sentences
 from .obsah import DROP, INCLUDE, PRICE_ROWS, STUB_NOTE, Krok, path
-from .odkazy import is_join
+from .dlazdice import spocitane
+from .nabidky import LABELS, VALUE
+from .odkazy import door
+from .pokryti_pole import pole
 from .verze import garance, pismena, revised, verze
 from .zaklad import Chyba
 
+VALUE_ROW = LABELS[5][2]  # „Hodnota celkem“, the P21 row both grids show as VALUE
 BLOCK = re.compile(r"^[A-Z]\d+ ")  # a K01-P20 offer block: „A1 „…““
 
 
@@ -16,7 +21,8 @@ def trace(pg, md, out_doc):
     err = []
     from obrazky_texty import tokens  # noqa: E402  money tokens, the one amount reader (kontrola/tvary)
     text = " ".join(pg.plan)
-    allowed = nums(md)
+    calc = re.sub(r"<[^>]+>", " ", spocitane(md))  # the money calculator's numbers (tiles, chart): the plan's own block
+    allowed = nums(md) | nums(calc)
     m = re.search(r'<details class="card" id="reklamy".*?</details>', out_doc, re.S)
     if m:  # the picture count in the Reklamy key line is computed; it must equal the pictures in that card
         n = len(re.findall(r"<img ", m.group(0)))
@@ -25,11 +31,12 @@ def trace(pg, md, out_doc):
             err.append("trace: the Reklamy key line does not count its %d pictures" % n)
         allowed.add(str(n))
     err += ["trace: the number %s is not in the plan" % n for n in sorted(nums(text) - allowed)]
-    money = {squash(t) for t in tokens(md)}
+    money = {squash(t) for t in tokens(md) + tokens(calc)}
     err += ["trace: the amount „%s“ is not in the plan" % t for t in tokens(text) if squash(t) not in money]
-    for tag, attrs, _, _ in pg.tags:
+    links = {u[:-1] if u.endswith(".") else u for u in (m.group(2) or m.group(0) for m in URL.finditer(md))}
+    for tag, attrs, _, _ in pg.tags:  # SEC-3: a whole plan link (inl's grammar), never a cut-short prefix of one
         href = dict(attrs).get("href") if tag == "a" else None
-        if href and not href.startswith("#") and not is_join(href) and href not in md:
+        if href and not href.startswith("#") and not door(href) and href not in links:
             err.append("trace: the link %s is not in the plan" % href[:80])
     return err
 
@@ -58,7 +65,7 @@ def units(part, mode):
             if all(c.strip() in cells for c in cs) or cs in seen:
                 continue
             seen.append(cs)
-            out.append((where, clean(lab)))
+            out.append((where, VALUE if clean(lab) == VALUE_ROW else clean(lab)))  # nabidky shows it relabelled
             out.extend((where, c) for c in cs)
 
     def walk(p, where):
@@ -98,6 +105,8 @@ def units(part, mode):
                 out.append((part.title, sp.title))
                 walk(sp, part.title + " › " + sp.title)
         return out
+    if mode == "pole":  # the rows are the chart (pole()), the paragraphs stay text
+        return [(part.title, x) for b in part.blocks if isinstance(b, Para) for x in sentences(b.text) if not sent.match(x)]
     if mode == "hero":
         for r in part.rows():
             if r.label == "První krok":  # its date sits in the chip (chip()), the rest in the band (obsah.Krok)
@@ -147,7 +156,7 @@ def coverage(plan, pg):
             for where, txt in units(p, mode):
                 if squash(shown_text(txt)) not in whole:
                     err.append("coverage: %s / %s: „%s…“ is not on the page" % (p.chunk, where, txt[:60]))
-            err += chip(p, pg) if mode == "hero" else []
+            err += chip(p, pg) if mode == "hero" else pole(plan, pg) if mode == "pole" else []
     g_err, g_warn = guarantees(plan, pg)
     return err + g_err, warn + g_warn
 

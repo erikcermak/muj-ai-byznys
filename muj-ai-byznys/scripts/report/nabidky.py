@@ -4,7 +4,7 @@ import re
 
 from .markdown import Row, clean, sentences
 from .obsah import NO_PRICE
-from .verze import OFFER_HEAD, OFFERS, garance, platforma, verze
+from .verze import OFFER_HEAD, OFFERS, garance, netyka, verze
 from .zaklad import Chyba, Chybi, digits, listed, need
 
 STAR = "⭐"
@@ -12,11 +12,13 @@ COST = re.compile(r"^Kolik .* problém stojí$")
 # Label stems, never a fixed buyer noun: „Věta na prodejní stránku“ (people) and „Věta na hovor“ (firms) both match.
 PRICE_ROWS = (("Tvoje cena", "^Tvoje cena$"), ("Místo slevy", "^Místo slevy$"), ("Pořadí nabídek", "^Pořadí nabídek$"),
               ("Věta na …", "^Věta na "))
+# The value stack is the client's view, never struck: a beginner read „~~55 200 Kč~~“ as own money (audit #8).
+VALUE = "Hodnota, kterou ukážeš klientovi"
 QUOTED = re.compile(r"„([^“]+)“")
 # rozhrani §4: grid label -> P21 table row (⭐ column) or P20 row of the letter's offer block.
 LABELS = (("Komu", "table", "Pro koho"), ("Slib", "p20", "Nabídka"), ("Bonus", "bonus", "Bonus zdarma"),
           ("Garance", "guarantee", ("Když to nevyjde", "Podmínka")), ("Omezení", "p21", "Omezení"),
-          ("Hodnota", "table", "Hodnota celkem"), ("Dostane víc", "save", "Ušetříš"), ("Cena", "price", None))
+          (VALUE, "table", "Hodnota celkem"), ("Dostane víc", "save", "Ušetříš"), ("Cena", "price", None))
 # A letter re-saved after K01-P20 (K01-P24, lekce-K01-P24.md:73-104) has no P20 block rows: Slib, Podmínka and Garance
 # come from its „Nabídka a garance“ row by sentence shape, in any order (lekce-K01-P20.md:130 puts Garance 2nd, a P24
 # rewrite may put it last), Bonus from its „Služba“ row.
@@ -98,11 +100,11 @@ class Nabidky:
         g = next((x for x in s if garance().match(x)), None)
         slib = next((x for x in s if x.startswith("„") and x != g and not NOT_SLIB.match(x)), None)
         if g is None or slib is None:
-            raise Chybi("Řádek „%s“ u nabídky %s (%s) nemá slib v „…“ a větu „Garance „…““ (nebo „Netýká se, platí "
-                        "platforma“)." % (ng, L, part.chunk))
+            raise Chybi("Řádek „%s“ u nabídky %s (%s) nemá slib v „…“ a větu „Garance „…““ (nebo „Netýká se, platí …“)."
+                        % (ng, L, part.chunk))
         bonus = [x for x in sentences(need(part.row(sl), "řádek „%s“ u nabídky %s (%s)" % (sl, L, part.chunk)).text) if BONUS in x]
         return {"p20": slib, "bonus": need(bonus[0] if bonus else None, "věta „%s…“ v řádku „%s“ u nabídky %s" % (BONUS, sl, L)),
-                "guarantee": " ".join([g] + ([] if platforma(g) else [x for x in s if PODMINKA.match(x)]))}
+                "guarantee": " ".join([g] + ([] if netyka(g) else [x for x in s if PODMINKA.match(x)]))}
 
     def package(self, L):
         part = self.p21(L)
@@ -111,14 +113,13 @@ class Nabidky:
         return part, t, star
 
     def guarantee(self, blk, L):
-        """The 🧯 sentence in a form kontrola accepts (verze.garance) plus 📌 Podmínka; the platform form stands alone, as
+        """The 🧯 sentence in a form kontrola accepts (verze.garance) plus 📌 Podmínka; „Netýká se, platí …“ stands alone, as
         written. A 🧯 row without such a sentence leaves the card to the plan's text (prosa.py)."""
         a = need(blk.row(LABELS[3][2][0]), "řádek „🧯 Když to nevyjde“ u nabídky %s" % L).text
         g = next((s for s in sentences(a) if garance().match(s)), None)
         if g is None:
-            raise Chybi("Řádek „🧯 Když to nevyjde“ u nabídky %s nemá větu „Garance „…““ (nebo „Netýká se, platí "
-                        "platforma“)." % L)
-        if platforma(g):
+            raise Chybi("Řádek „🧯 Když to nevyjde“ u nabídky %s nemá větu „Garance „…““ (nebo „Netýká se, platí …“)." % L)
+        if netyka(g):
             return g
         return "%s %s" % (g, need(blk.row(LABELS[3][2][1]), "řádek „📌 Podmínka“ u nabídky %s" % L).text)
 
@@ -153,8 +154,10 @@ class Nabidky:
                 c = {"md": terms[kind] if kind in terms else sh[src] if src in sh else sh["price"]}
                 if kind == "save":  # without the monthly fee the bar shows a saving the cell text denies (QA-3)
                     c["bar"] = (digits(sh["price"]) + 12 * digits(monthly[-1]), digits(sh["Hodnota celkem"]))
+                if lab == VALUE:
+                    c["md"] = c["md"].replace("~~", "")
                 cells[lab].append(c)
-        rows = [{"label": lab, "cells": cells[lab]} for lab, _, _ in LABELS]
+        rows = [dict(label=lab, cells=cells[lab], **({"cls": "val"} if lab == VALUE else {})) for lab, _, _ in LABELS]
         if any(monthly):  # an offer without a monthly price says so in its cell
             rows.append({"label": MONTHLY, "cells": [{"md": x or NO_PRICE[0]} for x in monthly]})
         hl = next(i for i, o in enumerate(offers) if o["letter"] == rec)
@@ -176,11 +179,12 @@ class Nabidky:
             if all(c.strip() in NO_PRICE for c in cells) or cells in seen:
                 continue
             seen.append(cells)
-            keep.append((clean(lab), cells))
+            v = clean(lab) == LABELS[5][2]  # the value stack as in the offer grid: the client's view, unstruck
+            keep.append((VALUE if v else clean(lab), [c.replace("~~", "") for c in cells] if v else cells))
         keep = [k for k in keep if k[0] != price_lab] + [k for k in keep if k[0] == price_lab]
         return {"kind": "grid", "caption": "Balíčky pro obor %s" % L, "cols": [{"name": h} for h in t.head],
-                "rows": [{"label": lab, "cells": [{"md": c} for c in cells]} for lab, cells in keep], "hl": star,
-                "price": price_lab}
+                "rows": [dict(label=lab, cells=[{"md": c} for c in cells], **({"cls": "val"} if lab == VALUE else {}))
+                         for lab, cells in keep], "hl": star, "price": price_lab}
 
     def cena(self):
         mc = self.part("K01-P21", "Moje ceny")

@@ -83,6 +83,13 @@ def _post(c, x, y, w, h, items, name):
         c.bad.append("popisek příspěvku se nevešel do telefonu")
 
 
+def screen(c, x, y, w, h, rows, top_pad=0, words=""):
+    """A posts grid on a device screen (zarizeni.frame's `render`): 1 tile per line, no profile name."""
+    y += top_pad
+    top = _profile(c, x, y, w, None)
+    _grid(c, x, top + w * .02, w, y + h - top_pad - top - w * .06, [t for _, t in ui.flat(rows)])
+
+
 def draw(c, b, a, over, screen):
     items = ui.flat(over + screen)
     texts = [t for _, t in items]

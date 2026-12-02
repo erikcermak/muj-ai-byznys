@@ -21,13 +21,13 @@ from obrazky_galerie import demo_link, write_gallery  # noqa: E402
 from obrazky_nabidka import LOOKS  # noqa: E402
 from obrazky_prompty import shots  # noqa: E402
 from obrazky_obrazovka import split_areas  # noqa: E402
-from kresleni import balicek, chat, dokument, mrizka, reklama, zarizeni  # noqa: E402
+from kresleni import balicek, chat, dokument, mrizka, reklama, video, zarizeni  # noqa: E402
 from kresleni.platno import SIZES, Platno, paleta  # noqa: E402
 from obrazky_pokryti import missing, offer_folder  # noqa: E402
 from kresleni.ui import strings  # noqa: E402
 
 DRAWERS = {"reklama": reklama.draw, "zarizeni": zarizeni.draw, "balicek": balicek.draw, "mrizka": mrizka.draw,
-           "dokument": dokument.draw, "chat": chat.draw}
+           "dokument": dokument.draw, "chat": chat.draw, "video": video.draw}
 FREE = LOOKS["svg_bez_looku"]  # family of an asset without a look: by kind, then by a word in kind
 
 

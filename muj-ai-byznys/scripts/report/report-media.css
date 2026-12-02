@@ -1,3 +1,8 @@
+/* The call shows its full label wherever it fits beside the other pills (sweep of 2026-12-02), else only its icon. */
+@media (max-width:599.98px),(min-width:900px) and (max-width:939.98px){
+  .pill-call{width:44px;padding:0;flex:none}
+  .call-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 @media (max-width:899.98px){
   :root{--head:64px}
   body{font-size:17px}
@@ -40,6 +45,17 @@
   .grid thead th img{height:auto}
   .band{padding:22px}
   .band h2{font-size:22px}
+  .band-t{flex-basis:100%}
+  .band-acts{width:100%}
+  .band .pill{white-space:normal;text-align:center}
+  .band .pill-white{padding:14px}
+}
+@media (max-width:419.98px){
+  .top .brand{display:none}
+  .top-in{padding:10px 12px}
+  .acts{gap:8px}
+  .pill-go{padding:10px;gap:6px}
+  .pill-go svg{width:16px;height:16px}
 }
 @media (prefers-reduced-motion:reduce){.chev,.side,.backdrop,.card::details-content{transition:none!important}}
 @media print{

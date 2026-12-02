@@ -1,0 +1,127 @@
+@page{size:A4;margin:12mm}
+@media print{
+  body{font-size:9.6pt;line-height:1.5}
+  .zoom-i,.band-acts{display:none!important}
+  .band .url{display:block;flex-basis:100%;margin:0;font-size:9pt;color:var(--blue-ink)}
+  .band .url span{display:block}
+  .k-wrap{padding:0}
+  .k-wrap main{max-width:none}
+  .sheet{padding:0;break-after:page}
+  .sheet.keep,#priklady,#start,#jak{break-after:auto}
+  #mapa{break-inside:avoid}
+  #priklady+#start{break-before:page}
+  #kolik{margin-top:4mm}
+  #kolik .folio,#start .folio{display:none}
+  #kolik .most{break-before:page;margin-top:0}
+  #start{margin-top:7mm}
+  .folio{padding:0 0 2.2mm;margin-bottom:5mm;font-size:8pt}
+  .folio b{font-size:9pt}
+  :where(.sheet) h2{font-size:26pt}
+  .stand{font-size:10.5pt;margin-top:2.5mm}
+  .k-wrap .zoom{background:none}
+  .g,.months li,.stats li,.band,.c-result,.other,.graf,.months,.crit,.makes li,.road li,.pole,.cat tr{break-inside:avoid}
+  .c-photo .note,.g .note,.other .note{font-size:7.2pt;margin-top:1mm}
+  /* the cover fills 1 A4 page: text left, picture right (Chrome lays every page out at the first page's width,
+     so the cover keeps the 12mm margin instead of bleeding) */
+  .cover{height:272mm;grid-template-columns:78mm minmax(0,1fr);column-gap:8mm;padding:0;overflow:hidden}
+  .cover:not(:has(.c-photo)){grid-template-columns:minmax(0,1fr);max-width:none}
+  .c-result{margin-top:6mm;padding:5mm 5.5mm}
+  .c-lines{align-self:end;margin:0}
+  .c-photo{height:272mm;display:flex;flex-direction:column;margin:0}
+  .c-photo>div{display:flex;flex-direction:column;height:100%}
+  .c-photo .zoom{flex:1;min-height:0}
+  .c-photo .zoom img{width:100%;height:100%;object-fit:cover}
+  .c-photo .note{margin:0;padding-top:2mm}
+  .c-txt h1{font-size:40pt;padding-top:6mm}
+  .c-sub{font-size:14pt;margin-top:3mm}
+  .c-sum{font-size:11pt;margin-top:5mm}
+  .c-result .when{font-size:10pt}
+  .c-result .big{font-size:34pt;margin:1.5mm 0 2mm}
+  .c-result .big span{font-size:12pt}
+  .c-result .goal{font-size:9.6pt}
+  .c-result .g5{font-size:8.6pt;margin-top:2.5mm;padding-top:2.5mm}
+  .c-lines a{padding:2.2mm 0;min-height:0}
+  .c-lines .t{font-size:11.5pt}
+  /* pictures + money */
+  #priklady h2{font-size:28pt}
+  #priklady>.stand{font-size:11pt}
+  .gal{gap:3.5mm 4mm;margin-top:4mm;width:150mm}
+  .cap{font-size:10pt;margin-top:1.4mm}
+  .g0 .cap{font-size:12.5pt}
+  #kolik-h{font-size:22pt;border-top:.3mm solid var(--ink);padding-top:4mm}
+  #kolik>.stand{font-size:10pt;margin-top:1.5mm}
+  .money{grid-template-columns:86mm 1fr;gap:7mm;margin-top:2mm}
+  .months li{font-size:9pt;padding:1.8mm 0;grid-template-columns:17mm 1fr;gap:3mm}
+  .months b{font-size:9.6pt}
+  .m-ne{font-size:8pt;margin-top:1.5mm}
+  .sheet .band,#komunita{margin-top:5mm;padding:5mm 6mm;border-radius:2mm}
+  .band :is(h2,.most-h){font-size:14pt}
+  .band-logo{width:9mm;height:9mm;border-radius:2mm}
+  /* start */
+  .lede{font-size:19pt;max-width:none}
+  .f-grid{gap:9mm;margin-top:6mm;grid-template-columns:82mm 1fr}
+  .f-label{font-size:8.6pt}
+  .pull{font-size:15pt}
+  .f-offer .price{margin-top:3.5mm;padding-top:2.5mm}
+  .price .big{font-size:24pt}
+  .price .per{font-size:10pt}
+  .f-ai{font-size:9.4pt;margin-top:2.5mm}
+  .ico{width:4.5mm;height:4.5mm}
+  .f-pay{font-size:9.4pt;margin-top:2mm}
+  .crit{margin-top:3.5mm}
+  .crit li{padding:1.8mm 0 2mm}
+  .ck{font-size:7.6pt}
+  .cv{font-size:10.5pt}
+  .f-h{font-size:13pt}
+  .makes{margin-top:1mm}
+  .makes li{padding:2mm 0}
+  .makes b{font-size:10.5pt}
+  .makes span{font-size:8.8pt}
+  .stats{margin-top:3.5mm;gap:3mm}
+  .stats li{padding:3mm 3.5mm}
+  .sk{font-size:8.2pt}
+  .stats b{font-size:15pt;margin-top:.6mm}
+  .ss{font-size:7.6pt}
+  /* ways + map */
+  #moznosti h2{font-size:21pt}
+  #moznosti .stand{font-size:9.4pt;margin-top:1.5mm}
+  #moznosti .cat{margin-top:2.5mm;font-size:7.6pt;line-height:1.25}
+  #moznosti .cat thead th{padding:0 1.4mm 1mm;font-size:7pt}
+  #moznosti .cat th.w,#moznosti .cat td{padding:.9mm 1.4mm}
+  .w-t .nm{font-size:8.6pt}
+  .cat .cv{font-size:8pt}
+  .cat .d{width:5mm;height:5mm;font-size:7.5pt}
+  .mine{margin-top:.6mm;padding:0 2mm;font-size:6.5pt}
+  .bar{width:1mm;height:1.4mm}.bar+.bar{height:2.2mm}.bar+.bar+.bar{height:3mm}
+  .map-s{margin-top:3mm}
+  .map-s .map-h{font-size:16pt}
+  .map-s .pole{margin-top:2mm}
+  .map-h{break-after:avoid}
+  #moznosti .zp-s{font-size:7pt}
+  #moznosti .pole{gap:2mm}
+  #moznosti .pf{padding:1.6mm 2.2mm}
+  #moznosti .pc-l{gap:1mm}
+  #moznosti .pf-h{font-size:9.5pt}
+  #moznosti .pc{font-size:7.6pt;padding:.8mm 2mm}
+  #moznosti .pole-ax,#moznosti .pf-d{font-size:7.2pt}
+  /* other offers, roadmap, last band */
+  .obory-h{font-size:18pt}
+  .others{gap:6mm;margin-top:3mm;grid-template-columns:1fr 1fr}
+  .other{gap:3.5mm;grid-template-columns:1fr 1fr}
+  .other .who{font-size:8.2pt}
+  .other .nm{font-size:11pt}
+  .other .pr{font-size:9.2pt;margin-top:1mm}
+  #jak{margin-top:9mm}
+  #jak h2{font-size:28pt}
+  #jak>.stand{font-size:12pt;margin-top:2.5mm}
+  .road{margin-top:8mm;grid-template-columns:repeat(5,1fr)}
+  .road li{padding:0 5mm 0 0}
+  .road li::before{left:12mm;top:5.5mm;height:1mm}
+  .road .k{width:12mm;height:12mm;font-size:15pt}
+  .road p{font-size:11.5pt;line-height:1.28;margin-top:4mm}
+  .road .road-d{font-size:8.6pt;margin-top:1.5mm}
+  #komunita{margin-top:10mm;padding:9mm 10mm 10mm}
+  #komunita h2{font-size:24pt}
+  #komunita .band-logo{width:15mm;height:15mm;border-radius:3mm}
+  #komunita .url{margin-top:2mm;font-size:12pt;color:#fff}
+}

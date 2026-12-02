@@ -62,7 +62,8 @@ def _chat(c, x, y, w, h, rows, k):
     return cy <= iy - s * .5
 
 
-def screen(c, sx, sy, sw, sh, rows):
+def screen(c, sx, sy, sw, sh, rows, top_pad=0, words=""):
+    sy, sh = sy + top_pad, sh - top_pad
     for k in SCALES:
         m = c.mark()
         if _chat(c, sx, sy, sw, sh, rows, k) and c.clean(m):

@@ -1,9 +1,9 @@
 {
-  "doc": "The page contract of prehled.html (design A, owner-approved 2026-12-01). stranka.py builds to it, over.py checks against it. Change a hash only together with report.css / report-media.css / zoom.css / hero.css / script.part and a re-pin (W2).",
+  "doc": "The page contract of prehled.html (design A, owner-approved 2026-12-01). stranka.py builds to it, over.py checks against it. Change a hash only together with report.css / report-media.css / zoom.css / hero.css / pole.css / script.part and a re-pin (W2).",
   "file": "prehled.html",
   "script_sha256": "uQQ6DlWlIMe7o1b3rfdXaljOmRA8RY+cSSi6QCgCLDk=",
-  "style_sha256": "u1+Ex+rYTPLDqAObEIdTrwXcM4sCmVC/iqQ6Pe6imsc=",
-  "hash_rule": "base64(sha256(\"\\n\" + tag body)); the style body is report.css + report-media.css + zoom.css + hero.css with @FONT@ = base64(inter-latin-ext.woff2)",
+  "style_sha256": "npOy5t6lkQm097tOGye2jv9tSVhsXySB7AQJGXT3WMk=",
+  "hash_rule": "base64(sha256(\"\\n\" + tag body)); the style body is report.css + report-media.css + zoom.css + hero.css + pole.css + graf.css + vydelek.css (stranka.CSS) with @FONT@ = base64(inter-latin-ext.woff2)",
   "csp": "default-src 'none'; script-src 'sha256-{script}'; style-src 'sha256-{style}'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'",
   "head": {
     "lang": "cs",
@@ -11,19 +11,21 @@
     "meta": {"viewport": "width=device-width, initial-scale=1", "color-scheme": "light", "robots": "noindex, nofollow", "referrer": "no-referrer"}
   },
   "join": "https://aitvurci.cz/komunita?z=skill",
+  "call": "https://cal.com/hypedigitaly-pavelcermak/ai-tvurci-uvodni-hovor-zdarma",
+  "call_note": "The owner's free call „Konzultace zdarma“ (rulings 11 + 18, 2026-12-02); this is the only place of the URL. JOIN and CALL are the only 2 links code writes (odkazy.py); both sit only on a .pill, the top bar and the band.",
   "join_hosted": "The web host rewrites every JOIN href to https://aitvurci.cz/komunita?z=report&r=<public id> when it serves the page; the skill never writes an id. The rewritten href must fullmatch join_hosted_pattern and, like JOIN, sits only on a .pill (SEC-7).",
   "join_hosted_pattern": "^https://aitvurci\\.cz/komunita\\?z=report&r=[A-Za-z0-9_-]{8,64}$",
   "links": {
     "rel": "nofollow noopener noreferrer",
     "join_rel": "noopener",
-    "target": "every https link (plan links and JOIN) has target=\"_blank\"; JOIN keeps its referrer (rel join_rel, no noreferrer)",
+    "target": "every https link (plan links, JOIN and CALL) has target=\"_blank\"; JOIN and CALL keep their referrer (rel join_rel, no noreferrer)",
     "rule": "https only; ASCII host with a dot; no IP, port, userinfo, punycode or bidi; every plan link sits in span.src; a label that names another address shows the link's own site (SEC-2)",
     "internal": "#id of a section on the page; never href=\"#\""
   },
   "pictures": {
     "hosted": "img/<letter>-<manifest file>, name ^[a-z]-[0-9A-Za-z][0-9A-Za-z._-]{0,80}\\.(png|jpe?g|webp)$",
     "standalone": "data:image/(png|jpeg|webp|svg+xml);base64,…",
-    "svg": "only as a data: URI inside <img>, never inline markup (SEC-4)",
+    "svg": "a picture only as a data: URI inside <img>, never inline markup (SEC-4); code-drawn inline SVG (icons, the money chart graf.py with <text> labels) is page markup under the tags allowlist",
     "source": "the manifest of each offer letter; files outside the pictures folder or with wrong magic bytes are skipped (SEC-3)"
   },
   "tags": {
@@ -44,16 +46,56 @@
     "nav": ["aria-label", "class"],
     "ol": ["class", "id"],
     "p": ["class"],
-    "path": ["d"],
+    "path": ["class", "d"],
     "rect": ["fill", "height", "rx", "width"],
     "section": ["aria-labelledby", "class", "id"],
     "span": ["aria-hidden", "class"],
     "svg": ["aria-hidden", "class", "fill", "preserveaspectratio", "stroke", "stroke-linecap", "stroke-linejoin", "stroke-width", "viewbox"],
-    "table": ["class"], "td": ["class"], "th": ["class", "scope"], "tr": ["class"],
+    "table": ["class"], "td": ["class"], "text": ["class", "x", "y"], "th": ["class", "scope"], "tr": ["class"],
     "ul": ["aria-label", "class"]
   },
-  "chrome_classes": ["num", "n", "lbl", "tile-k", "sum-l", "badge", "sr", "kicker", "toc-t", "brand-t", "mark", "pill", "tg"],
+  "tag_values": {"fill": "#[0-9a-fA-F]{3,8}|none|currentColor", "stroke": "#[0-9a-fA-F]{3,8}|none|currentColor"},
+  "chrome_classes": ["num", "n", "lbl", "tile-k", "sum-l", "badge", "sr", "kicker", "toc-t", "brand-t", "mark", "pill", "tg", "rate"],
   "chrome_note": "Text inside these classes (and the header, menu and buttons) is page chrome, not plan text; the number and link trace skips it.",
   "sections": ["ai-a-prace", "zpusoby", "kde-zacit", "obory", "nabidky", "cena", "klienti", "reklamy", "nastroje", "cisla", "prvnich-30-dni", "papiry", "dodani", "komunita"],
+  "kratce": {
+    "doc": "The short version kratce.html (V8 Časopis v3, plan 2026-12-02 kratka-verze, ruling 19). kratce_html.py builds to it with the shared shell (ramec.py), script and CSP. Its style bundles report.css, report-media.css, zoom.css, pole.css and graf.css too: a change of any of them needs a re-pin here as well.",
+    "file": "kratce.html",
+    "title": "Čím budeš vydělávat s AI, krátce | Můj AI byznys",
+    "style_sha256": "GZE8IBLO6MUntxPNdMIj6F21q4F0lKg73iIkKvznYU4=",
+    "css": [
+      "report.css",
+      "report-media.css",
+      "zoom.css",
+      "pole.css",
+      "graf.css",
+      "kratce.css",
+      "kratce-skin.css",
+      "kratce-print.css"
+    ],
+    "fonts": {
+      "@FONT@": "inter-latin-ext.woff2",
+      "@SERIF@": "fonts/kratce-fraunces-latin.woff2",
+      "@SERIF2@": "fonts/kratce-fraunces-latin-ext.woff2"
+    },
+    "sections": [
+      "titulka",
+      "priklady",
+      "kolik",
+      "start",
+      "moznosti",
+      "obory",
+      "jak",
+      "komunita"
+    ],
+    "optional": [
+      "priklady",
+      "kolik",
+      "moznosti",
+      "obory",
+      "komunita"
+    ],
+    "print_pages_max": 5
+  },
   "history": "page.js never calls history.pushState/replaceState (SEC-8)"
 }

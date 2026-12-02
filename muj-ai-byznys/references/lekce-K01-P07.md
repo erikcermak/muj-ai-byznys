@@ -10,10 +10,10 @@ CO MĚ V TOMHLE VIDEU ZAUJALO:
 
 JAK NA TO:
 1. Najdi, čím lidé s AI vydělávají hlavně v zahraničí, a pak i v Česku. U všeho, co mě zaujalo nebo baví, porovnej podoby podle toho, kdo platí: zákazník, platforma, kampaň, nebo provize, a vyber nejlepší pro mě.
-2. Vyber 10 různých způsobů, které stojí na práci s AI, a seřaď je podle toho, jak se ke mně hodí: nejvýš to, co mě zaujalo, i když je to náročné nebo levné, pak co mě baví a co umím, nakonec co vynese víc. Vynech, co dělat nechci, kromě toho, co mě zaujalo.
-3. Pod přehled nakresli graf se 4 poli. Vodorovná osa je cena, svislá osa je, kolik nového se musíš naučit. Popisky os piš vodorovně, nikdy otočené, celými slovy a celé uvnitř obrázku: nahoře „hodně nového“, dole „málo nového“, vlevo „nízká cena“, vpravo „vysoká cena“. Vpravo dole Začni hned, vpravo nahoře Velký projekt, vlevo dole Malý přivýdělek, vlevo nahoře Odložit. Každý způsob je barevný štítek s číslem a názvem. Skupina z grafu pořadí nemění. Když kreslit neumíš, vynech graf beze slova a pokračuj hned číslem 1. První 3 popiš jako číslo 1 ve vzoru, ostatní jako číslo 4, vždy i s ukázkou hotové věci a s tím, čím to uděláš nejsnáz. Důvody v řádku „Proč se to k tobě hodí“ piš slovy jako „baví tě“, „umíš“, „nejde ti“ nebo „nemusíš natáčet“. V řádku „Co budeš dělat“ dej jako ve vzoru i celou větu, co tím zákazník získá, třeba víc zákazníků, víc peněz nebo ušetřený čas, protože se platí za výsledek, ne za nástroj.
-4. U každého způsobu napiš řádek „Jak získáš zákazníky a peníze“ jako ve vzoru. Odhadni, kdo je ideální zákazník a jaký jeho hlavní problém to vyřeší, a kde se tito lidé nebo firmy nacházejí, třeba na jakých platformách, ve skupinách nebo na místech. Napiš 2 nebo 3 nejlepší cesty, jak se ke mně dostanou: přes známé, jako inbound (sami mě najdou přes obsah, tržiště nebo vyhledávání), nebo jako outbound (oslovím je já). Zprávu ani postup oslovení nepiš. Jen 1× pod přehled napiš větu „Komu a jak smíš psát, ukáže kurz 03.“ a hned za ni větu o předchozím souhlasu, když ji píšeš. U způsobů ani pod seznamem je neopakuj. Napiš i nejlepší způsob, jak mi budou platit: kdo, jak často a přes co, bez částky. U služby dej, kde to jde, platbu 1× za nastavení a pak každý měsíc za správu, protože měsíční platba drží příjem.
-5. Spočítej s kulatými čísly, kolik prodejů nebo zhlédnutí potřebuju na svůj cíl v penězích, jinak na 10 000 $ měsíčně, kde to zveřejněná sazba dovolí. Jen u služby, a jen když znáš moje hodiny i čas na 1 klienta z otevřené stránky, připiš, kolik klientů zvládnu, jinak tenhle řádek vynech. U peněz od platformy dej do „Na co pozor“ její podmínky výplaty, jen když je máš z otevřené stránky. Když je nemáš, napiš tam jen jiné riziko toho způsobu.
+2. Vyber 10 různých způsobů, které stojí na práci s AI, a seřaď je podle toho, jak se ke mně hodí: nejvýš to, co mě zaujalo, i když je to náročné nebo levné, pak co mě baví a co umím, nakonec co vynese víc. Vynech, co dělat nechci, kromě toho, co mě zaujalo. U úvěrů, hypoték, pojištění a investic navrhuj jen obecné vzdělávání pro mnoho lidí, třeba kurz, e-book, šablonu nebo obsah. Nikdy nenavrhuj doporučení konkrétního úvěru, pojištění nebo investice konkrétnímu člověku, ani odkaz nebo provizi od banky, pojišťovny nebo makléře. Smím to, až když mám povolení nebo registraci u úřadu země, kde to dělám. Věta ‚není to finanční rada‘ to nenahradí.
+3. Každý způsob zařaď v přehledu do 1 ze 4 skupin podle 2 věcí: kolik nového se musím naučit a kolik mi může vydělat. Výdělek je, kolik mi ten způsob může vynést za měsíc při ceně z jeho řádku „Příklad“ a při počtu zákazníků, který zvládnu, ve srovnání s mými ostatními způsoby. Způsob, který má v řádku „Příklad“ vyšší cenu než všechny způsoby ve skupinách Začni hned a Velký projekt, patří do skupiny Začni hned, když je pro mě snadný, nebo do skupiny Velký projekt, když je náročný. Porovnávej jen ceny za kus, za zakázku nebo za měsíc. Stejnou skupinu napiš do jeho řádku „Skupina“ s důvodem za „protože“, nejvýš 14 slov. Skupina pořadí nemění. Graf nakreslí stránka plánu, proto ho tu nekresli. První 3 popiš jako číslo 1 ve vzoru, ostatní jako číslo 4, vždy i s ukázkou hotové věci a s tím, čím to uděláš nejsnáz. Důvody v řádku „Proč se to k tobě hodí“ piš slovy jako „baví tě“, „umíš“, „nejde ti“ nebo „nemusíš natáčet“. V řádku „Co budeš dělat“ dej jako ve vzoru i celou větu, co tím zákazník získá, třeba víc zákazníků, víc peněz nebo ušetřený čas, protože se platí za výsledek, ne za nástroj. U každého způsobu napiš i řádky „Druh výdělku“ jako v části z NA KONCI, „Co udělá AI“ a „Co uděláš ty“, každý nejvýš 14 slov: co za mě udělá AI a co přidám jen já, třeba svou zkušenost a kontrolu před zveřejněním. Řádek „První peníze“ začni „do 1 měsíce“, „za 1 až 3 měsíce“, „za 3 až 6 měsíců“ nebo „za víc než 6 měsíců“, pak „(odhad), protože“ a důvod nejvýš 10 slov.
+4. U každého způsobu napiš řádek „Jak získáš zákazníky a peníze“ jako ve vzoru. Odhadni, kdo je ideální zákazník a jaký jeho hlavní problém to vyřeší, a kde se tito lidé nebo firmy nacházejí, třeba na jakých platformách, ve skupinách nebo na místech. Napiš 2 nebo 3 nejlepší cesty, jak se ke mně dostanou: přes známé, jako inbound (sami mě najdou přes obsah, tržiště nebo vyhledávání), nebo jako outbound (oslovím je já). Zprávu ani postup oslovení nepiš. Jen 1× pod přehled napiš větu „Komu a jak smíš psát, ukáže kurz 03.“ a hned za ni větu o předchozím souhlasu, když ji píšeš. U způsobů ani pod seznamem je neopakuj. Způsob smí mít 1 až 3 části, které se navzájem živí: 1 přivede lidi, další je to, za co zaplatí. Co vytvořím 1×, prodám stejným lidem podruhé v jiné podobě. U každé části napiš, kdo platí, za co, jak často a přes co, bez částky. Aspoň 1 část má cenu nebo sazbu za kus z otevřené stránky a nese můj cíl. Část, kterou platforma platí jen podílem, označ „navíc, do cíle nepočítám“. Když žádnou placenou část nechci, přidej 1 s cenou a označ ji „návrh, můžeš smazat“. Když cenu celého způsobu nenajdeš, najdi cenu jeho placené části u prodejce, který ji prodává samostatně, a způsob nech. Vyměň ho za podobný, jen když nenajdeš cenu ani sazbu u žádné jeho části. U služby dej, kde to jde, platbu 1× za nastavení a pak každý měsíc za správu, protože měsíční platba drží příjem.
+5. Do řádku „Příklad“ spočítej, kolik prodejů nebo zhlédnutí potřebuju na svůj měsíční cíl z části „Můj start“: cíl ÷ cena, nahoru, nejvýš na 2 platné číslice. Cenu ber v měně cíle z nabídky v řádku „Za kolik to prodávají jiní“ nebo „Kolik za to platí platforma“, z trhu, kde budu prodávat, jinak nejnižší, a opiš její název. Počítej jen s částí, která má cenu nebo sazbu za kus. Řádek piš větou bez ÷ a = jako ve vzoru, za cenu dej „za měsíc“, „za kus“, „za zakázku“ nebo „za 1 000 zhlédnutí“. Když cíl v penězích nemám, napiš „Na 1. placenou zakázku nebo prodej stačí 1 <kus> za asi <částka> <měna> z nabídky „<název>“ výš.“ a stejnou poslední větu jako ve vzoru. Jen u služby, a jen když znáš moje hodiny i čas na 1 klienta z otevřené stránky, připiš to na vlastní řádek „Kolik klientů zvládnu“, protože řádek „Příklad“ končí větou o garanci, jinak ho vynech. U peněz od platformy dej do „Na co pozor“ její podmínky výplaty, jen když je máš z otevřené stránky. Když je nemáš, napiš tam jen jiné riziko toho způsobu. Když platforma na své stránce píše, za jaký obsah neplatí, porovnej to s tím, jak budu obsah dělat. Když se to na můj způsob hodí, ten příjem v plánu nepočítej a navrhni podobu, za kterou platí, nebo jiný zdroj peněz.
 6. U prvních 3 hledej 1 nebo 2 aktuální poptávky nebo kampaně, které ještě běží, jen z otevřené stránky, s odkazem a „viděno“. Na stránce s poptávkami neber jen hledání podle slova, ale otevři i její seznam kategorií a kategorii, která se k tomu hodí. Když nic otevřeného nenajdeš, řádek „Teď to shání“ vynech a nic o tom nepiš. U každého způsobu dej řádek „Kdo to už dělá“: u prvních 3 způsobů 2 nebo 3, u ostatních aspoň 1 skutečný kanál, firmu nebo produkt, které tímhle způsobem už vydělávají, jen z jejich otevřené stránky, s odkazem a „viděno“; hodí se i prodejce, od kterého máš cenu. Když platí platforma nebo provize a prodejce nemáš, cíleně vyhledej a otevři stránku kanálu, knihy nebo webu, který tak už vydělává, aby tenhle řádek nechyběl. Napiš, co přesně dělají, a 1 číslo tak, jak je na stránce, třeba odběratele, recenze nebo prodeje. Když tam číslo není, vynech ho. Tržiště nebo platforma samy o sobě sem nepatří, jen ten, kdo na nich prodává nebo vydělává, třeba kanál, web nebo řada knih pod názvem firmy nebo značky, nikdy pod jménem člověka. Kolik vydělali, nepiš.
 7. Po mé volbě hledej a napiš podrobný návod, jak to udělám, vyzkouším a ukážu známým. Kroky piš v rozkazovacím způsobu a cíl v budoucím čase, třeba „Pošli ukázku na svůj e-mail.“ nebo „Na konci budeš mít hotovou ukázku pro známé.“ Klienty řeším později.
 
@@ -21,10 +21,10 @@ VZOR ODPOVĚDI:
 Tohle je jen ukázka tvaru odpovědi pro vymyšleného člověka. Pořadí částí a nadpisy dodrž, řádky přizpůsob mně a mému zadání, obsah piš jen podle mě a podle toho, co opravdu najdeš.
 
 ### Přehled
-• Začni hned (pro tebe snadné, vyšší cena): 2, 5
-• Velký projekt (pro tebe náročné, vyšší cena): 1, 7
-• Malý přivýdělek (pro tebe snadné, nižší cena): 3, 4, 6
-• Odložit (pro tebe náročné, nižší cena): 8, 9, 10
+• Začni hned (pro tebe snadné, vyšší výdělek): 2, 5
+• Velký projekt (pro tebe náročné, vyšší výdělek): 1, 7
+• Malý přivýdělek (pro tebe snadné, nižší výdělek): 3, 4, 6
+• Odložit (pro tebe náročné, nižší výdělek): 8, 9, 10
 
 Komu a jak smíš psát, ukáže kurz 03.
 
@@ -35,6 +35,8 @@ Komu a jak smíš psát, ukáže kurz 03.
 • Co budeš dělat: Nahraješ svou obrazovku, jak v tabulce vedeš příjmy a výdaje. Videa prodáš jako kurz. Majitel kavárny pak každý měsíc za 10 minut pozná, kolik vydělal.
 • Ukázka hotové věci: Krátká videa pro majitele kavárny a tabulka ke stažení.
 • Čím to uděláš nejsnáz: Claude ti napíše osnovu (seznam lekcí kurzu) a Loom nahraje obrazovku.
+• Co udělá AI: Z tvých poznámek napíše scénáře lekcí a k videím titulky.
+• Co uděláš ty: Natočíš své tabulky a každou lekci před zveřejněním zkontroluješ.
 • Jak získáš zákazníky a peníze (distribuce a monetizace):
   ◦ Pro koho: Majitelé malých kaváren a obchodů, kteří si účty vedou sami.
   ◦ Hlavní problém: Na konci měsíce nevědí, jestli vydělali, a nemají čas to zjišťovat.
@@ -42,6 +44,7 @@ Komu a jak smíš psát, ukáže kurz 03.
   ◦ Jak se k tobě dostanou: Inbound přes tvoje krátká videa na YouTube a přes doporučení od známých podnikatelů.
   ◦ Jak ti zaplatí: 1× za celý kurz, kartou na prodejní stránce kurzu.
   ◦ Teď to shání: název seznamu poptávek, kolik jich je otevřených, odkaz a slovo viděno.
+• Druh výdělku: lidé · produkt 1× · můj obsah
 • Proč se to k tobě hodí:
   ◦ Zaujaly tě kurzy. Z kurzu, videí placených platformou a školení pro firmy je kurz nejlepší, protože se prodává bez schůzek.
   ◦ Baví tě tabulky.
@@ -55,20 +58,26 @@ Komu a jak smíš psát, ukáže kurz 03.
     ▪ název nabídky: cena i s měnou, odkaz, rok
 • Kdo to už dělá: název kanálu, firmy nebo produktu, co přesně dělá, veřejné číslo ze stránky, odkaz a slovo viděno.
 • Na co pozor: Kurz musíš umět i prodat, takže první peníze přijdou později než u služby.
-• Příklad: kolik prodejů za cenu z řádku „Za kolik to prodávají jiní“ nebo „Kolik za to platí platforma“ u tohoto způsobu potřebuješ na svůj cíl tržeb za měsíc, s kulatými čísly.
+• Příklad: Na cíl 10 000 Kč měsíčně potřebuješ asi 13 prodejů při ceně asi 790 Kč za kus z nabídky „název nabídky“ výš. Je to příklad tržeb před náklady a daněmi, ne garance.
+• První peníze: za 3 až 6 měsíců (odhad), protože kurz musíš nejdřív natočit a pak prodat.
 
 ---
 
 #### 4. Šablony tabulek pro řemeslníky
-• Skupina: Malý přivýdělek.
+• Skupina: Malý přivýdělek, protože tabulky už umíš, ale šablona vydělá méně než služba.
 • Co budeš dělat: S Claudem uděláš v Google Tabulkách tabulku, která malíři spočítá zisk každé zakázky. Prodáš ji mnoha řemeslníkům. Malíř pak uvidí, které zakázky se mu nevyplatí.
 • Ukázka hotové věci: Tabulka „Zisk zakázky“, kam malíř zapíše metry, barvu a hodiny a uvidí, kolik vydělal.
 • Čím to uděláš nejsnáz: Claude ti napíše vzorce a Google Tabulky ji uloží ke stažení.
+• Co udělá AI: Z tvého postupu napíše vzorce a popis šablony na tržiště.
+• Co uděláš ty: Vyzkoušíš tabulku na 3 svých zakázkách a opravíš chyby.
 • Pro koho a s jakým problémem: Malíři a řemeslníci, kteří nevědí, kolik jim zakázka vydělala.
 • Jak získáš zákazníky a peníze: Jsou ve skupinách řemeslníků na Facebooku. Šablonu si sami najdou na tržišti (inbound) nebo ji doporučí známí. Zaplatí 1× při koupi.
+• Druh výdělku: firmy · produkt 1× · tržiště
 • Proč se to k tobě hodí: Baví tě tabulky a pracovat na ní můžeš, kdy chceš.
 • Za kolik to prodávají jiní: Svět (název tržiště), název nabídky, cena i s měnou, odkaz a rok.
 • Kdo to už dělá: název firmy nebo produktu, co přesně dělá, odkaz a slovo viděno.
+• Příklad: Na cíl 10 000 Kč měsíčně potřebuješ asi 34 prodejů při ceně asi 300 Kč za kus z nabídky „název nabídky“ výš. Je to příklad tržeb před náklady a daněmi, ne garance.
+• První peníze: do 1 měsíce (odhad), protože šablonu uděláš za pár večerů.
 
 ---
 
@@ -112,7 +121,8 @@ V části bude:
 • Konkrétně: hotová věc a pro koho je: 2 nebo 3 druhy firem, skupina lidí, nebo diváci
 • Co budu prodávat: službu, vlastní produkt, nebo cizí produkt za provizi
 • Proč: jen moje slova z části „Můj start“, nikdy věty z tohoto zadání
-• Jak mi budou platit: jak, třeba za kus, každý měsíc nebo za zhlédnutí, bez částky
+• Jak mi budou platit: na 1 řádku 1 až 3 části, nejdřív ta s cenou, u každé kdo platí, za co a jak často, bez částky, část placená jen podílem s „navíc, do cíle nepočítám“
+• Druh výdělku: 3 údaje oddělené „ · “ pro část, která nese cíl: kdo platí (firmy, lidé, nebo platforma), za co (služba měsíčně, zakázka 1×, produkt 1×, členství měsíčně, provize za prodej, nebo sazba platformy za kus) a kudy kupující přijdou (známí, můj obsah, tržiště, nebo veřejné poptávky), třeba „lidé · produkt 1× · můj obsah“
 • Za kolik to prodávají jiní: cena, sazba nebo odhad, název nabídky, celý odkaz jako text a rok
 • Hodiny týdně: jen číslo z části „Můj start“, a když tam není, řádek vynech beze slova
 • Na později: 2 další způsoby

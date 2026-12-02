@@ -4,6 +4,7 @@ is a code table, until the manifest has a slot marker (ARCH-5)."""
 import re
 
 from radky import QUOTE_RE, bez_vs, nadpis
+from starsi import tvar
 from tvary import KARTA
 from zdroj import NAPOVEDA, slabe
 _SLOVO = r"[^\W\d_]+"
@@ -163,6 +164,7 @@ def prirad(plan, kandidati, hlasit=lambda s: True):
         occ = [i for i, line in enumerate(plan.lines) if nadpis(line) and test(line)]
         if not occ:
             continue
+        group = [tvar(s, occ, lambda i, r: _ma_tvar(plan, i, [r])) for s in group]
         rows = [[(r, _radek_re(r["emoji"], r["prefix"])) for r in s["cards"]["rows"]] for s in group]
         missing = [[_chybi(plan, i, rs) for rs in rows] for i in occ]
         pick = _prirad([[len(x) for x in m] for m in missing], [hlasit(s) for s in group]) if len(group) > 1 \
@@ -218,7 +220,8 @@ def pocty(plan, hits, sekce, counts, lessons, nalez):
     for c in counts:
         if c["cast"] not in lessons or not c.get("section") or c["per"].startswith("obor:"):
             continue
-        s = next((x for x in sekce if x.get("lekce") == c["cast"] and x["heading"] == c["section"]), None)
+        s = next((x for x in [h[1] for h in hits] + sekce
+                  if x.get("lekce") == c["cast"] and x["heading"] == c["section"]), None)
         if s is None:
             continue
         shape = s["cards"]["shapes"][c["shape"]] if "shape" in c else None

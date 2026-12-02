@@ -8,6 +8,7 @@ from pathlib import Path
 
 from obrazky_gif import check_gifs
 from obrazky_nabidka import LOOKS, SCENES, STYLES, TEXT_FIELDS, check_brand, check_offer, missing_multiplier, package_areas
+from obrazky_nabidka import check_gift
 from obrazky_obrazovka import asset_areas, check_product, check_scene, check_screen, look_of  # noqa: F401 (asset_areas: public door)
 from obrazky_texty import LETTERS, MONEY, Stop, check, image_type, names, norm, tokens, words
 from obrazky_web import carousels, check_files, relative, asset_rules
@@ -125,6 +126,7 @@ def _asset(b, a, w, ctx, err):
             for nm in names(s, ctx["own"]):
                 err.append(w + " %s: „%s“ vypadá jako jméno člověka nebo firmy. Jména na ukázce nejsou, "
                            "ukaž čas a počet osob; běžné slovo piš malým písmenem" % (f, nm))
+    check_gift(a, _texts(areas), lang, w, err)
     if kind == "part":
         items = (o.get("items") if offer_ok else None) or []
         it = a.get("item")
@@ -132,7 +134,7 @@ def _asset(b, a, w, ctx, err):
             err.append(w + ": part má „viewer“ kupujici a „item“, číslo části z offer.items od 1")
         elif not any(norm(str(t)) == norm(str(items[it - 1].get("label"))) for t in _texts(areas)):
             err.append(w + ": part nese v „areas“ doslova název své části „%s“" % items[it - 1].get("label"))
-    elif viewer == "kupujici" and not later:
+    elif viewer == "kupujici" and not later and not a.get("format"):
         group = ctx["groups"].get(str(a.get("carousel"))) or [a]
         own = [areas if x is a else x.get("areas") or [] if _areas_ok(x.get("areas") or []) else [] for x in group]
         seen = [t for x in own for t in _texts(x)] + list(pc.values())

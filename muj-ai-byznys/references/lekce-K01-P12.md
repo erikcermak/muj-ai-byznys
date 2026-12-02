@@ -19,8 +19,8 @@ JAK NA TO:
 5. Do B dej obory s drahou ruční prací, kterým AI skoro nikdo nenabízí. Zakázky tam bývají velké, ale domluvit zakázku trvá třeba 1 až 3 měsíce.
 6. Do C dej obory, kde firem přibývá a kde zákazníci těch firem platí z vlastní kapsy, ne pojišťovna ani stát. Zakázky jsou menší, ale pravidelné.
 7. Obor, kde AI nabízí skoro každý, navrhni jen tehdy, když patří do A nebo na něj míří můj způsob, protože bez známých tam klienta nenajdeš.
-8. Když prodávám lidem, ne firmám, navrhni skupiny lidí se stejným trápením.
-9. Do „Moje doporučení“ dej 1. obor z každého písmene a ke každému napiš i, jak mi firmy zaplatí, třeba 1× za zakázku nebo každý měsíc, bez částky.
+8. Když prodávám lidem, dej do A, B a C skupiny lidí se stejným trápením, ke kterým mě dovede cesta z řádku „Druh výdělku“. Do A dej lidi, které znám nebo kteří mě sledují. Do B ty, kdo za řešení zaplatí nejvíc, a do C ty, kterých přibývá. Body 4 až 6 platí, jen když platí firmy.
+9. Do „Moje doporučení“ dej 1. obor z každého písmene a ke každému napiš i, jak mi zaplatí, třeba 1× za zakázku nebo každý měsíc, bez částky.
 
 VZOR ODPOVĚDI:
 Tohle je jen ukázka tvaru odpovědi pro vymyšleného člověka. Pořadí částí a nadpisy dodrž, řádky přizpůsob mně a mému zadání, obsah piš jen podle mě a podle toho, co opravdu najdeš.

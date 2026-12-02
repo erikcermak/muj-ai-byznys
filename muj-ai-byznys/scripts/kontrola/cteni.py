@@ -9,7 +9,8 @@ from cast import PREHLED, useky
 from radky import bez_vs, nadpis
 
 NUM = r"\d{1,3}(?: \d{3})+(?:,\d+)?|\d+(?:,\d+)?"
-MONEY = re.compile(r"(%s) ?(?:Kč|€|EUR)(?!\w)" % NUM)
+MENA = r"Kč|€|EUR|£|GBP|\$|USD"  # the 1 currency list: Kč, €, £ and $ goals all reach the money checks
+MONEY = re.compile(r"(%s) ?(%s)(?!\w)" % (NUM, MENA))
 DATE = re.compile(r"(?<!\d)(\d{1,2})\. ?(\d{1,2})\. ?(\d{4})")
 ROW = re.compile(r"^([ \t]*)(?:>[ \t]*(?:(?:[-•◦*]|\d+\.)[ \t]+)?|(?:[-•◦*]|\d+\.)[ \t]+)\*\*(.+?):\*\*[ \t]*(.*)$")
 FIRST_STEP = re.compile(r"První (?:malý )?krok|👣|(?<!\d)1\. krok")

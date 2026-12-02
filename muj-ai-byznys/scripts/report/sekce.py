@@ -4,6 +4,7 @@ import re
 
 from .markdown import Para, Row, sentences
 from .obsah import CHAT_SENTENCE, path
+from . import pole
 from .zaklad import first_sentence, item, joined, listed, need, plural
 
 NEVER = ("Stav",)
@@ -23,12 +24,17 @@ class Sekce:
         return dict(key=first_sentence(mine.text), body=body)
 
     def zpusoby(self):
+        """Always open: the 4-field chart, then the ways table (pole.py), then „Jak budu vydělávat“."""
         ov = self.part("K01-P07", "Přehled")
         how = self.part("K01-P07", "Jak budu vydělávat")
-        body = [listed([b for b in ov.blocks if isinstance(b, Row)])]
+        z = need(pole.cti(self.text), "Přehled způsobů, který jde přečíst")
+        self.z, self.varovani = z, z.get("varovani") or []  # z: the AI cards read the same ways (vydelek.bloky)
+        kdy = getattr(self, "prvni", None)  # the calculator's first-money month (prehled.tiles)
+        body = [{"kind": "pole", "z": z}]
         body += [{"kind": "note", "text": b.text} for b in ov.blocks if isinstance(b, Para)]
+        body += [{"kind": "zpusoby", "z": z, "kdy": kdy}]
         body += [{"kind": "grp", "text": how.title}, listed([b for b in how.blocks if isinstance(b, Row)])]
-        return dict(key=self.key("Jak budu vydělávat"), body=body)
+        return dict(kind="open", key=self.key("Jak budu vydělávat"), body=body)
 
     def kde(self):
         part = self.part("K01-P07", "Moje doporučení")
@@ -143,4 +149,4 @@ class Sekce:
     def band(self):
         nxt = self.part("dodani", "Další kroky")
         r = need(nxt.row("Další krok"), "řádek „Další krok“ v části „Další kroky“")
-        return dict(kind="band", title_md="%s: %s" % (r.label, r.text), cta="Přidej se na Skoolu")
+        return dict(kind="band", title_md="%s: %s" % (r.label, r.text), cta="Přidej se do komunity AI Tvůrci")

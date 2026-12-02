@@ -20,16 +20,19 @@ class Page(HTMLParser):
     """Tags, attributes, text, tables and links of the page; text under a chrome class or tag is kept apart from plan
     text. `flat` is every text node in order with a newline at each block tag, so inline tags never split a match;
     a table cell is [text, badge text]; `cards` is the text of each card (a kontrakt.json section id); `chips` is
-    the whole text of each first-step chip (.hs-w, or a stray .hs-d/.hs-c)."""
+    the whole text of each first-step chip (.hs-w, or a stray .hs-d/.hs-c); `pole` is the ways chart (pole.py) as
+    {field key: [[number, name, main]]}, None without a chart, and `zpusoby` the ways table rows in the same form.
+    `sections`: the card ids of this page (kontrakt.json; default the full page's)."""
     CHROME_TAGS = {"header", "aside", "button", "title", "style", "script", "caption"}
 
-    def __init__(self):
+    def __init__(self, sections=None):
         super().__init__(convert_charrefs=True)
         self.stack, self.tags, self.plan, self.all, self.flat, self.ids = [], [], [], [], [], set()
         self.bodies, self.tables, self.cell = {"style": [], "script": []}, [], False
         self.chrome_cls = set(KONTRAKT["chrome_classes"])
-        self.cards, self.card, self.sections = {}, None, set(KONTRAKT["sections"])
+        self.cards, self.card, self.sections = {}, None, set(sections or KONTRAKT["sections"])
         self.chips = []
+        self.pole, self.zpusoby, self.way = None, [], None
 
     def chrome(self):
         return any(c for _, c, _ in self.stack)
@@ -56,6 +59,15 @@ class Page(HTMLParser):
         cls = set((a.get("class") or "").split())
         if "hs-w" in cls or (cls & {"hs-d", "hs-c"} and not any("hs-w" in x for _, _, x in self.stack)):
             self.chips.append("")
+        if cls & {"pole", "pc"} and self.pole is None:
+            self.pole = {}
+        if cls & {"pc", "zp-r"} and not void:
+            self.way = ["", "", bool(cls & {"pc-on", "zp-on"})]
+            if "pc" in cls:
+                key = next((c[2:] for _, _, x in self.stack for c in x if c.startswith("k-")), "")
+                self.pole.setdefault(key, []).append(self.way)
+            else:
+                self.zpusoby.append(self.way)
         c = tag in self.CHROME_TAGS or bool(cls & self.chrome_cls)
         if not void:
             self.stack.append((tag, c, cls))
@@ -71,6 +83,8 @@ class Page(HTMLParser):
             self.flat.append("\n")
         if tag in ("th", "td"):
             self.cell = False
+        if tag in ("li", "tr"):
+            self.way = None
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
@@ -96,6 +110,10 @@ class Page(HTMLParser):
                 c[1] += d
         if self.chips and any(x & {"hs-w", "hs-d", "hs-c"} for _, _, x in self.stack):
             self.chips[-1] += d
+        if self.way is not None:
+            for i, c in ((0, "zn"), (1, "zt")):
+                if any(c in x for _, _, x in self.stack):
+                    self.way[i] += d
         if not self.chrome():
             self.plan.append(d)
 

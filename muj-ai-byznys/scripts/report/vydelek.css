@@ -1,0 +1,45 @@
+/* The block under the tiles (vydelek.py): money chart card, community bridge, AI cards. Report tokens only; green and red live in graf.css. */
+.vy,.ai-sek{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.vy-h,.ai-h{margin:0;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-ink)}
+.vy-v{margin:0;font-size:24px;font-weight:800;line-height:1.3;color:var(--ink)}
+.vy .graf{--serif:Inter,system-ui,sans-serif;width:100%;margin:0 auto}
+.vy-g5{font-size:14px}
+.most{scroll-margin-top:calc(var(--head) + 24px)}
+.most-h{margin:0;font-size:24px;font-weight:800;line-height:1.3}
+.ai-h{font-size:14px}
+.ai-cas{display:flex;flex-direction:column;gap:8px;background:var(--tint);border-radius:14px;padding:16px 18px}
+.ai-k{margin:0;font-size:14px;font-weight:600;color:var(--grey)}
+.ai-r{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px}
+.ai-l{font-size:15px;font-weight:600;color:var(--grey)}
+.ai-r.ai-on .ai-l{color:var(--blue-ink)}
+.ai-bar{display:block;width:100%;height:12px}
+.ai-n{font-size:22px;font-weight:800;color:var(--ink);min-width:4.5ch;text-align:right}
+.ai-r.ai-on .ai-n{color:var(--blue-ink)}
+.ai-u{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.ai-kroky,.ai-ws{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.ai-krok,.ai-w{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ai-krok.ai-on{border-color:#bfdbfe;background:var(--tint)}
+.ai-tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.ai-on .ai-tag{background:var(--blue);color:#fff}
+.ai-t{margin:0;font-size:16px;color:var(--ink);line-height:1.4}
+.ai-hod{margin:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;color:var(--grey)}
+.ai-ar{width:16px;height:16px;flex:none;color:var(--grey)}
+.ai-s{font-weight:700;color:var(--blue-ink)}
+.ai-wn{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.ai-wn .pc-v{padding:2px 8px;border-radius:999px;background:var(--blue);color:#fff}
+.ai-wn .zn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--chip);font-size:14px}
+.ai-2{display:grid;grid-template-columns:1fr;gap:8px}
+.ai-c{border-radius:10px;padding:10px 12px;background:var(--chip)}
+.ai-c.ai-on{background:var(--tint)}
+.ai-c p{margin:0}
+.ai-c p+p{margin-top:4px;font-size:15px;color:var(--ink)}
+@media (max-width:599.98px){
+  .vy,.ai-sek{padding:18px 16px;border-radius:16px}
+  .vy-v,.most-h{font-size:20px}
+  .ai-r{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}
+  .ai-n{font-size:18px}
+}
+@media print{
+  .vy,.ai-sek,.ai-krok,.ai-w{break-inside:avoid}
+  .vy-v,.most-h{font-size:14pt}
+}

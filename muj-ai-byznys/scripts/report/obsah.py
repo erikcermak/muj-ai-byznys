@@ -13,11 +13,12 @@ NO_PRICE = ("neplatí se", "neplatí", "—", "-", "")
 
 # (chunk, part title or test, what to cover, card id). Everything else in the plan is chat-only. A card whose part is
 # missing shows the „Doplníš“ stub; coverage then excuses all parts of that card with 1 warning (only the hero is hard).
+# Mode „pole“: the Přehled rows are the ways chart, checked by structure (pokryti.pole), its paragraphs as text.
 # chunk None = the part as revised: per offer letter the sub-part of its latest version in chain order (verze.py).
 LETTER = re.compile(r"^[A-Z], ")
 INCLUDE = (
     ("ai-a-prace", "Co AI udělá s tvou prací", "all", "ai-a-prace"),
-    ("K01-P07", "Přehled", "own", "zpusoby"), ("K01-P07", "Jak budu vydělávat", "all", "zpusoby"),
+    ("K01-P07", "Přehled", "pole", "zpusoby"), ("K01-P07", "Jak budu vydělávat", "all", "zpusoby"),
     ("K01-P07", "Moje doporučení", "all", "kde-zacit"),
     ("K01-P12+P14", "Moje 3 obory", "all", "obory"), ("K01-P15", "Moji klienti", "all", "obory"),
     (None, "Moje nabídky", "all", "nabidky"),

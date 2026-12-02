@@ -2,7 +2,7 @@
 
 shots(b) -> [{file, slug, kind, viewer, caption, ratio, platform_copy, prompt, follow?, inspiration?}] in brief order.
 """
-from obrazky_obrazovka import split_areas, surface
+from obrazky_obrazovka import split_areas, surface, visual_look
 from obrazky_nabidka import LOOKS, SCENES, _lum, style_of
 import obrazky_gif as gif
 import obrazky_logo as logo
@@ -35,7 +35,8 @@ def shots(b):
         rule = (SCENES["text_rule"].format(language=SCENES["language"][lang]) if over or screen
                 else SCENES["no_text_rule"])
         if look:  # the look sets composition, camera and light; the scene only says what is in it
-            en = look["en"].replace("{visual}", look.get("visual_device" if screen else "visual_photo", ""))
+            shows = (LOOKS["looks"].get(visual_look(b, a)) or {}).get("visual") if screen else None  # a video or print is itself
+            en = look["en"].replace("{visual}", shows or look.get("visual_device" if screen else "visual_photo", ""))
             parts = [en.format(**c, on_accent=on_accent(c["accent"]), on_ink=on_accent(c["ink"]), scarcity=LOOKS["scarcity"] if b["offer"].get("scarcity") else "")] + ([LOOKS["this"] + " " + a["scene"]] if a.get("scene") else [])
             base = next((k for k in ("photo", "plain", "flat") if look.get(k)), None)
             parts.append(LOOKS["base_" + base if base else "base"].format(**about))
@@ -43,12 +44,12 @@ def shots(b):
         else:
             parts = [a.get("scene") or SCENES["package"]["scene"], SCENES["style"].format(**about),
                      LOOKS["system"].format(**about)]
-        on = surface(a) if over or screen else None  # the one place screen and page wording joins a prompt
+        on = surface(a, b) if over or screen else None  # the one place screen and page wording joins a prompt
         rule = SCENES["screen_rule"][on] + " " + rule if on else rule
         if over:
             parts += [SCENES["layout"]] + [_line(r, c["ink"]) for r in over]
         if screen:
-            parts += [SCENES["screen_layout"]] + [_line(r, c["ink"]) for r in screen]
+            parts += [SCENES["screen_layout_on"].get(on, SCENES["screen_layout"])] + [_line(r, c["ink"]) for r in screen]
         parts.append(SCENES["rules"].format(text_rule=rule if look else SCENES["device_rule"] + " " + rule))
         s = {"file": "%02d-%s" % (i, a["slug"]), "slug": a["slug"], "kind": a["kind"],
              "viewer": a.get("viewer", "kupujici"), "caption": a["caption"], "ratio": a["ratio"],

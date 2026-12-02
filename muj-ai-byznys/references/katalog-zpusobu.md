@@ -179,13 +179,13 @@ Aplikace pro agentury | Prodáváš agenturám nástroj, který nabízejí svým
 ## Obsah a publikum
 
 Kupuje: diváci, členové, značky.
-Hodí se: kdo chce tvořit pravidelně a vydrží měsíce bez příjmu. Pro příjem do 90 dní ne jako jediný způsob.
+Hodí se: kdo chce tvořit pravidelně a vydrží měsíce bez příjmu.
 Potom: vlastní nebo cizí produkt za provizi, u komunity osobní pomoc.
 
 Způsob | Co předáš | Filtr
 ---|---|---
 Vlastní kanál | Budeš točit naučná videa a divákům prodávat služby nebo produkty. | měsíce, mluví hodně, obličej
-YouTube bez obličeje | Vedeš YouTube kanál s AI obrazem a AI hlasem. | měsíce, skoro nemluví
+YouTube bez obličeje | Vedeš YouTube kanál s AI obrazem a AI hlasem a divákům prodáváš vlastní produkt. | měsíce, skoro nemluví
 AI influencer | Vytvoříš postavu na sítě a značky ti zaplatí za reklamu. | měsíce, skoro nemluví
 Profil bez obličeje | Vedeš profil na 1 téma a sledujícím prodáváš digitální produkt. | měsíce, skoro nemluví
 Placená komunita | Budeš vést skupinu a lidé ti budou každý měsíc platit za členství. | měsíce, obličej

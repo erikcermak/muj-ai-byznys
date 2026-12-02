@@ -2,11 +2,14 @@
  "style": "Professional UX/UI designer presentation of the real product in use, premium commercial photography or high-end 3D render, soft studio light, realistic shadows, crisp focus on the product, clean composition. Colour palette built strictly on {colors}. Mood: {mood}. Business: {industry}, serving {audience}.",
  "layout": "Layout top to bottom:",
  "screen_layout": "On the device screen, crisp and legible, top to bottom:",
+ "screen_layout_on": {"video": "On the video frame, crisp and legible, top to bottom:",
+  "print": "On the printed cover and pages, crisp and legible, top to bottom:"},
  "rules": "Rules: invent no brands; no real company logos, no Apple or other manufacturer marks on devices; no recognisable real people, faces only out of focus or not at all; no watermarks; no names of people or of other businesses anywhere, a booking shows only the listed lines; no star ratings or reviews. {text_rule}",
  "device_rule": "If a device is shown, it fills at least 60% of the frame, tilted under 10 degrees.",
  "screen_rule": {
   "device": "The device screen is crisp and readable and shows a real, detailed interface in its finished, filled-in state: every listed screen line is legible on it, every field, card, cell and row holds a listed line, a chart shape, a bar, a slider, a toggle, a check mark or a photo, never a grey placeholder bar or fake text, thumbnails nested inside cards show only photos and shapes, and its only digits are those of its listed screen lines, a clock or calendar days.",
-  "print": "The printed pages show their finished, filled-in state: every table cell, box, marker and rating circle holds a listed line, small typeset text, a check mark or a filled mark, never a blank box or a grey placeholder bar."
+  "print": "The printed pages show their finished, filled-in state: every table cell, box, marker and rating circle holds a listed line, small typeset text, a check mark or a filled mark, never a blank box or a grey placeholder bar.",
+  "video": "The video frame is crisp and readable like a real paused video: every listed screen line is legible on it as the video's own title text, the rest of the frame is a real still of the topic, a play button and a progress bar, never a web page, form or placeholder bar, and its only digits are those of its listed lines."
  },
  "blank_scene": {
   "neg": "\\b(?:no|without)\\b(?: [\\w-]+){0,2}|\\btext-?free\\b|placeholder|lorem ipsum|dummy text",
@@ -30,7 +33,6 @@
   "title": "Title",
   "item": "Row with a small check mark, label left, value right",
   "bonus": "Bonus row, label left, value right",
-  "total": "Total value line, label left, amount crossed out right",
   "price": "Big price",
   "price_monthly": "Small line under the price",
   "first_year": "Small line: price for the first year",
@@ -39,12 +41,10 @@
   "scarcity": "Small note at the bottom",
   "words": {
    "cs": {
-    "bonus": "Bonus",
-    "total": "Celková hodnota"
+    "bonus": "Bonus"
    },
    "sk": {
-    "bonus": "Bonus",
-    "total": "Celková hodnota"
+    "bonus": "Bonus"
    }
   }
  },

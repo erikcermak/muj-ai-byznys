@@ -37,7 +37,7 @@ Každý obrázek z generátoru má vypadat jako ukázka od špičkového UX/UI d
 - Looky jsou pevné: reklama (`ad`) má `reklama-feed` nebo `reklama-pribeh`, příspěvek (`post`) `karusel-slide` a balíček (`package`) `balicek-karta` nebo `balicek-foto`, jinak skript brief vrátí.
 
 ## 2. Sada pro každý plán
-- Pro každou nabídku je výchozích 8 obrázků podle `ukazky.md`, část 9. První 2 jsou ukázka produktu pro zákazníky klienta, look podle `product` v `brief.json`:
+- Pro každou nabídku je výchozích 8 obrázků podle `ukazky.md`, část 9. První 2 jsou ukázka hotové věci pro zákazníka (`ukazky.md`, část 2), look podle `product` v `brief.json`:
 
 | `product` | Looky ukázky |
 |---|---|
@@ -48,8 +48,9 @@ Každý obrázek z generátoru má vypadat jako ukázka od špičkového UX/UI d
 | `agent` | `agent-landing`, `agent-pracovna`, `chat-mobil` |
 | `app` | `app-svetly`, `app-tmavy`, `web-monitor` |
 | `obraz` | `obraz-obyvak`, `obraz-svetly`, `obraz-detail` |
+| `video` | looky z `products.video` v `scripts/obrazky-looky-2.json`: náhled videa, přehrávač, stránka kanálu |
 
-- Reklama, příspěvek a část se zařízením ve `scene` ukážou na obrazovce řádky ukázky produktu, nebo vlastní `screen` (`obrazky-claude-code.md`, část 2). Digitální produkt = 1 velké zařízení s obrazovkou a 2 až 3 řádky přínosu, služba = 1 velká fotka. Vždy nejvýš 1 obrazovka.
+- Reklama, příspěvek a část ukážou hotovou věc jako ukázka (`ukazky.md`, část 2). Se zařízením ve `scene` mají na obrazovce řádky ukázky produktu, nebo vlastní `screen` (`obrazky-claude-code.md`, část 2).
 - 2 reklamy do příspěvků jsou 2 různé varianty: jiný úhel, jiný nadpis, jiná fotka. Nadpis řekne, co to je a pro koho, a nese cenu nebo garanci.
 - Reklama je `kind` ad s `platform_copy` (primary_text, headline, cta „Další informace“). Galerie ji sama ukáže v příspěvku na Facebooku a Instagramu, ve Story a v Reels, se štítkem AI. Rámeček aplikace do `scene` nepiš.
 - Na obrázku nejsou ikony ani loga, jen malé fajfky u vypsaných řádků. Jen ukázky webu dostanou do navigace logo z vlastního webu člověka (`znacka-z-webu.md`). Každý štítek a tlačítko má svůj text v `areas`, jinak je to prostý tvar.

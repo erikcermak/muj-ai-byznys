@@ -1,15 +1,17 @@
-"""Prehled fact rules (fakta.py): „📋 Můj plán na 1 pohled“ copies other parts word for word (F-PREHLED) and its tiles
-come from 1 named source row each (F-DLAZDICE). The tile table is a code table until the manifest has source-row keys
-(ARCH-5).
+"""Prehled fact rules (fakta.py): „📋 Můj plán na 1 pohled“ copies other parts word for word (F-PREHLED); its 4 tiles
+are the calculator's (penize.py), so a plan with the input block has no written „… na 1 pohled“ rows and no date in
+„Plán v 1 větě“ (the short page's cover has no dates, ruling 7).
 """
-from cast import PREHLED
-from cteni import CISLA, MESIC, MONEY, _first_step, _last, _money
-from karty import HLAVNI
+import re
 
-# Tile -> (source part, source row) per casti.md „📋 Můj plán na 1 pohled“: a row label, 1 = the part's 1st row,
-# MESIC = the month sub-row where the goal is met. An unknown tile is checked against every part.
-TILES = {"Cíl": (CISLA, "Cíl měsíčně"), "Čas": (CISLA, "Kolik klientů zvládnu"), "Cena": ("Moje ceny", 1),
-         "K cíli": (CISLA, MESIC)}
+import penize
+from cast import PREHLED
+from cteni import DATE, MONEY, _first_step
+
+_MESIC = "|".join(sorted(set(penize.MESICE + penize.MESICE_2 + penize.V_MESICI), key=len, reverse=True))
+DATUM = re.compile(r"%s|(?:\b(?:ve?|od|do|na|po|před|koncem|začátkem)\s+)?\b(?:%s)\b(?:\s+\d{4})?" % (DATE.pattern,
+                                                                                                   _MESIC), re.I)
+from karty import HLAVNI
 
 
 def _prehled(p, chunks, out):
@@ -48,45 +50,13 @@ def _prehled(p, chunks, out):
             if src is None or not any(v.rstrip(".") in p.lines[k] for k in own):
                 out.append(("F-PREHLED", i, "Zkopíruj větu slovo od slova z 1 řádku části „%s“%s." % (
                     name, " pro hlavní obor %s" % main if main else ""), (p.at.get(src[0]),) if src else ()))
-    _dlazdice(p, rows, head, out)
-
-
-def _zdroj(p, src, row):
-    """(line index or None, what) of the 1 source row of a tile in part span `src`."""
-    if row == 1:
-        first = p.rows(src)
-        return (first[0][0] if first else None), "1. řádku"
-    if row == MESIC:
-        goal = _money(p.row(src, "Cíl měsíčně")[1] or "")[0]
-        months = p.months(src)
-        met = [i for i, v in months if goal and _last(v) >= goal]
-        return (met[0] if met else months[-1][0] if months else None), "podřádku měsíce, kdy cíl vyjde"
-    return p.row(src, row)[0], "řádku „%s“" % row
-
-
-def _dlazdice(p, rows, head, out):
-    tiles = {lab[:-len(" na 1 pohled")]: iv for lab, iv in rows.items() if lab.endswith(" na 1 pohled")}
-    for name in TILES:
-        if name not in tiles:
-            out.append(("F-DLAZDICE", head, "Přidej řádek „%s na 1 pohled: číslo · slova“." % name, ()))
-    for name, (i, v) in tiles.items():
-        sides = v.rstrip(".").split(" · ")
-        if len(sides) != 2 or not sides[0][:1].isdigit():
-            out.append(("F-DLAZDICE", i, "Napiš dlaždici jako „číslo · slova“, obojí z 1 uložené části.", ()))
-            continue
-        part, row = TILES.get(name, (None, None))
-        src = p.part(part) if part else None
-        if src:
-            at, what = _zdroj(p, src, row)
-            hay, where = (p.lines[at] if at is not None else ""), "%s části „%s“" % (what, part)
-        else:
-            at, hay = None, "\n".join(l for k, l in enumerate(p.lines) if p.at.get(k) != PREHLED)
-            where = "části „%s“" % part if part else "plánu"
-        for side in sides:
-            if side not in hay:
-                out.append(("F-DLAZDICE", i, "„%s“ zkopíruj slovo od slova z %s." % (side, where),
-                            (p.at.get(at if at is not None else src[0]),) if src else ()))
-    goal, reach = (_money(tiles[k][1])[0] if k in tiles else None for k in ("Cíl", "K cíli"))
-    if goal and reach is not None and reach < goal:
-        fix = "„K cíli“ je menší než „Cíl“: dej tam součet, který cíl splní."
-        out.append(("F-DLAZDICE", tiles["K cíli"][0], fix, ()))
+    if penize.blok(p) and "Plán v 1 větě" in rows:
+        i, v = rows["Plán v 1 větě"]
+        for m in DATUM.finditer(v):
+            out.append(("F-PREHLED", i, "„Plán v 1 větě“ piš bez data: smaž „%s“, měsíce ukáže stránka plánu."
+                        % m.group(0), ()))
+    if penize.blok(p):  # the 4 tiles come from the calculator (penize.py) once the input block exists
+        for lab, (i, _) in rows.items():
+            if lab.endswith(" na 1 pohled"):
+                out.append(("F-PREHLED", i, "Řádek „%s“ smaž: dlaždice počítá kód z bloku „%s“." % (lab, penize.BLOK),
+                            ()))

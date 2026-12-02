@@ -5,6 +5,7 @@
  "inspiration_rule": "The attached image is only a style reference by another designer: take its composition, camera angle, light, spacing and type hierarchy. Copy none of its words, logos, brand names, people, photos or artwork; every word comes from the list below.",
  "looks": {
   "kniha-obalka": {
+   "visual": "one printed guide or e-book, large and slightly turned on a calm surface, the listed screen lines set on its cover and open page",
    "ratios": [
     "16:9",
     "3:2"
@@ -16,6 +17,7 @@
    "print": true
   },
   "kniha-balicek": {
+   "visual": "one printed guide or e-book, large and slightly turned on a calm surface, the listed screen lines set on its cover and open page",
    "ratios": [
     "16:9",
     "3:2"
@@ -27,6 +29,7 @@
    "print": true
   },
   "kniha-stranky": {
+   "visual": "one printed guide or e-book, large and slightly turned on a calm surface, the listed screen lines set on its cover and open page",
    "ratios": [
     "16:9",
     "3:2"
@@ -38,6 +41,7 @@
    "print": true
   },
   "kniha-otevrena": {
+   "visual": "one printed guide or e-book, large and slightly turned on a calm surface, the listed screen lines set on its cover and open page",
    "ratios": [
     "4:3",
     "3:2",
@@ -50,6 +54,7 @@
    "print": true
   },
   "kniha-na-stole": {
+   "visual": "one printed guide or e-book, large and slightly turned on a calm surface, the listed screen lines set on its cover and open page",
    "ratios": [
     "4:3",
     "4:5",

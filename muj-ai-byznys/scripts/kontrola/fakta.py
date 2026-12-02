@@ -13,7 +13,14 @@ from cast import PREHLED
 from cteni import _Plan
 from pohled import _prehled
 from pravidla import ukazka
-from vazby import _cil, _garance, _krok, _nastroj, _osloveni, _skore, _zivnost
+import vyroba
+import zpusoby
+from vazby import _cena, _cil, _garance, _krok, _nastroj, _osloveni, _skore, _zivnost
+
+
+def _zpusoby(p, out):
+    """K01-P07 cards (zpusoby.py) and the AI production line with its costs and savings (vyroba.py)."""
+    out += [(kod, i, oprava, ()) for kod, i, oprava in zpusoby.kontrola(p)] + vyroba.kontrola(p)
 
 
 LEVEL = {"F-KROK": "varování", "F-ZIVNOST": "varování", "F-OSLOVENI": "varování"}
@@ -35,7 +42,7 @@ def nalezy(lines, chunks, cast, nalez, poradi=()):
     if not p.chunks:
         return []
     raw = []
-    for rule in (_cil, _krok, _nastroj, _zivnost, _garance, _osloveni, _skore):
+    for rule in (_cil, _cena, _krok, _nastroj, _zivnost, _garance, _osloveni, _skore, _zpusoby):
         rule(p, raw)
     if PREHLED in p.pos:
         _prehled(p, chunks, raw)

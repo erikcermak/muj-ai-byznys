@@ -3,14 +3,17 @@ also-involved chunk ids) for facts that tie 1 part to another: goal maths, the 1
 the 🏆 guarantee name and dates, outreach caps, no problem score where people pay.
 """
 import re
+import sys
+from pathlib import Path
 
+import penize
 from cast import PREHLED
-from cteni import CISLA, FIRST_STEP, MONEY, NUM, ROW, _date, _first_step, _last, _money, _num
+from cteni import CISLA, FIRST_STEP, MENA, MONEY, NUM, ROW, _date, _first_step, _money, _num
 from karty import karta
 from radky import nadpis
 
 START = "muj-start"  # sent first: a first step there is never fixed (CR-13)
-TERM = r"(?:%s)(?: ?(?:Kč|€|EUR))?(?: (?!a )[^\W\d_][\w-]*){0,3}" % NUM
+TERM = r"(?:%s)(?: ?(?:%s))?(?: (?!a )[^\W\d_][\w-]*){0,3}" % (NUM, MENA)
 EXPR_END = re.compile(r"(%s(?: ?(?:[×÷+−]|(?<= )-(?= )) ?%s)+)[ ,.]*$" % (TERM, TERM))
 TOKEN = re.compile(r"%s|[×÷+−]|(?<= )-(?= )" % NUM)
 GUARANTEE = "🧯 Když to nevyjde"
@@ -18,9 +21,9 @@ SCORE = re.compile(r"\((?:10|\d) z 10\b")
 # Payer slot of the K01-P15 row „Co to firmu stojí“ (karty.VOLNE): another word = people pay (lekce-K01-P15.md).
 PAYER = re.compile(r"(?:Co to|Kolik) ([^\W\d_]+) (?:problém )?stojí$")
 SCORED = ("K01-P12+P14", "K01-P15", "K01-P20", "K01-P24")
-# SK „Garancia“; a platform pays: no guarantee of ours (cena.md, hormozi-nabidka.md)
+# SK „Garancia“; someone else pays (a platform, a shop): no guarantee of ours (cena.md, hormozi-nabidka.md)
 NAMED = re.compile(r"^(?:Garance|Garancia) „[^“\n]+“"
-                   r"|^„?Netýk(?:á se|a sa), platí platforma")
+                   r"|^„?Netýk(?:á se|a sa), platí \S")
 
 
 def _calc(expr):
@@ -39,8 +42,6 @@ def _calc(expr):
 
 def _bad_sum(value):
     """The first `a × b … ➜/= c` step in value whose result is wrong (rounded to the shown decimals), else None."""
-    if "$" in value or "%" in value:
-        return None
     segs = re.split(r"➜|=", value)
     for left, right in zip(segs, segs[1:]):
         e, r = EXPR_END.search(left.strip()), re.match(r"\s*(%s)" % NUM, right)
@@ -58,22 +59,19 @@ def _bad_sum(value):
 def _cil(p, out):
     span = p.part(CISLA)
     gi, gv = p.row(span, "Cíl měsíčně")
+    out += [(kod, i, oprava, ("cisla",)) for kod, i, oprava in penize.kontrola(p)]
     goal, shown = _money(gv or "")
     if not goal:
         return
     months = p.months(span)
-    if not months:
+    if not months and not penize.blok(p):
         out.append(("F-CIL", gi, "Rozepiš cíl po měsících „Měsíc 1, …“ až do měsíce, kdy vyjde.", ()))
     for i, v in months:
         bad = _bad_sum(v)
         if bad:
             out.append(("F-CIL", i, "Výpočet nesedí: %s. Přepočítej ho." % bad, ()))
-    if months:
-        i, v = months[-1]
-        if MONEY.search(v) and _last(v) < goal:
-            out.append(("F-CIL", i, "Poslední měsíc nedá cíl %s: přidej dražší způsob, nebo cíl sniž." % shown, ()))
     days = p.chunk("prvnich-30-dni")
-    twice = re.compile(r"(?<!\d)(?<!\d )%s ?(?:Kč|€|EUR)? ?÷" % re.escape(shown))
+    twice = re.compile(r"(?<!\d)(?<!\d )%s ?(?:%s)? ?÷" % (re.escape(shown), MENA))
     for i in range(*days) if days else ():
         if twice.search(p.lines[i]):
             out.append(("F-CIL", i, "Cíl počítá jen část „Čísla mého byznysu“: tady jen zopakuj její měsíc 1.",
@@ -83,6 +81,28 @@ def _cil(p, out):
         if m.group(0) not in p.text(span):
             out.append(("F-CIL", ci, "Částka %s v části „Čísla mého byznysu“ není: zopakuj její měsíc 1." % m.group(0),
                         ("cisla",)))
+
+
+def _cena(p, out):
+    """F-CENA: the ⭐ package of every offer costs more than 0, read by the renderer's own sheet (report/nabidky.py)."""
+    if "K01-P21" not in p.pos:
+        return
+    scripts = str(Path(__file__).resolve().parent.parent)
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    from report.ulozeni import _Cteni
+    from report.zaklad import Chybi
+    r = _Cteni("\n".join(p.raw))
+    for o in r.offers:
+        L = o["letter"]
+        try:
+            sh = r.sheet(L)
+        except Chybi:
+            continue  # a missing table is V-STRANKA's finding
+        if not any((_money(c or "")[0] or 0) > 0 for c in (sh["price"], sh["monthly"])):
+            part = r.p.part("K01-P21", lambda t, L=L: t.startswith(L + ", "))
+            out.append(("F-CENA", (part.line if part else o["part"].line) - 1, "⭐ balíček nabídky %s stojí víc než "
+                        "0 Kč: dej mu cenu (za kus, nastavení nebo měsíčně), zdarma je jen dárek nebo ukázka." % L, ()))
 
 
 def _krok(p, out):

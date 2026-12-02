@@ -214,6 +214,13 @@
     "obraz-svetly",
     "obraz-detail"
    ]
+  },
+  "video": {
+   "preview": [
+    "video-nahled",
+    "video-prehravac",
+    "video-kanal"
+   ]
   }
  }
 }

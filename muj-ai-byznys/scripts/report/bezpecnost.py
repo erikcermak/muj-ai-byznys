@@ -4,10 +4,11 @@ import json, re
 from collections import Counter
 from pathlib import Path
 
+from .dlazdice import spocitane
 from .precti import KONTRAKT, b64sha, has, norm, shown_text, spaced
 from .html import BIDI, NAME, REL, SCORE, is_image, safe_url
 from .markdown import Para, Part, sentences
-from .odkazy import JOIN_REL, is_join
+from .odkazy import JOIN_REL, door
 from .verze import kontrola
 
 SCRIPTS = Path(__file__).parent.parent
@@ -20,12 +21,14 @@ DATA_IMG = re.compile(r"data:image/(?:png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+
 TOKEN = re.compile(r"[a-z0-9-]+")
 
 
-def head(doc, pg):
+def head(doc, pg, title=None, style=None):
+    """`title`/`style`: another page's own title and style pin (kontrakt.json kratce); lang, meta, CSP and script are shared."""
     err = []
     k, h = KONTRAKT, KONTRAKT["head"]
-    csp = k["csp"].format(script=k["script_sha256"], style=k["style_sha256"])
+    style = style or k["style_sha256"]
+    csp = k["csp"].format(script=k["script_sha256"], style=style)
     want = ['<html lang="%s">' % h["lang"], '<meta charset="utf-8">', '<meta http-equiv="Content-Security-Policy" content="%s">' % csp,
-            "<title>%s</title>" % h["title"]] + ['<meta name="%s" content="%s">' % kv for kv in h["meta"].items()]
+            "<title>%s</title>" % (title or h["title"])] + ['<meta name="%s" content="%s">' % kv for kv in h["meta"].items()]
     err += ["head: missing %s" % w for w in want if doc.count(w) != 1]
     n = Counter(t for t, _, _, _ in pg.tags)
     if n["meta"] != 2 + len(h["meta"]):
@@ -35,7 +38,7 @@ def head(doc, pg):
     styles, scripts = pg.bodies["style"], pg.bodies["script"]
     if len(styles) != 1:
         err.append("SEC-6: expected exactly 1 <style>")
-    elif b64sha(styles[0]) != k["style_sha256"]:
+    elif b64sha(styles[0]) != style:
         err.append("SEC-6: the style is not the pinned static style (sha256 differs)")
     if len(scripts) != 1:
         err.append("contract: expected exactly 1 inline <script>")
@@ -47,7 +50,7 @@ def head(doc, pg):
 
 
 def tags(pg, doc, out):
-    err, allow = [], KONTRAKT["tags"]
+    err, allow, values = [], KONTRAKT["tags"], {k: re.compile(v) for k, v in KONTRAKT["tag_values"].items()}
     for tag, attrs, parents, pcls in pg.tags:
         if tag not in allow:
             err.append("SEC-1: tag <%s> is not allowed" % tag)
@@ -59,9 +62,13 @@ def tags(pg, doc, out):
                 err.append("SEC-1: attribute %s on <%s> is not allowed" % (name, tag))
             elif re.search(r"javascript:|vbscript:|expression\(", val or "", re.I):
                 err.append("SEC-1: script in attribute %s on <%s>" % (name, tag))
+            elif name in values and not values[name].fullmatch(val or ""):
+                err.append("SEC-1: odd %s „%s“ on <%s>" % (name, (val or "")[:40], tag))
         for name in ("class", "id"):
             if a.get(name) and not all(TOKEN.fullmatch(x) for x in a[name].split()):
                 err.append("SEC-1: odd %s %r on <%s>" % (name, a[name][:40], tag))
+        if tag in ("text", "path") and "svg" not in parents:
+            err.append("SEC-1: <%s> outside an <svg>" % tag)
         if tag == "a":
             err += link(a, pg.ids, pcls)
         elif tag == "img":
@@ -84,10 +91,11 @@ def link(a, ids, pcls):
     if href.startswith("#"):
         return [] if href[1:] in ids else ["SEC-2: link %s points at no section" % href]
     err = [] if a.get("target") == "_blank" else ["SEC-2: link %s without target=\"_blank\"" % href[:60]]
-    if is_join(href):
+    name = {"join": "community", "call": "call"}.get(door(href))
+    if name:
         if a.get("rel") != JOIN_REL:
-            err.append("SEC-2: the community link without rel=\"%s\"" % JOIN_REL)
-        return err if "pill" in (a.get("class") or "").split() else err + ["SEC-2: the community link outside a button"]
+            err.append("SEC-2: the %s link without rel=\"%s\"" % (name, JOIN_REL))
+        return err if "pill" in (a.get("class") or "").split() else err + ["SEC-2: the %s link outside a button" % name]
     if not safe_url(href):
         return ["SEC-2: unsafe link %s" % href[:80]]
     if a.get("rel") != REL:
@@ -121,7 +129,8 @@ def _paras(part):
 
 def private(pg, plan):
     """SEC-9: no e-mail or phone in any text or attribute value (chrome too, after norm), and no line of the raw Můj
-    start chunk unless another part repeats it; a labelled row counts at any length, other lines from 12 characters."""
+    start chunk unless another part or the calculator's composed text (dlazdice.spocitane, CR-1) repeats it; a labelled
+    row counts at any length, other lines from 12 characters."""
     err = []
     for hay in [norm("".join(pg.flat))] + [norm(v) for v in pg.values()]:
         err += ["SEC-9: an e-mail address on the page (%s)" % m for m in EMAIL.findall(hay)]
@@ -130,6 +139,7 @@ def private(pg, plan):
     if start is None:
         return err
     rest = spaced(shown_text("\n".join(ln for n, ln in enumerate(plan.lines, 1) if not (start.line <= n <= start.end + 1))))
+    rest += " " + spaced(re.sub(r"<[^>]+>", " ", spocitane("\n".join(plan.lines))))
     page = spaced("".join(pg.flat))
     lines = [(r.label, r.text) for r in start.rows() if r.text]
     lines += [(None, x) for b in _paras(start) for x in sentences(b.text)]
@@ -172,6 +182,6 @@ def provenance(pg, keys, hosted):
     err, ok = [], backed(keys)
     for tag, attrs, _, _ in pg.tags:
         href = dict(attrs).get("href") if tag == "a" else None
-        if href and not href.startswith("#") and not is_join(href) and not ok(href):
+        if href and not href.startswith("#") and not door(href) and not ok(href):
             err.append("SEC-2: the link %s has no saved page or search hit" % href[:80])
     return err, []

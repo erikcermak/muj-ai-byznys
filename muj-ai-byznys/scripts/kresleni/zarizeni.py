@@ -71,9 +71,10 @@ FRAMES = {"phone": phone, "laptop": laptop, "tablet": tablet}
 RATIO = {"phone": 2.05, "laptop": .64, "tablet": .7}  # height / width
 
 
-def frame(c, kind, x, y, w, h, rows, words="", anchor="middle", floor=None):
+def frame(c, kind, x, y, w, h, rows, words="", anchor="middle", floor=None, render=None):
     """Largest device of `kind` in the box, its screen filled with `rows`; -> (dx, dy, dw, dh).
-    anchor "bottom" stands the device on the box bottom (a desk), else it is centred; screen text stays above `floor`."""
+    anchor "bottom" stands the device on the box bottom (a desk), else it is centred; screen text stays above `floor`.
+    `render` draws the screen (default a web page, ui.screen) with ui.screen's arguments."""
     floor = c.h * .985 if floor is None else floor
     tries = [kind] + (["laptop"] if kind == "phone" and w > h * 1.2 else [])
     for i, kd in enumerate(tries):
@@ -84,13 +85,13 @@ def frame(c, kind, x, y, w, h, rows, words="", anchor="middle", floor=None):
         dx = x + (w - dw) / 2
         dy = y + h - dh if anchor == "bottom" else y + (h - dh) / 2
         sx, sy, sw, sh, top = FRAMES[kd](c, dx, dy, dw, dh)
-        ui.screen(c, sx, sy, sw, min(sh, floor - sy), rows, top_pad=top, words=words)  # a phone may run off the edge
+        (render or ui.screen)(c, sx, sy, sw, min(sh, floor - sy), rows, top_pad=top, words=words)  # a phone may run off the edge
         if len(c.bad) == m[2] or i == len(tries) - 1:
             return dx, dy, dw, dh
         c.back(m)
 
 
-def shot(c, kind, x, y, w, h, rows, words="", bleed=False, floor=None):
+def shot(c, kind, x, y, w, h, rows, words="", bleed=False, floor=None, render=None):
     """The device in its scene filling the box: on the desk (laptop, tablet) or in a hand (phone). `bleed` (ads):
     the device fills the box, the phone running off its bottom edge, so its screen reads at a glance.
     `floor`: the screen's text ends above it (the ad's button band)."""
@@ -104,7 +105,7 @@ def shot(c, kind, x, y, w, h, rows, words="", bleed=False, floor=None):
         scena.hand_back(c, dx, dy, dw, dh)
         c.end()
         c.clip(x, y, w, h)
-        frame(c, "phone", dx, dy, dw, dh, rows, words, floor=floor)
+        frame(c, "phone", dx, dy, dw, dh, rows, words, floor=floor, render=render)
         c.end()
         c.clip(x, y, w, h)
         scena.hand_front(c, dx, dy, dw, dh)
@@ -113,7 +114,8 @@ def shot(c, kind, x, y, w, h, rows, words="", bleed=False, floor=None):
     desk = scena.room(c, x, y, w, h, words, .86 if bleed else .78)
     dw = w * (.96 if bleed else .8 if kind == "laptop" else .72)
     top = h * (.02 if bleed else .05)
-    frame(c, kind, x + (w - dw) / 2, y + top, dw, desk - y - top + h * .06, rows, words, anchor="bottom", floor=floor)
+    frame(c, kind, x + (w - dw) / 2, y + top, dw, desk - y - top + h * .06, rows, words, anchor="bottom", floor=floor,
+          render=render)
 
 
 def draw(c, b, a, over, screen):

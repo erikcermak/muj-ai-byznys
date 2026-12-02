@@ -14,7 +14,7 @@ Platí, když první zpráva začíná „Bez otázek“ nebo nese odpovědi z f
 Místo otázky „ano“ hned připoj „Název a ukázka“ (`vzory-plan.md`). Když běžíš s terminálem, vedle `muj-ai-byznys-plan.md` vždy:
 1. Kopii plánu jako `muj-ai-byznys-obrazky/plan.md`.
 2. Složky `muj-ai-byznys-obrazky/a`, `b`, `c` s `brief.json` podle `obrazky-claude-code.md`, část 2, a obrázky nakreslené zdarma podle části 3 tamtéž.
-3. Přehled podle `konec-planu.md`, krok 1.
+3. Přehled a hned za ním krátkou verzi podle `konec-planu.md`, krok 1.
 
 Fotky z generátoru (`--kresli gpt`) spusť, jen když to zadání výslovně dovolí i s limitem v dolarech, pro každou složku po jedné, s limitem děleným 3 jako `--max-usd`. Klíč nikdy nevytvářej ani nehledej, bere se jen z prostředí (`obrazky-klic.md`).
 

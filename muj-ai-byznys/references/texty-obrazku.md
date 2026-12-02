@@ -9,7 +9,7 @@ Platí pro každý krátký text, který kupující uvidí: nadpisy na obrázcí
 - Každé číslo je z plánu: částky, dny, počty i procenta.
 - V celé sadě buď jen vykání, nebo jen tykání. S vlastním webem člověka platí tón jeho webu i v garanci (`znacka-z-webu.md`), bez webu vykej.
 - Bez rodu: „Pomůžu vám“, ne „Rád vám pomůžu“. „Nestíháte telefon?“, ne „Jste přetížený?“. „Mám hotovo“, ne „Udělal jsem“.
-- Nepředpokládej, co kupující má nebo dělá. Popiš situaci jeho zákazníků.
+- Nepředpokládej, co kupující má nebo dělá. Popiš situaci, kterou zná. U firmy je to situace jejích zákazníků.
 - Nikdy SMS, WhatsApp, vrácení peněz, hvězdičky, hodnocení, „spokojení zákazníci“, počty klientů, jména lidí ani značky. Žádné chvály s „nej“: „nejlepší“, „nejrychlejší“, „nejlevnější“, „nejmodernější“. Potvrzení chodí e-mailem.
 - Žádné pomlčky. Číslice, uvozovky „…“, 9 900 Kč, 5 %, 19. 7. Vykřičník nejvýš 1 na celou reklamu.
 - „spravovat“ a „správa“, nikdy „hlídat“.
@@ -22,18 +22,18 @@ Platí pro každý krátký text, který kupující uvidí: nadpisy na obrázcí
 **Tlačítko:** `cta` u reklamy i příspěvku je vždy „Další informace“ (SK „Ďalšie informácie“). Jiné tlačítko na webu nebo v ukázce má 1 až 3 slova, začíná slovesem v infinitivu a říká, co se stane. Všechna tlačítka jedné stránky mají stejný tvar.
 Špatně: „Klikněte zde“ ➜ Dobře: „Napsat e-mail“
 
-**Čeština ve všech textech na obrázcích i v textech k nim:** piš jako Čech, který mluví s majitelem firmy.
+**Čeština ve všech textech na obrázcích i v textech k nim:** piš jako Čech, který mluví s kupujícím.
 - Celé věty s přirozeným slovosledem. Nic nezhušťuj, aby nevypadl kontext: „Termín v servisu si zarezervujete 1 kliknutím“, ne „Termín na klik“.
 - Názvy nabídky a jejích částí musí být srozumitelné i bez plánu: řeknou, co to je a co to udělá.
 - Než text zapíšeš, přečti každou větu tak, jak by zněla nahlas, a zkontroluj tvary: shodu podmětu s přísudkem („kolik hovorů vám uteklo“, ne „utekl“), pády po číslovkách a předložkách, rod a vid sloves.
 - Pak každý text projdi podle skillu humanizer, pokud ho máš. Vyhoď fráze, které by Čech neřekl.
 
 **Text reklamy a příspěvku** (`primary_text`): krátké řádky, každý nejvýš 60 znaků, mezi bloky 1 prázdný řádek. Delší větu rozděl na 2 řádky. V Claude Code větu „Ilustrace vytvořená AI.“ nepiš, skript ji přidá; v claude.ai ji napiš jako poslední řádek.
-1. Háček: otevřená otázka na chvíli, kterou majitel zná z provozu. Začni třeba „Znáte ten pocit, když…?“, „Kolikrát se vám stalo, že…?“ nebo „Co kdyby…?“. Popiš problém číslo 1 jeho slovy a konkrétní chvíli, ne obecně „neefektivní komunikaci“.
+1. Háček: otevřená otázka na chvíli, kterou kupující zná z práce nebo ze svého dne. Začni třeba „Znáte ten pocit, když…?“, „Kolikrát se vám stalo, že…?“ nebo „Co kdyby…?“. Popiš problém číslo 1 jeho slovy a konkrétní chvíli, ne obecně „neefektivní komunikaci“.
 2. 1 řádek, co ho to stojí, a 1 řádek, co se změní. Slib jen to, co nabídka dělá.
 3. Co dostane: 2 až 4 odrážky s ✅, v nich části a bonusy z nabídky doslova.
 4. 💰 cena, 🛡️ garance a ⏳ omezení, každé jako vlastní blok. Garance začne „🛡️ Garance:“ (SK „🛡️ Garancia:“) a nese slib, čísla a podmínku z karty nabídky („Platí, když …“), zkráceně smí, každá podmínka v ní zůstane. Oslovuje kupujícího jako celá sada; totéž je v `offer.guarantee`. Na obrázek reklamy dej radši cenu, garance s podmínkou se tam nevejde. Emoji je jen na 1. řádku bloku, další řádky bloku jsou bez něj.
-Každá reklama a příspěvek jedné nabídky má jiný háček: jiná chvíle, jiná otázka. Příspěvek `promo` má místo odrážek 1 tip, který majitel může udělat ještě dnes.
+Každá reklama a příspěvek jedné nabídky má jiný háček: jiná chvíle, jiná otázka. Příspěvek `promo` má místo odrážek 1 tip, který kupující může udělat ještě dnes.
 Špatně: „Zákazníci se objednají sami.“ nebo „Ztrácíte rezervace kvůli neefektivní komunikaci?“ ➜ Dobře:
 ```
 Znáte ten pocit, když vám v pátek v 10 večer
@@ -63,10 +63,10 @@ Platí, když do 3 dnů pošlete ceník a otevírací dobu.
 
 **Sekce prodejní stránky** (`web.html`):
 - Hlavní nadpis má nejvýš 8 slov a řekne, pro koho to je a jaký výsledek dostane. Pod ním 1 věta, jak to funguje, a tlačítko.
-- Výhody: 2 až 4 body, každý celá věta, která začíná tím, co majitel získá. Nedávej 3 body jen ze zvyku.
+- Výhody: 2 až 4 body, každý celá věta, která začíná tím, co kupující získá. Nedávej 3 body jen ze zvyku.
 - Kroky: očíslované, všechny začínají slovesem ve stejném tvaru („Pošlete“, „Dostanete“, „Schválíte“).
 - Nabídka: části, cena, garance a omezení přesně z plánu.
-- Časté otázky: napiš je tak, jak se majitel ptá u kafe, a odpověz 1 až 2 větami.
+- Časté otázky: napiš je tak, jak se kupující ptá u kafe, a odpověz 1 až 2 větami.
 - Patička: název firmy, město z `place`, e-mail jen když je v plánu, 3 odkazy na sekce a věta „Ilustrace vytvořená AI.“ · SK „Ilustrácia vytvorená AI.“ Žádný vymyšlený telefon, adresa, IČO, rok ani „Všechna práva vyhrazena“.
 
 Špatně: „Komplexní AI řešení pro váš byznys“ ➜ Dobře: „Restaurace dostanou rezervace i v noci“

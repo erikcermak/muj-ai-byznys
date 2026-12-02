@@ -1,8 +1,8 @@
 """Family `balicek`: the offer as a value stack, rows straight from `package_areas` in their order.
 
 `balicek-karta`: the name as the display headline (last word on an accent block), 1 white row per part and bonus
-with a check circle (value right when the offer has values), the total crossed out, the huge price, the small price
-lines, the multiplier band, the guarantee pill and the note (delivery date, limit) under it.
+with a check circle (value right when the offer has values), the huge price, the small price lines, the multiplier
+band, the guarantee pill and the note (delivery date, limit) under it.
 `balicek-foto`: the product shot (the offer's product screen in its device, else the illustrated scene) on top,
 the same stack, compact, below it.
 """
@@ -26,25 +26,18 @@ def _stack(c, x, y, w, areas, k, compact):
     """Draw the stack from top y; -> bottom y."""
     s = lambda f: max(13, c.w * f * k)
     cy = y
-    rows = [a for a in areas if ROLE.get(a["role"]) in ("item", "bonus", "total")]
+    rows = [a for a in areas if ROLE.get(a["role"]) in ("item", "bonus")]
     for a in areas:
         role, t = ROLE.get(a["role"], "item"), a["text"]
         if role == "title":
             size = s(.075 if not compact else .06)
             cy = c.text(x, cy, w, t, size, 700, lines=3, lh=1.06, block=last_word(t)) + size * .45
-        elif role in ("item", "bonus", "total"):
+        elif role in ("item", "bonus"):
             label, value = (t + [""])[:2] if isinstance(t, list) else (t, "")
             size = s(.031)
             vw = width(value, size, 700) + 1 if value else 0
-            rh_text, _ = c.block(w - size * 4.2 - vw, label, size, 700 if role != "total" else 400, lines=2, lh=1.2)
+            rh_text, _ = c.block(w - size * 4.2 - vw, label, size, 700, lines=2, lh=1.2)
             rh = rh_text + size * (1.25 if compact else 1.6)
-            if role == "total":
-                cy += size * .3
-                c.text(x + size * .6, cy, w - vw - size * 2, label, size, 400, c.p["muted"], lines=1)
-                c.text(x + w - size * .6, cy, vw, value, size, 700, c.p["muted"], anchor="end", lines=1)
-                c.rect(x + w - size * .6 - vw - 3, cy + size * .5, vw + 6, max(2, size * .09), c.p["muted"])
-                cy += size * 1.7
-                continue
             if not compact:
                 c.rect(x, cy, w, rh, WHITE, r=rh / 2 if rh < size * 3.4 else size * .9)
             r = size * .62

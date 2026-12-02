@@ -1,12 +1,16 @@
 """Family `reklama`: feed ad, story ad, carousel slide or offer part, in the layout of the paid creatives:
 display headline top-left with its last word on an accent block, tick rows, the price chip, and below it the
-illustrated scene (or the device shot of the product screen) bleeding to the edges with the pill button on it.
+illustrated scene (or the product it shows, drawn by the product's own family: a video frame, a cover, a chat, a
+posts grid, else a device with a page) bleeding to the edges with the pill button on it.
 
 Stories keep the top 13 % and bottom 20 % free for the app's own bars; obrazky_meta adds the platform frame later.
 """
-from kresleni import scena, ui, zarizeni
+from kresleni import chat, dokument, mrizka, scena, ui, video, zarizeni
 from kresleni.platno import WHITE, last_word, width
-from obrazky_obrazovka import borrow_index, previews, screen_source
+from obrazky_nabidka import LOOKS
+from obrazky_obrazovka import borrow_index, previews, screen_source, visual_look
+
+SCREENS = {"chat": chat.screen, "mrizka": mrizka.screen}  # device screens drawn by the product's own family
 
 
 def chip(c, x, y, w, t, s):
@@ -76,8 +80,14 @@ def draw(c, b, a, over, screen):
         sy = cy + c.h * .02
         sx, sw, sh = 0, c.w, c.h - sy
     floor = None if landscape else band - bsize * .4  # the scene still bleeds under the buttons, its text does not
-    if device:
-        zarizeni.shot(c, kind, sx, sy, sw, sh, screen, words, bleed=True, floor=floor)
+    look = visual_look(b, a) if screen else None
+    fam = (LOOKS["looks"].get(look) or {}).get("svg")
+    if fam == "video":
+        video.box(c, look, sx, sy, sw, sh, screen, words, device=kind if zarizeni.shows(a) else None, floor=floor)
+    elif fam == "dokument" and not zarizeni.shows(a):
+        dokument.box(c, sx, sy, sw, sh, screen, words, floor=floor)
+    elif device:
+        zarizeni.shot(c, kind, sx, sy, sw, sh, screen, words, bleed=True, floor=floor, render=SCREENS.get(fam))
     else:
         scena.photo(c, sx, sy, sw, sh, words)
     for t in buttons:

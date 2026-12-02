@@ -28,17 +28,34 @@ Seznam známých seřaď: kdo viděl jeho práci ➜ kdo v oboru rozhoduje ➜ k
 Vidíš-li na otevřené stránce, co podobné firmy dávají zdarma, udělej dárek užší nebo užitečnější.
 Dárek odmítají ➜ otázka „Co by muselo být jinak, aby vám to stálo za to?“ řekne, co opravit.
 
-## 3. Výpočet od cíle ke kroku za blok (krok `prvnich-30-dni`)
+## 3. Výpočet kroku za blok (krok `prvnich-30-dni`)
 
 Ukaž ho celý. Výsledek jde do karty a do plánu 30 dní:
-1. **Klienti v měsíci 1** opiš z části „Čísla mého byznysu“, znovu je nepočítej. Bez částky v cíli 1.
-2. **Oslovení známí** = klienti × 100, nejvýš spočítaní známí. Počet slovy je číslo: „pár“ 5, „pár desítek“ 20. Pravidlo 100 z knihy: 100 oslovených ➜ 20 odpovědí ➜ 4 zájemci o dárek ➜ 1 zaplatí. Je to USA, proto horní odhad, nikdy slib. Kdo má platící klienty, začne u nich a každého poprosí o 1 představení.
-3. **Hovory** = klienti × 4, každý zájemce 1.
-4. **Za blok** = oslovení ÷ bloky do termínu (dny, kdy opravdu pracuje), nahoru. Strop je minuty hledání v 1 bloku ÷ 10 (asi 10 minut na 1 známého i s odpověďmi, odhad). Platí menší číslo a tolik zpráv má každý blok všech 4 týdnů. Neznámý počet známých: spočítat známé je úkol týdne 1, do té doby 5 za blok, kroky 5 a 6 až potom.
-5. **Seznam vydrží** = známí ÷ počet za blok, v blocích.
-6. **Do dne 30** = počet za blok × bloky ve 4 týdnech, nejvýš počet známých. Z toho ÷ 5 odpovědí, ÷ 25 zájemců a hovorů, ÷ 100 plateb, všechno dolů. Při 100 a víc je cíl dne 30 zaplacená zakázka, jinak hovory, na kterých zazní cena, aspoň 1.
+1. **Měsíc 1** opiš z části „Čísla mého byznysu“: kolik lidí oslovím nebo mě uvidí a kolik plateb. Znovu ho nepočítej.
+2. **Za blok** = oslovení z měsíce 1 ÷ bloky ve 4 týdnech (dny, kdy opravdu pracuje), nahoru. Strop je minuty hledání v 1 bloku ÷ 10. Tolik zpráv má každý blok všech 4 týdnů. U cesty „můj obsah“ je za blok počet kusů obsahu, které vyrobí a zveřejní. Neznámý počet známých: spočítat známé je úkol týdne 1, do té doby 5 za blok.
+3. **Seznam vydrží** = známí ÷ počet za blok, v blocích. Počet slovy je číslo: „pár“ 5, „pár desítek“ 20. Kdo má platící klienty, začne u nich a každého poprosí o 1 představení.
+4. **Do dne 30** = lidé a platby z měsíce 1, beze změny. U zpráv z lidí ÷ 5 odpovědí a ÷ 25 zájemců a hovorů, dolů. S aspoň 1 platbou je cíl dne 30 zaplacená zakázka nebo prodej, jinak aspoň 1 hovor nebo stránka, kde zazní cena.
 
-Nevychází ➜ řekni to a vyber: představení, druhá cesta, větší balíček, pozdější termín. Cenu nesnižuj. Pod 100 známých řekni, že z nich nemusí přijít žádný klient, a přidej veřejné příspěvky s odkazem na čekací listinu nebo na ukázku. Po 100 oslovených počítej s jeho čísly.
-Levný produkt pro lidi: ke krokům 2 až 6 přidej zobrazení = prodeje z kroku 1 × zobrazení na 1 prodej z testu; před testem bez čísla.
+### Výchozí čísla pro výpočet (odhad)
+Platí, když člověk nenapsal vlastní číslo a stránku s číslem nemáš. Do plánu je piš se slovem „odhad“.
 
-**Kdy je hotovo:** seřazení známí a 1 zpráva · výpočet má součet a strop · v plánu není nic, co nechce.
+| Co | Výchozí číslo |
+|---|---|
+| 1 platba z, cesta známí | 30 lidí |
+| 1 platba z, cesta veřejné poptávky | 100 lidí |
+| 1 platba z, cesta můj obsah | 1 000 zobrazení |
+| 1 platba z, cesta tržiště | 100 návštěv |
+| Noví lidé za měsíc, cesta známí | 20 lidí |
+| Noví lidé za měsíc, cesta veřejné poptávky | 100 lidí |
+| Noví lidé za měsíc, cesta tržiště | 100 návštěv |
+| Lidé na startu, když počet chybí | 20 lidí |
+| Zobrazení na 1 kus, cesta můj obsah | 100 zobrazení |
+| Minuty na 1 oslovení | 10 minut |
+| Zůstane průměrně, služba měsíčně | 6 měsíců |
+| Zůstane průměrně, členství měsíčně | odchází 10 % měsíčně |
+| Zůstane průměrně, zakázka 1×, produkt 1×, provize za prodej | 1× |
+
+Pravidlo 100 z knihy platí pro cizí lidi, ne pro známé: 100 oslovených ➜ 20 odpovědí ➜ 4 zájemci ➜ 1 zaplatí. Je to USA, proto horní odhad, nikdy slib.
+Nevychází ➜ řekni to a vyber: představení, druhá cesta, větší balíček, pozdější termín. Cenu nesnižuj. Má-li méně známých, než říká řádek „1 platba z, cesta známí“, řekni, že z nich nemusí přijít žádný klient, a přidej veřejné příspěvky s odkazem na čekací listinu nebo na ukázku. Po 100 oslovených počítej s jeho čísly.
+
+**Kdy je hotovo:** seřazení známí a 1 zpráva · výpočet má součet a strop · do dne 30 stejná čísla jako měsíc 1 · v plánu není nic, co nechce.

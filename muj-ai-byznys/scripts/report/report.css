@@ -24,6 +24,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill-go{background:var(--blue);color:#fff}
 .pill-go:hover{background:var(--blue-ink)}
 .pill-soft{background:var(--chip);color:var(--ink)}
+.pill-call{background:#fff;color:var(--blue-ink);box-shadow:inset 0 0 0 2px var(--blue)}
+.pill-call:hover{background:var(--tint)}
 .menu-btn{display:none}
 
 .wrap{max-width:1360px;margin:0 auto;padding:32px 24px 64px;display:flex;gap:36px;align-items:flex-start}
@@ -96,15 +98,26 @@ h1{margin:0;font-size:48px;line-height:1.06;font-weight:800;letter-spacing:-.02e
 .grid .price .hl{color:var(--blue-ink)}
 .grid tbody tr:last-child .hl{border-radius:0 0 12px 12px}
 .grid s{color:var(--grey)}
+.grid .val td{font-size:15px;font-weight:500;color:var(--grey)}
 .bar{display:block;width:100%;height:8px;margin-top:8px;border-radius:4px}
 
 .band{background:var(--blue);color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;scroll-margin-top:calc(var(--head) + 24px)}
 .band h2{margin:0;font-size:26px;line-height:1.25}
+.band-t{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.band-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.band-logo{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.rate{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:16px;color:#fff}
+.rate-s{width:110px;height:22px;flex:none}
 .pill-white{background:#fff;color:var(--blue-ink);padding:14px 26px}
+.band-acts{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.pill-quiet{background:transparent;color:#fff;font-weight:600;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.pill-quiet:hover{box-shadow:inset 0 0 0 2px #fff}
 
 .brand:focus-visible,.toc a:focus-visible,.pill-soft:focus-visible,.menu-btn:focus-visible,.side-close:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
 .pill-go:focus-visible{box-shadow:inset 0 0 0 2px #fff;background:var(--blue-ink)}
 .pill-white:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
+.pill-call:focus-visible{box-shadow:inset 0 0 0 3px var(--blue-ink);background:var(--tint)}
+.pill-quiet:focus-visible{box-shadow:inset 0 0 0 3px #fff}
 .tg:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
 .tg-off:focus-visible{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .card:has(>summary:focus-visible){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}

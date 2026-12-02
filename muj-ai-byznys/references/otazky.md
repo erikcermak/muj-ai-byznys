@@ -80,7 +80,7 @@ Když už něco děláš, prodáváš nebo máš nápad, napiš to a já to prov
 ## 10. Čas
 Každá hodina v plánu dostane konkrétní úkol, ať hned vidíš, jestli ti ten čas na cíl stačí. · **Kolik hodin týdně si na to najdeš?** · 1. 2 až 3 hodiny. · 2. 5 až 8 hodin. · 3. 10 hodin a víc.
 - **SK:** Každá hodina v pláne dostane konkrétnu úlohu, nech hneď vidíš, či ti ten čas na cieľ stačí. · **Koľko hodín týždenne si na to nájdeš?** · 1. 2 až 3 hodiny. · 2. 5 až 8 hodín. · 3. 10 hodín a viac.
-- Z rozpětí počítej s nižším číslem, dny a časy navrhni z hodin. **Nevím:** 5 hodin týdně.
+- Číslo, které člověk napíše, platí. Z rozpětí počítej s nižším číslem, dny a časy navrhni z hodin. **Nevím:** 5 hodin týdně.
 
 ## 11. Město
 Firmy a příklady ti najdu ve tvém městě a kraji, protože tam tě lidé znají. · **Ve kterém městě nebo kraji žiješ?** · 1. V Praze. · 2. V Brně. · 3. Jinde, napíšu kde. · 4. Nechci psát, počítej s celou zemí.
@@ -88,9 +88,9 @@ Firmy a příklady ti najdu ve tvém městě a kraji, protože tam tě lidé zna
 - Použij podle `zpravy.md`, část Město. **Nevím:** celá země.
 
 ## 12. Peníze na start
-Podle peněz vyberu nástroje a první kroky, ať nic neplatíš zbytečně dopředu. · **Kolik peněz můžeš dát na start?** · 1. Nic, jen nástroje zdarma. · 2. Do 2 000 Kč. · 3. Do 10 000 Kč. · 4. Víc než 10 000 Kč.
-- **SK:** Podľa peňazí vyberiem nástroje a prvé kroky, nech nič neplatíš zbytočne dopredu. · **Koľko peňazí môžeš dať na štart?** · 1. Nič, len nástroje zadarmo. · 2. Do 100 €. · 3. Do 400 €. · 4. Viac ako 400 €.
-- Z rozpětí počítej s horním číslem jako stropem. **Nevím:** 0 Kč, jen rychlé způsoby a nástroje zdarma.
+Podle peněz vyberu nástroje a první kroky, ať nic neplatíš zbytečně dopředu. · **Kolik peněz můžeš dát na start?** · 1. Jen placený Claude Pro od 20 dolarů měsíčně, jinak nástroje zdarma. · 2. Do 2 000 Kč. · 3. Do 10 000 Kč. · 4. Víc než 10 000 Kč.
+- **SK:** Podľa peňazí vyberiem nástroje a prvé kroky, nech nič neplatíš zbytočne dopredu. · **Koľko peňazí môžeš dať na štart?** · 1. Len platený Claude Pro od 20 dolárov mesačne, inak nástroje zadarmo. · 2. Do 100 €. · 3. Do 400 €. · 4. Viac ako 400 €.
+- Z rozpětí počítej s horním číslem jako stropem. **Nevím:** jen Claude Pro, rychlé způsoby a nástroje zdarma.
 
 ## Bez otázky
 Na tohle se neptej: ber to z odpovědí, jinak výchozí hodnotu. Výchozí hodnoty z „Nevím“ i odsud patří jen do „S čím počítám“ (`rozhovor.md`), a když plán začíná až po kroku `muj-start`, do 1 věty nad čarou prvního kroku.

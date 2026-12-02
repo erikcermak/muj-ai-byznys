@@ -1,7 +1,7 @@
 """The offer of brief v2: its arithmetic check and the package image composed from it.
 
-Invariant: the offer adds up (parts = total, price < total; total vs first year and the
-multiplier shown only when they are true and ≥ 2×), and the package shows exactly these lines.
+Invariant: the offer adds up (parts = total, price < total; the multiplier shown only when it is
+true and ≥ 2×), and the package shows exactly these lines, never the value sum itself.
 """
 import json, math, re
 from decimal import ROUND_HALF_UP, Decimal
@@ -85,7 +85,8 @@ def limit_only(text):
 
 def package_areas(offer, lang):
     """Value-stack areas for the package image, in reading order, straight from `offer`. Without a `total` every
-    value is „v ceně“, so the rows carry their labels only; the note keeps the limit, not its reason."""
+    value is „v ceně“, so the rows carry their labels only; the note keeps the limit, not its reason. The total
+    itself is never shown: a beginner reads a crossed-out „Celková hodnota“ as their own money (owner audit 12-02)."""
     p, w = SCENES["package"], SCENES["package"]["words"][lang]
     valued = _str(offer.get("total"))
     row = lambda label, value: [label, value] if valued else label
@@ -93,10 +94,7 @@ def package_areas(offer, lang):
     areas += [{"role": p["item"], "text": row(i["label"], i["value"])} for i in offer["items"]]
     areas += [{"role": p["bonus"], "text": row(w["bonus"] + ": " + i["label"], i["value"])}
               for i in offer.get("bonuses") or []]
-    fy = offer.get("first_year") if _str(offer.get("first_year")) else offer["price"]
-    if _str(offer.get("total")) and amount(_money(offer["total"])[0])[0] > amount(_money(fy)[0])[0]:
-        areas.append({"role": p["total"], "text": [w["total"], offer["total"]]})
-    areas += [{"role": p[f], "text": limit_only(offer[f]) if f == "scarcity" else offer[f]} for f in LINES if _str(offer.get(f))]
+    areas +=[{"role": p[f], "text": limit_only(offer[f]) if f == "scarcity" else offer[f]} for f in LINES if _str(offer.get(f))]
     return areas
 
 
@@ -140,6 +138,25 @@ def _multiplier(o, tv, fy, err):
 
 
 GUARANTEE = {"cs": "Garance:", "sk": "Garancia:"}
+FREE = {"cs": "zdarma", "sk": "zadarmo"}
+
+
+def is_free(price):
+    """A price that says nothing is paid (a gift, free content), in words."""
+    return isinstance(price, str) and norm(price).strip(" .").lower() in FREE.values()
+
+
+def check_gift(a, texts, lang, w, err):
+    """A buyer's gift picture (own `format`) says „zdarma“ (SK „zadarmo“) and never shows 0 as an amount; other
+    pictures of a free offer are held by the verbatim-token rule, where „0 Kč“ is no offer token."""
+    if a.get("viewer") != "kupujici" or not a.get("format"):
+        return
+    blob = " ".join(norm(str(t)) for t in texts)
+    if FREE[lang] not in blob.lower():
+        err.append(w + ": dárek říká na obrázku „%s“" % FREE[lang])
+    for t in MONEY.findall(blob):
+        if not amount(t)[0]:
+            err.append(w + ": dárek neukazuje „%s“, napiš „%s“" % (t, FREE[lang]))
 
 
 def check_offer(o, lang="cs"):
@@ -153,7 +170,7 @@ def check_offer(o, lang="cs"):
 def missing_multiplier(o):
     """Brief only, on an offer check_offer passed (the report shows what the plan states): value ≥ 2× the first-year
     price needs „multiplier“, a one-off price too (K10: 5 372 Kč for 390 Kč)."""
-    if not _str(o.get("total")) or _str(o.get("multiplier")):
+    if not _str(o.get("total")) or _str(o.get("multiplier")) or is_free(o.get("price")):
         return []
     tv = amount(_money(o["total"])[0])[0]
     fy = amount(_money(o["first_year"] if _str(o.get("first_year")) else o["price"])[0])[0]
@@ -185,6 +202,13 @@ def _sums(o):
     if not _str(o.get("total")):
         if total or _str(o.get("multiplier")):
             err.append("offer: bez „total“ mají části jen „v ceně“ a „multiplier“ je null")
+        return err
+    if is_free(o["price"]):
+        tv, _ = _one(o, "total", err)
+        if tv is not None and tv != total:
+            err.append("offer: „total“ %s nesedí se součtem částí a bonusů (%s)" % (o["total"], total))
+        if any(_str(o.get(f)) for f in ("price_monthly", "first_year", "multiplier")):
+            err.append("offer: s cenou „%s“ jsou „price_monthly“, „first_year“ a „multiplier“ null" % o["price"])
         return err
     (tv, tc), (pv, pc) = _one(o, "total", err), _one(o, "price", err)
     fy, fc = _one(o, "first_year", err) if _str(o.get("first_year")) else (pv, pc)

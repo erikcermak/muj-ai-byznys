@@ -126,13 +126,13 @@ Vymyšlený příklad: 4 dárky týdně × 30 minut = 2 hodiny. Z 5 hodin zbudou
 
 Stejné kroky, „firma“ čti jako „zákazník“, mění se jen tohle:
 
-| Co | Lidé a vlastní produkt | Platí platforma nebo provize |
+| Co | Lidé a vlastní produkt | Platforma, kampaň nebo provize se sazbou za kus |
 |---|---|---|
 | Výsledek je silný | měřitelná změna kupujícího s termínem, číslo jen se zdrojem, problém 8+ | co divák získá nebo dokáže, s termínem, číslo jen se zdrojem; počet videí výsledek není |
 | Věta nabídky | komu prodám jakou věc, co v ní kupující zjistí nebo udělá a co z toho má, třeba „Lidem kolem 40 prodám tabulku, ve které zjistí, kolik měsíčně spořit na důchod, a když tabulka jejich případ nespočítá, upravím ji zdarma.“ | co divák z videí zjistí nebo dokáže |
-| Garance | nová verze nebo další díl zdarma, pomoc s použitím e-mailem, nebo snadné zrušení; stačí 1 až 2 druhy | v řádcích garance a zálohy „Netýká se, platí platforma“, věta nabídky je bez garance |
-| Platba | při koupi, bez zálohy | podíl z otevřené stránky platformy |
-| Omezení | u služby lidem místa podle hodin, u produktu bonus pro prvních N kupujících do data; pilot 3 firem neplatí | „Netýká se, platí platforma“ |
+| Garance | nová verze nebo další díl zdarma, pomoc s použitím e-mailem, nebo snadné zrušení; stačí 1 až 2 druhy | v řádcích garance a zálohy „Netýká se, platí <kdo platí>“, věta nabídky je bez garance |
+| Platba | při koupi, bez zálohy | sazba za kus z otevřené stránky toho, kdo platí; podíl bez sazby je „navíc, do cíle nepočítám“ |
+| Omezení | u služby lidem místa podle hodin, u produktu bonus pro prvních N kupujících do data; pilot 3 firem neplatí | „Netýká se, platí <kdo platí>“ |
 | Obava 1 | „Komu to pomohlo?“ ➜ ukázka zdarma a garance, žádné reference | „Proč sledovat zrovna vás?“ ➜ 1 hotová ukázka |
 | Žebřík | dárek, další díl, menší verze, členství, když každý měsíc něco přibude | dárek, další formát, vlastní malý produkt |
 | Hodiny | hodiny na výrobu 1 věci a na pomoc kupujícím | hodiny na 1 zveřejněnou věc |

@@ -24,7 +24,7 @@ class _Cteni(_Page):
     """The page's card builders without the `prehled` chunk: key lines are empty, the recommended offer is unknown."""
 
     def __init__(self, text):
-        self.p = Plan(text)
+        self.p, self.text = Plan(text), text
         self.pictures, self.obrazky, self.pre, self.rec = (lambda o, L: []), None, None, None
         self.offers = offers_of(self.p)
 

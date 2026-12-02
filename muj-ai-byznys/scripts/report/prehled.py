@@ -6,37 +6,44 @@ missing becomes a short „Doplníš“ stub and 1 warning; a card whose parts a
 would leave out a plan text coverage asks for, shows the plan's own text instead (prosa.py, 1 fallback warning). A score
 „(8 z 10)“ anywhere in the model is cut with 1 fallback warning per card. The hero rows and the recommended offer are
 hard: Chyba. Parts are found by heading and label, never by line number; card key lines come from the `prehled` chunk.
+The tiles and the block under them (chart, community bridge, AI cards: vydelek.py) come from 1 money calculator
+dict (dlazdice.py); a plan without its input block keeps its written „… na 1 pohled“ rows with 1 warning. Card
+summaries read as sentences (souhrn.py).
 „Moje nabídky“: per letter the latest version in chain order (verze.py). The sections live in sekce.py, the offers in
 nabidky.py; this door only binds them.
 """
 import re
 from html import unescape
 
-from . import prosa
+from . import prosa, souhrn, vydelek
 from .html import RATING, blocks, inl, unrated
 from .markdown import Plan, sentences
 from .nabidky import Nabidky, offers_of
-from .obsah import NO_PRICE, STUB_KEY, STUB_NOTE, Krok
+from .dlazdice import STARA_RADA, _blok, _paid, _penize, money, stara, v_mesici  # noqa: F401  _penize: tests inject the calculator here
+from .obsah import STUB_KEY, STUB_NOTE, Krok
 from .pokryti import included, missing
 from .precti import squash
 from .sekce import Sekce
-from .verze import OFFER_HEAD, _chain  # noqa: F401  _chain re-exported: tests read the chain through prehled
+from .verze import OFFER_HEAD, _chain, kontrola  # noqa: F401  _chain re-exported: tests read the chain through prehled
 from .zaklad import Chyba, Chybi, joined, need, plural  # noqa: F401  Chyba/Chybi/joined/plural are prehled's doors
 
 PREHLED = ("prehled", "Můj plán na 1 pohled")
 KEY = "Hlavní věta · "
 TILES = ("Cíl", "Čas", "Cena", "K cíli")
+OLD_TILES = "dlaždice: plán nemá blok „Z čeho počítám“, takže dlaždice opisují řádky „… na 1 pohled“"
+BAD_TILES = "dlaždice: blok „Z čeho počítám“ nejde spočítat, takže dlaždice jsou prázdné"
 # THE card list in menu order (kontrakt.json sections): id, menu label, builder.
 CARDS = (("ai-a-prace", "AI a tvoje práce", "ai"), ("zpusoby", "Způsoby výdělku", "zpusoby"),
          ("kde-zacit", "Kde začít", "kde"), ("obory", "Tvoje obory", "obory"), ("nabidky", "Nabídky", "nabidky"),
          ("cena", "Jak nacenit", "cena"), ("klienti", "Kde najdeš klienty", "klienti"),
-         ("reklamy", "Reklamy a obrázky", "reklamy"), ("nastroje", "Nástroje", "nastroje"), ("cisla", "Čísla", "cisla"),
+         ("reklamy", "Příklady vizualizací", "reklamy"), ("nastroje", "Nástroje", "nastroje"), ("cisla", "Čísla", "cisla"),
          ("prvnich-30-dni", "Prvních 30 dní", "tridni"), ("papiry", "Papíry", "papiry"), ("dodani", "Dodání", "dodani"),
          ("komunita", "Komunita", "band"))
 
 
 class _Page(Sekce, Nabidky):
     def __init__(self, text, obrazky, pictures):
+        self.text = text
         self.p = Plan(text)
         self.pictures = pictures
         self.obrazky = obrazky
@@ -58,14 +65,11 @@ class _Page(Sekce, Nabidky):
     def build(self):
         plan = self.pre_val("Plán v 1 větě")
         step = self.pre_val("První krok")
-        tiles = []
-        for k in TILES:
-            v, _, s = self.pre_val("%s na 1 pohled" % k).partition(" · ")
-            tiles.append((k, v, s))
         self.offers = offers_of(self.p)
         self.rec = self.recommended() if self.offers else None
+        tiles, warnings = self.tiles()
         cover = self.pictures(self.obrazky, self.rec.lower()) if self.rec else []
-        sections, warnings, fallbacks, plain = [], [], [], set()
+        sections, fallbacks, plain = [], [], set()
         for sid, label, fn in CARDS:
             try:
                 card = getattr(self, fn)()
@@ -79,6 +83,7 @@ class _Page(Sekce, Nabidky):
                     fallbacks.append("karta „%s“ je jen text plánu: %s" % (label, e))
             if card is not None:
                 sections.append({"id": sid, "label": label, **card})
+        warnings += getattr(self, "varovani", [])  # the ways reader (kontrola/zpusoby.py)
         hero = {"plan": plan, "offers": self.hero_offers(), "step": step, "pic": cover[0] if cover else None}
         while True:  # a card that would drop a plan text shows the plan text; each pass only adds text
             whole = squash(_said(hero, tiles, sections))
@@ -92,8 +97,29 @@ class _Page(Sekce, Nabidky):
                 sections[i] = {"id": s["id"], "label": s["label"], **(self.prose(s["id"]) or s)}
                 fallbacks.append("karta „%s“ je jen text plánu: stránka by vynechala „%s…“" % (s["label"], gone[0][:60]))
         fallbacks += [w for s in sections for w in _unscored(s)]
-        return {"hero": hero, "tiles": tiles, "sections": sections, "letters": [o["letter"] for o in self.offers],
-                "rec": self.rec, "warnings": warnings, "fallbacks": fallbacks}
+        for s in sections:
+            s.update({k: souhrn.bez_vzorce(s[k]) for k in ("key", "title") if s.get(k)})
+            if s["id"] == "cisla" and self.d and self.m["veta"] and s.get("key") != STUB_KEY:
+                s["key"] = self.m["veta"]
+        top, w = vydelek.bloky(self.text, self.d, getattr(self, "z", None))
+        return {"hero": hero, "tiles": tiles, "penize": top, "sections": sections, "letters": [o["letter"] for o in self.offers],
+                "rec": self.rec, "warnings": warnings + w, "fallbacks": fallbacks}
+
+    def tiles(self):
+        """(4 tiles, warnings): Kolik · Kdy · Hodiny · Náklady from the 1 calculator dict (dlazdice.money)."""
+        self.d = d = _penize(self.text)
+        self.prvni = v_mesici(d["prvni_penize"]["n"]) if d and d.get("prvni_penize") else None  # ways card
+        if d is None:
+            return [self.written(k) for k in TILES], [BAD_TILES if _blok(self.text) is not None else OLD_TILES]
+        self.m = money(self.text, d)
+        return self.m["tiles"], list(self.m["warnings"])
+
+    def written(self, k):
+        v, _, s = self.pre_val("%s na 1 pohled" % k).partition(" · ")
+        if k == "K cíli":  # an older plan's goal amount was never computed: count only + how to get it (ARCH-8)
+            left = stara(" · ".join(x for x in (v, s) if x))
+            return (k, left or "Zatím nespočítáno", STARA_RADA)
+        return (k, v, s)
 
     def hero_offers(self):
         """The 3 narrowed offers side by side under the plan sentence, the recommended one first; a missing cell stays empty."""
@@ -116,26 +142,22 @@ class _Page(Sekce, Nabidky):
         return out
 
     def prose(self, sid):
-        """1 card as the plan's own text (prosa.py); None when a part of it is missing, so the card stays a stub."""
+        """1 card as the plan's own text (prosa.py). A missing part ends it with the „Doplníš“ note while a saved part
+        carries the card's key line in prehled; else None, so the card stays a stub."""
         try:
-            found = [parts for _, t, mode, c, parts in included(self.p) if c == sid and isinstance(t, str)]
+            found = [(t, parts) for _, t, mode, c, parts in included(self.p) if c == sid and isinstance(t, str)]
         except Chyba:
             return None
-        if not found or not all(found):
+        whole = all(parts for _, parts in found)
+        if not found or not (whole or any(parts and self.pre.row(KEY + t) for t, parts in found)):
             return None
-        body = prosa.body(self.p, sid)
+        body = prosa.body(self.p, sid) + ([] if whole else [{"kind": "note", "text": STUB_NOTE}])
         key = next((self.pre.row(KEY + t).text for t in prosa.titles(sid) if self.pre.row(KEY + t)), None)
         key = key or next((sentences(x)[0] for x in _texts(body[1:]) if sentences(x)), "")
         return dict(kind="offers", title=key, body=body) if sid == "nabidky" else dict(key=key, body=body)
 
 
 SKIP = ("kind", "id", "pic", "pics", "hl", "price")
-
-
-def _paid(cell):
-    """A price cell as shown in the hero, "" when it holds no price (NO_PRICE or a zero amount)."""
-    c = (cell or "").strip()
-    return "" if c in NO_PRICE or c.startswith("0 ") else c
 
 
 class _NoPics:

@@ -4,19 +4,20 @@ Tento soubor říká, co ukázat a jaká slova na ukázce budou. Platí pro uká
 
 ## 1. Kdo se dívá
 Každá ukázka má 1 diváka:
-- **Zákazník** (`zakaznik`) produkt používá. U služby pro firmu jsou to její zákazníci, třeba host, který píše chatbotovi restaurace. U produktu pro lidi je to ten, kdo ho čte, pověsí na zeď nebo používá.
+- **Zákazník** (`zakaznik`) produkt používá. U služby pro firmu jsou to její zákazníci, třeba host, který píše chatbotovi restaurace. U produktu pro lidi je to ten, kdo ho čte, sleduje, pověsí na zeď nebo používá.
 - **Kupující** (`kupujici`) se rozhoduje a platí. U služby je to majitel firmy, u produktu pro lidi zákazník před koupí.
 
 Ukázka pro zákazníka ukazuje jen produkt v akci, bez ceny a nabídky, protože zákazník firmy nic nekupuje. Balíček, reklamy a příspěvky jsou pro kupujícího a nesou nabídku: výsledek, garanci, bonus, cenu a omezení.
 
 ## 2. Co ukázat
-Každá ukázka je 1 chvíle, kdy se divák s produktem potká. Vyber chvíle, které by profesionální UX/UI designér dal do prezentace právě tohoto produktu, podle oboru a 🏆 nabídky. Žádné 2 ukázky neukazují stejnou chvíli. Tohle jsou vymyšlené příklady, ne pevný seznam:
+Každá ukázka je 1 chvíle, kdy se divák s produktem potká. Produkt je hotová věc, kterou nabídka prodává (v plánu řádek „Hotová věc“), a ukázka ji ukáže tak, jak ji divák opravdu uvidí: video jako náhled nebo přehrávač, dokument jako obálku nebo stránky, službu jako to, co klient dostane (chat na webu, ranní přehled, fotku hotové práce). Obrazovku ukaž jen u věci, kterou divák vidí na obrazovce, a vždy jen 1 obrazovku. Vyber chvíle, které by profesionální UX/UI designér dal do prezentace právě tohoto produktu, podle oboru a 🏆 nabídky. Žádné 2 ukázky neukazují stejnou chvíli. Tohle jsou vymyšlené příklady, ne pevný seznam:
 - chatbot pro restaurace ➜ okno chatu na webu restaurace v mobilu · mobil na stole u večeře s hotovou rezervací · e-mail majiteli „Nová rezervace“
 - e-book pro rodiče malých dětí ➜ obálka na kuchyňském stole s hrnkem · čtení v mobilu v tramvaji · vytištěný seznam na lednici
 - obraz na zeď ➜ obraz v rámu nad pohovkou v obýváku · detail plátna a rámu · obraz zabalený jako dárek
 - automatizace pro účetní kancelář ➜ ranní souhrn pro majitele s ušetřenými hodinami · kroky automatizace za sebou · stav před a po
 - hlasový asistent pro servis ➜ hovor v mobilu · přepis hovoru se zapsaným termínem
 - videokurz ➜ lekce v přehrávači na notebooku · seznam lekcí v mobilu
+- videa na kanálu ➜ náhled videa s velkým nadpisem · video v přehrávači v mobilu · stránka kanálu s řadou náhledů
 - web ➜ notebook a mobil s celou stránkou · web otevřený v prostředí oboru
 
 Produkt, který mluví nebo jedná (chatbot, agent, hlasový asistent, automatizace), dostane animovanou ukázku (část 4).
@@ -58,7 +59,7 @@ Hodnotu 🏆 balíčku ukaž jako 1 čistý, jasný a profesionální obrázek p
 
 ## 6. Reklamy
 Reklamy na Facebook a Instagram jsou ukázka pro kupujícího, jak může nabídka vypadat. Do kroků plánu placenou reklamu nepřidávej, cesty ke klientům zůstávají ty z „Kde najdu klienty“.
-- **Do příspěvků, 4 : 5:** produkt v akci, nahoře háček nejvýš 6 slov, dole 1 řádek s garancí nebo omezením. Digitální produkt na 1 velkém zařízení se skutečným textem obrazovky, služba na 1 fotce.
+- **Do příspěvků, 4 : 5:** produkt v akci jako v části 2, nahoře háček nejvýš 6 slov, dole 1 řádek s garancí nebo omezením.
 - **Do příběhů, 9 : 16:** totéž na výšku, bez tlačítka. Text dej jen do prostředních 60 % výšky: horních 15 % zabere název účtu, dolních 25 % tlačítko.
 - **Kolotoč** (jen na přání), **3 až 5 karet 4 : 5:** každá karta ukazuje 1 krok: problém ➜ co produkt udělá ➜ části a bonus ➜ garance a omezení ➜ cena a výzva.
 - **Text k reklamě:** text nad obrázkem, nadpis pod obrázkem nejvýš 40 znaků a tlačítko „Další informace“ (SK „Ďalšie informácie“) podle `texty-obrazku.md`. Výzva vede na web nebo e-mail.
@@ -66,7 +67,7 @@ Reklamy na Facebook a Instagram jsou ukázka pro kupujícího, jak může nabíd
 - Rámeček je neutrální: avatar s 1. písmenem názvu (v galerii Claude Code logo z webu), název firmy a „Sponzorováno“ (SK „Sponzorované“), žádná loga sítí.
 
 ## 7. Příspěvky
-Příspěvky jsou na vlastní profil člověka: 2 s celou nabídkou a cenou (karta balíčku a balíček s fotkou) a 1 promo. Každý má 1 obrázek 4 : 5 a text: háček, 1 užitečná věc pro kupujícího, nabídka s garancí a omezením a výzva. Každý má jiné téma, třeba problém a jak ho produkt vyřeší, co je v balíčku, jak to funguje krok za krokem. Když „Prvních 30 dní“ má plán příspěvků, témata ber z něj. Výsledky klientů ani čísla, která plán nemá, nepiš.
+Příspěvky jsou na vlastní profil člověka: 2 s celou nabídkou a cenou (karta balíčku a balíček s fotkou) a 1 promo. Když nabídka v plánu má řádek „Dárek“, promo ukazuje ten dárek se slovem „zdarma“, nikdy „0 Kč“. Každý má 1 obrázek 4 : 5 a text: háček, 1 užitečná věc pro kupujícího, nabídka s garancí a omezením a výzva. Každý má jiné téma, třeba problém a jak ho produkt vyřeší, co je v balíčku, jak to funguje krok za krokem. Když „Prvních 30 dní“ má plán příspěvků, témata ber z něj. Výsledky klientů ani čísla, která plán nemá, nepiš.
 
 ## 8. Kontrola před odesláním
 - [ ] Každá ukázka má 1 diváka a 1 chvíli, žádná se neopakuje.
@@ -84,9 +85,9 @@ Stejná na claude.ai i v Claude Code: na claude.ai ji nakreslíš pro 🏆 nabí
 |---|---|---|
 | chvíle produktu pro zákazníka | 1, animovaná, když produkt mluví nebo jedná | v plánu pod 📱 |
 | balíček | 1 | nakreslený v plánu pod 💳 Platba, nikdy až po „ano“ |
-| ukázka produktu podle typu (web, report, příspěvky, chat…) | 2 | po „ano“, looky podle `styly-obrazku.md`, část 2, u webu `web-notebook` a `web-mobil` |
+| ukázka hotové věci z plánu (video, web, report, chat…), část 2 | 2 | po „ano“, looky podle `styly-obrazku.md`, část 2 |
 | příspěvek s celou nabídkou a cenou | 2 | po „ano“, looky `balicek-karta` a `balicek-foto` |
-| promo příspěvek | 1 | po „ano“, look `karusel-slide` |
+| promo příspěvek (s řádkem „Dárek“ ukazuje dárek) | 1 | po „ano“, look `karusel-slide` |
 | reklama do příspěvků 4 : 5 | 2 různé varianty | po „ano“ |
 | reklama do příběhů 9 : 16 | 1 | po „ano“ |
 | GIF | 1 na nabídku, zoom na balíček | jen v Claude Code, z obrázků generátoru (`obrazky-claude-code.md`) |

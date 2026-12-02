@@ -17,6 +17,6 @@ Ceny, balíčky, zálohu, větu na hovor, námitky, „Pořadí nabídek“ a zd
 3. jiná nabídka téhož oboru z tohoto chatu, která cenu má (výběr z dokumentu neměň, jen ji navrhni)
 4. výpočet z `cisla.md`, bod 2 bez kroku 2, označený slovem „výpočet“
 
-**Platí platforma** ➜ místo ceny její podíl a podmínky z otevřené stránky, u garance, zálohy i věty na hovor „Netýká se, platí platforma“. Produkt či služba k tomu má cenu ze srovnání, i „odhad, protože …“.
+**Platí platforma, kampaň nebo provize** ➜ místo ceny sazba za kus a podmínky z otevřené stránky. U garance, zálohy i věty na hovor stojí „Netýká se, platí <kdo platí>“. Podíl bez částky za kus cenou není a píše se k němu „navíc, do cíle nepočítám“. Cíl nese část s cenou ze srovnání, i „odhad, protože …“.
 
 **Prodej lidem a produkt:** produkt nemá pilot ani zálohu: „Bez zálohy, platí se při koupi.“ Odstoupení podle `zalozeni-cz-sk.md`. Věta na hovor je věta na prodejní stránku, bez přeškrtnutí.

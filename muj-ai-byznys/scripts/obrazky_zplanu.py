@@ -4,7 +4,7 @@ a ✍ mark() wherever the plan is silent or its text breaks the image rules. Nev
 import math, re
 from decimal import ROUND_HALF_UP, Decimal
 
-from obrazky_nabidka import GUARANTEE
+from obrazky_nabidka import FREE, GUARANTEE
 from obrazky_texty import MONEY, amount, check, norm
 
 MARK = "✍ DOPLŇ"
@@ -162,6 +162,7 @@ def offer_from_plan(text, letter):
     once = _first(_cell(table, "cena za kus", "nastaven")) or _first(_cell(table, "cena"))
     month, year = _first(_cell(table, "měsíčn", "mesačn")), _first(_cell(table, "za 1. rok"))
     free = once is None or not amount(once)[0]
+    once = FREE[lang] if once and free and not month else once  # nothing to pay is said in words, never „0 Kč“
     o = {"name": _shown(name or pname, lang, "název nabídky") if name or pname else mark("název 🏆 nabídky z „Moje nabídky“"),
          "items": items or [{"label": mark("část nabídky celou frází"), "value": mark("hodnota z ceníku, nebo „v ceně“")}],
          "bonuses": bonuses, "total": total,

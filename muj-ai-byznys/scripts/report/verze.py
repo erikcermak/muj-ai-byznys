@@ -58,14 +58,14 @@ def pismena(parts):
 
 
 def garance():
-    """kontrola's accepted 🧯 forms (vazby.NAMED, 1 home): Garance / SK Garancia „…“, or „Netýká se, platí platforma“."""
+    """kontrola's accepted 🧯 forms (vazby.NAMED, 1 home): Garance / SK Garancia „…“, or „Netýká se, platí <kdo>“."""
     kontrola()
     from vazby import NAMED  # noqa: E402
     return NAMED
 
 
-def platforma(sentence):
-    """True for the platform form: no guarantee of ours, so the grid shows that sentence alone (cena.md:20)."""
+def netyka(sentence):
+    """True for „Netýká se, platí <kdo>“: someone else pays, no guarantee of ours, so the grid shows that sentence alone."""
     return sentence.lstrip("„").startswith(("Netýká se", "Netýka sa"))
 
 

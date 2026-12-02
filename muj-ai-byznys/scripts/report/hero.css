@@ -1,5 +1,5 @@
 
-/* „Tvůj plán ve zkratce“, design „1 · Jasná volba“ (2026-12-01): plan + picture, 1 row of offer cards, the first step as a blue band. */
+/* „Jak můžeš začít“, design „1 · Jasná volba“ (2026-12-01): plan + picture, 1 row of offer cards, the first step as a blue band. */
 .hero{display:flex;flex-direction:column;gap:28px;container-type:inline-size;scroll-margin-top:calc(var(--head) + 24px)}
 .hero p{margin:0}
 .hero-top{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:center}

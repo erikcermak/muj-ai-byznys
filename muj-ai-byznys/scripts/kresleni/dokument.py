@@ -54,6 +54,21 @@ def _page(c, x, y, w, h, items, k):
     return cy <= y + h - p * .6
 
 
+def box(c, x, y, w, h, rows, words="", floor=None):
+    """Every line on 1 cover standing in the box (an ad's visual); its text stays above `floor`."""
+    h = min(h, (floor if floor is not None else y + h) - y)
+    pad = min(w, h) * .08
+    ch = h - 2 * pad
+    cw = min(ch * .72, w - 2 * pad)
+    for k in SCALES:
+        m = c.mark()
+        if _cover(c, x + (w - cw) / 2, y + pad, cw, ch, ui.flat(rows), k, scena.theme(words) or "book-open") and c.clean(m):
+            return
+        if k != SCALES[-1]:
+            c.back(m)
+    c.bad.append("texty se nevešly na obálku")
+
+
 def draw(c, b, a, over, screen):
     rows = over + screen
     items = ui.flat(rows)
