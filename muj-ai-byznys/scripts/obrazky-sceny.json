@@ -1,0 +1,142 @@
+{
+ "style": "Professional UX/UI designer presentation of the real product in use, premium commercial photography or high-end 3D render, soft studio light, realistic shadows, crisp focus on the product, clean composition. Colour palette built strictly on {colors}. Mood: {mood}. Business: {industry}, serving {audience}.",
+ "layout": "Layout top to bottom:",
+ "screen_layout": "On the device screen, crisp and legible, top to bottom:",
+ "rules": "Rules: invent no brands; no real company logos, no Apple or other manufacturer marks on devices; no recognisable real people, faces only out of focus or not at all; no watermarks; no names of people or of other businesses anywhere, a booking shows only the listed lines; no star ratings or reviews. {text_rule}",
+ "device_rule": "If a device is shown, it fills at least 60% of the frame, tilted under 10 degrees.",
+ "screen_rule": {
+  "device": "The device screen is crisp and readable and shows a real, detailed interface in its finished, filled-in state: every listed screen line is legible on it, every field, card, cell and row holds a listed line, a chart shape, a bar, a slider, a toggle, a check mark or a photo, never a grey placeholder bar or fake text, thumbnails nested inside cards show only photos and shapes, and its only digits are those of its listed screen lines, a clock or calendar days.",
+  "print": "The printed pages show their finished, filled-in state: every table cell, box, marker and rating circle holds a listed line, small typeset text, a check mark or a filled mark, never a blank box or a grey placeholder bar."
+ },
+ "blank_scene": {
+  "neg": "\\b(?:no|without)\\b(?: [\\w-]+){0,2}|\\btext-?free\\b|placeholder|lorem ipsum|dummy text",
+  "empty": "\\b(?:empty|blank|unfilled)\\b",
+  "error": ": „scene“ říká, co chybí („%s“)",
+  "screen": "„scene“ obrazovky nebo stránky popiš v hotovém stavu: co je v polích a kartách (řádek z „areas“, graf, sloupec, posuvník, přepínač, fajfka, fotka). U reklamy, příspěvku a části dej řádky obrazovky do „screen“ nebo „screen_from“.",
+  "photo": "„scene“ fotky říká jen, co na ní je: smaž zákazy jako „no readable …“, skript hlídá texty sám."
+ },
+ "text_rule": "These are the ONLY words in the image, rendered exactly letter for letter with correct {language} diacritics, even in heavy condensed headlines, in the typefaces of the design system. Each listed line appears exactly once, word for word. Nothing is added: no extra sections, rows, tabs, captions, prices, names or reviews, and a part of the layout that no listed line fills holds no words. No digits anywhere except in the listed lines: no added amounts, percentages, counts, licence plates, jersey numbers or house numbers.",
+ "no_text_rule": "No readable words or digits anywhere in the image. Any interface element is a plain shape, photo or empty space, never lines, bars or fake text.",
+ "language": {
+  "cs": "Czech",
+  "sk": "Slovak"
+ },
+ "speakers": {
+  "customer": "right-aligned customer bubble filled {fill} with {text} text",
+  "bot": "left-aligned light bot bubble"
+ },
+ "package": {
+  "scene": "A premium offer card, like a high-end pricing card, photographed flat-on on a calm desk next to a laptop; the card is large, crisp and readable.",
+  "title": "Title",
+  "item": "Row with a small check mark, label left, value right",
+  "bonus": "Bonus row, label left, value right",
+  "total": "Total value line, label left, amount crossed out right",
+  "price": "Big price",
+  "price_monthly": "Small line under the price",
+  "first_year": "Small line: price for the first year",
+  "multiplier": "Highlighted line: how many times more value than the price",
+  "guarantee": "Guarantee badge",
+  "scarcity": "Small note at the bottom",
+  "words": {
+   "cs": {
+    "bonus": "Bonus",
+    "total": "Celková hodnota"
+   },
+   "sk": {
+    "bonus": "Bonus",
+    "total": "Celková hodnota"
+   }
+  }
+ },
+ "prices_usd": {
+  "openai/gpt-image-2": [
+   "0.13",
+   "0.22"
+  ]
+ },
+ "unknown_image_usd": "0.22",
+ "seconds_per_image": [
+  30,
+  120
+ ],
+ "gallery": {
+  "cs": {
+   "lead": "Ukázky pro tvůj byznys. Obrázek otevřeš v plné velikosti kliknutím.",
+   "demo": "Ukázka v akci",
+   "demo_open": "Otevřít ukázku zvlášť",
+   "product": "Produkt v akci",
+   "offer": "Nabídka po částech",
+   "ads": "Reklamy",
+   "sponsored": "Sponzorováno",
+   "copy": "Kopírovat text",
+   "download": "Stáhnout obrázek",
+   "next": [
+    "Další krok",
+    "V komunitě AI Tvůrci se naučíš s pomocí AI udělat to, co nabízíš, a najít první klienty.",
+    "Přidat se do komunity AI Tvůrci"
+   ],
+   "copied": "Zkopírováno",
+   "gifs": "Ukázky v pohybu",
+   "ai_label": "Ilustrace vytvořená AI.",
+   "ui": {
+    "like": "To se mi líbí",
+    "comment": "Komentář",
+    "share": "Sdílet",
+    "follow": "Sledovat",
+    "fb": "Facebook, příspěvek",
+    "ig": "Instagram, příspěvek",
+    "story": "Instagram, Story",
+    "reels": "Reels",
+    "carousel": "Instagram, karusel"
+   },
+   "logos": "Logo",
+   "variant": "Varianta",
+   "web": "Prodejní stránka",
+   "desktop": "Na počítači",
+   "mobile": "Na mobilu",
+   "web_open": "Otevřít celou stránku",
+   "plan": "Otevřít celý plán",
+   "posts": "Příspěvky"
+  },
+  "sk": {
+   "lead": "Ukážky pre tvoj biznis. Obrázok otvoríš v plnej veľkosti kliknutím.",
+   "demo": "Ukážka v akcii",
+   "demo_open": "Otvoriť ukážku zvlášť",
+   "product": "Produkt v akcii",
+   "offer": "Ponuka po častiach",
+   "ads": "Reklamy",
+   "sponsored": "Sponzorované",
+   "copy": "Kopírovať text",
+   "download": "Stiahnuť obrázok",
+   "next": [
+    "Ďalší krok",
+    "V komunite AI Tvůrci sa naučíš s pomocou AI urobiť to, čo ponúkaš, a nájsť prvých klientov.",
+    "Pridať sa do komunity AI Tvůrci"
+   ],
+   "copied": "Skopírované",
+   "gifs": "Ukážky v pohybe",
+   "ai_label": "Ilustrácia vytvorená AI.",
+   "ui": {
+    "like": "Páči sa mi to",
+    "comment": "Komentár",
+    "share": "Zdieľať",
+    "follow": "Sledovať",
+    "fb": "Facebook, príspevok",
+    "ig": "Instagram, príspevok",
+    "story": "Instagram, Story",
+    "reels": "Reels",
+    "carousel": "Instagram, karusel"
+   },
+   "logos": "Logo",
+   "variant": "Variant",
+   "web": "Predajná stránka",
+   "desktop": "Na počítači",
+   "mobile": "Na mobile",
+   "web_open": "Otvoriť celú stránku",
+   "plan": "Otvoriť celý plán",
+   "posts": "Príspevky"
+  }
+ },
+ "follow_rule": "Use the reference image as the same scene: keep the device, camera angle, framing, lighting, background, layout and every text that stays exactly as they are; change only the texts listed below, nothing else.",
+ "reference_usd": "0.05"
+}

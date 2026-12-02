@@ -1,0 +1,77 @@
+@media (max-width:899.98px){
+  :root{--head:64px}
+  body{font-size:17px}
+  .top-in{padding:10px 16px;gap:8px;justify-content:flex-start}
+  .brand-t{display:none}
+  .acts{margin-left:auto}
+  .acts .pill-soft{display:none}
+  .pill-go{font-size:15px;padding:10px 14px}
+  .menu-btn{display:inline-flex;width:44px;height:44px;flex:none;align-items:center;justify-content:center;border:0;border-radius:12px;background:var(--chip);color:var(--ink);padding:0}
+  .menu-btn svg{width:22px;height:22px}
+  .wrap{display:block;padding:20px 16px 48px}
+  .side{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);z-index:60;background:#fff;display:flex;flex-direction:column;padding:14px 12px;transform:translateX(-104%);visibility:hidden;transition:transform .3s cubic-bezier(.22,.8,.24,1),visibility 0s linear .3s;box-shadow:0 20px 60px rgba(15,23,42,.18)}
+  .menu-open .side{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.22,.8,.24,1),visibility 0s}
+  .side-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px 8px}
+  .side-close{display:flex;width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:12px;background:var(--chip);color:var(--ink);padding:0}
+  .side-close svg{width:20px;height:20px}
+  .toc-box{border:0;padding:0;flex:1;min-height:0;max-height:none}
+  .toc-box>.toc-t{display:none}
+  .side-foot{display:block;padding:12px 4px 0}
+  .side-foot .pill{width:100%}
+  .backdrop{display:block;position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.32);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
+  .menu-open .backdrop{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+  .menu-open body{overflow:hidden}
+  main{gap:20px}
+  h1{font-size:34px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{padding:14px 16px}
+  .tile-v{font-size:22px}
+  .card>summary{gap:14px;padding:16px}
+  .sum-k{font-size:18px}
+  .body{padding:0 16px 22px 22px}
+  .offers{padding:16px}
+  .pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .grid-wrap{scroll-padding-left:96px}
+  .grid{font-size:16px;min-width:0}
+  .grid th,.grid td{padding:12px}
+  .grid th[scope=row]{width:96px;min-width:96px;padding:12px 10px;font-size:13px}
+  /* A data column takes ~80 % of the space beside the labels, so the next one peeks in. */
+  .grid thead th:not(.corner),.grid td{min-width:min(220px,calc((100cqi - 96px) * .8))}
+  .grid thead th img{height:auto}
+  .band{padding:22px}
+  .band h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.chev,.side,.backdrop,.card::details-content{transition:none!important}}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-padding-top:0}
+  body{font-size:11pt;line-height:1.45}
+  .top,.side,.backdrop,.toggles,.chev{display:none!important}
+  .wrap{display:block;padding:0 2px;max-width:none}
+  main{gap:12pt}
+  h1{font-size:26pt}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile-v{font-size:16pt}
+  .card{overflow:visible}
+  .card::details-content{block-size:auto;content-visibility:visible;display:block}
+  .card>summary{padding:10pt 12pt;break-after:avoid}
+  .body{padding:0 12pt 12pt 12pt}
+  .rows li{break-inside:avoid}
+  .pics{grid-template-columns:repeat(7,minmax(0,1fr));gap:6pt}
+  .pics img{break-inside:avoid;border-radius:6pt}
+  .grp,.offers-h{break-after:avoid}
+  .offers{break-before:page}
+  .grid-wrap{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .grid{min-width:0;table-layout:fixed;font-size:9.5pt}
+  .grid th,.grid td{padding:6pt;overflow-wrap:anywhere}
+  .grid th[scope=row],.grid .corner{width:30mm;position:static}
+  .grid th[scope=row]{overflow-wrap:normal;font-size:8pt}
+  .grid thead th{font-size:10.5pt}
+  .grid .price td{font-size:15pt}
+  .grid tr{break-inside:avoid}
+  .grid tbody tr:nth-child(-n+2),.grid tbody tr:nth-last-child(-n+2){break-before:avoid}
+  .grid thead th img{height:18mm}
+  .grid thead .note{font-size:8pt}
+  .band{break-inside:avoid}
+}

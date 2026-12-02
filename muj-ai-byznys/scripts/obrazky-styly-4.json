@@ -1,0 +1,200 @@
+{
+ "pixelova-herna": {
+  "nazev": "Pixelová herna",
+  "sedi": "Hry, technika a komunita hráčů: rychlé, noční a nabité energií.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#000000",
+   "surface": "#29292A",
+   "ink": "#FFFFFF",
+   "muted": "#33BEFF",
+   "line": "#333333",
+   "accent": "#EE1F66"
+  },
+  "fonts": [
+   "Source Code Pro",
+   "Source Code Pro"
+  ],
+  "type": "monospace everywhere, bold uppercase tracked labels, text that reads like code",
+  "shape": "buttons 10px radius, images 15px, outlined cards, round icon holders, stacked card piles",
+  "icons": "in white neon outline, inside round containers",
+  "feel": "a game console booting in the dark, pixel glow, nocturnal, fast",
+  "components": "a magenta filled button as the only solid one, outlined cards with white hairlines, a stacked pile of code style cards in neon cyan, pink and mint, a phone mockup, a QR code block, a terminal snippet"
+ },
+ "nocni-banka": {
+  "nazev": "Noční banka",
+  "sedi": "Finance, poradenství a technologie pro lidi, kteří chtějí klid a přehled.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#171721",
+   "surface": "#1E1E2A",
+   "ink": "#EDEDF3",
+   "muted": "#C3C3CC",
+   "line": "#70707D",
+   "accent": "#5266EB"
+  },
+  "fonts": [
+   "Sora",
+   "Inter"
+  ],
+  "type": "wide display headlines in light to regular weight, softly spaced body",
+  "shape": "buttons and inputs 32px radius, cards 12px, tags 40px, full bleed photo heroes, no hard shadows",
+  "icons": "in ivory, small functional marks only, bare",
+  "feel": "a mountain view in the blue evening hour, calm, assured, modern wealth",
+  "components": "a cobalt pill button, ghost outlined pill buttons, graphite cards, an email field joined to a button as one pill, a full bleed landscape hero under a see through top bar, a slim disclaimer banner"
+ },
+ "fialova-laborator": {
+  "nazev": "Fialová laboratoř",
+  "sedi": "Zdravotní technologie, data a odborné služby: moderní, přesné a důvěryhodné.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#16165C",
+   "surface": "#232269",
+   "ink": "#FFFFFF",
+   "muted": "#9494A9",
+   "line": "#4846C6",
+   "accent": "#5350CC"
+  },
+  "fonts": [
+   "Manrope",
+   "Manrope"
+  ],
+  "type": "a geometric humanist sans, semibold headlines, key words inside a highlight box, clean body",
+  "shape": "pill buttons, cards 24px radius, raised cards 32px, inputs 16px, icon tiles 7px, glowing cyan chart lines",
+  "icons": "in white thin stroke, inside small 7px rounded tiles",
+  "feel": "a night observatory of health data, precise, calm, high tech",
+  "components": "violet pill buttons, a highlighted metric card, a tab strip above a dashboard, a profile card, chart panels with glowing cyan and mint lines, a word wrapped in a highlight box, a light section that flips the colours"
+ },
+ "klubovy-plakat": {
+  "nazev": "Klubový plakát",
+  "sedi": "Sport, kluby a týmové akce: hlasité, hrdé a plné energie.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#23002B",
+   "surface": "#291900",
+   "ink": "#FFFFFF",
+   "muted": "#93FFE4",
+   "line": "#333333",
+   "accent": "#E894FF"
+  },
+  "fonts": [
+   "Oswald",
+   "DM Sans"
+  ],
+  "type": "massive condensed bold uppercase headlines, clean sans body",
+  "shape": "cards 14px radius, pill buttons and pill toggles, special blocks 24px, flat, no shadows",
+  "icons": "in mint or amber, bare, small",
+  "feel": "an old club poster on a deep plum wall, proud, loud, team spirit",
+  "components": "a lavender pill button with dark plum text, a pill toggle to switch between sports, a huge condensed headline filling the width, light sections with black type, small tags, amber and mint highlight marks"
+ },
+ "nocni-hudba": {
+  "nazev": "Noční hudba",
+  "sedi": "Hudba, noční život a zábava: tmavé, živé a zaměřené na obsah.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#000000",
+   "surface": "#121212",
+   "ink": "#FFFFFF",
+   "muted": "#B3B3B3",
+   "line": "#333333",
+   "accent": "#1ED760"
+  },
+  "fonts": [
+   "Figtree",
+   "Figtree"
+  ],
+  "type": "bold geometric sans headlines, compact 700 weight labels, plain body",
+  "shape": "cards 6px radius, pill buttons, round artist photos, raised dark tiles, no borders",
+  "icons": "in soft see through white, outlined or filled, bare",
+  "feel": "a record shop after midnight, the artwork glows and everything else steps back",
+  "components": "a green pill button with black text, a white secondary pill, square album cards and round artist cards, horizontal rails of tiles, a side library panel, a banner with a magenta to blue gradient"
+ },
+ "tmava-prazirna": {
+  "nazev": "Tmavá pražírna",
+  "sedi": "Kavárny, bary a prémiové jídlo: tlumené, smyslné a s příběhem.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#0E1311",
+   "surface": "#1A1A1A",
+   "ink": "#FFFFFF",
+   "muted": "#B3B3B3",
+   "line": "#DFDBCA",
+   "accent": "#CADCAC"
+  },
+  "fonts": [
+   "Cormorant Garamond",
+   "Inter"
+  ],
+  "type": "italic serif for labels and links, clean grotesk headlines and body, small uppercase tags",
+  "shape": "4px corners on cards, badges and buttons, pill price chips, warm khaki hairlines, low lit photography",
+  "icons": "in bone white thin line style, a chat bubble inside a bone circle",
+  "feel": "a dim roastery under warm lamps, slow and sensual",
+  "components": "italic serif text links instead of filled buttons, off white pill price chips, dark product cards with studio photos, a manifesto block in large type, lichen and citron tag badges, a deep red framed event block"
+ },
+ "papirova-dilna": {
+  "nazev": "Papírová dílna",
+  "sedi": "Řemeslníci, lektoři a tvůrci, kteří prodávají své dovednosti: hřejivé a lidské.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F5F5F5",
+   "surface": "#FFFFFF",
+   "ink": "#06040E",
+   "muted": "#452623",
+   "line": "#E1EDF2",
+   "accent": "#E39A4D"
+  },
+  "fonts": [
+   "Plus Jakarta Sans",
+   "Plus Jakarta Sans"
+  ],
+  "type": "a friendly modern grotesk, bold headlines, small eyebrow labels, warm body",
+  "shape": "cards 24px radius, feature cards 56px, buttons and inputs 8px, badges 16px, soft organic blob shapes behind content",
+  "icons": "in ink, bare, simple",
+  "feel": "a paper cut afternoon, handmade, warm, approachable",
+  "components": "a near black filled button, a terracotta outlined button, creator story cards with portraits, feature cards in terracotta and lavender, organic blob shapes behind photos, eyebrow labels, pill tags"
+ },
+ "ruzova-recepce": {
+  "nazev": "Růžová recepce",
+  "sedi": "Hotely, ubytování a služby pro hosty: přívětivé, svěží a sebevědomé.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#FFFCF6",
+   "ink": "#000000",
+   "muted": "#333333",
+   "line": "#CCCCCC",
+   "accent": "#FF83DA"
+  },
+  "fonts": [
+   "Inter",
+   "Inter"
+  ],
+  "type": "bold black grotesk headlines up to 900 weight, crisp sans body, uppercase labels in pills",
+  "shape": "cards 4px radius, pill buttons, warm cream cards, a dark hero panel, hairline dividers",
+  "icons": "in black, simple single colour, in the top left corner of category cards",
+  "feel": "a bright reception desk in morning light with one pink spark, welcoming, efficient",
+  "components": "a candy pink pill button, ghost outline buttons, an active navigation pill, a dark hero panel, category cards with an icon in the corner, FAQ rows that expand, links with an arrow"
+ },
+ "pulnocni-zare": {
+  "nazev": "Půlnoční záře",
+  "sedi": "Technologie, AI a moderní software pro lidi, kteří chtějí budoucnost hned.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#011C42",
+   "surface": "#43045E",
+   "ink": "#FFFFFF",
+   "muted": "#F8F1E5",
+   "line": "#C0C1C6",
+   "accent": "#34E8BB"
+  },
+  "fonts": [
+   "Space Grotesk",
+   "DM Sans"
+  ],
+  "type": "light weight wide grotesk headlines, clean sans body, small mono tags",
+  "shape": "pill buttons and badges, inputs 6px radius, framed product preview surfaces, one flowing coloured ribbon",
+  "icons": "in white thin line style, bare",
+  "feel": "a midnight sky crossed by one glowing ribbon of light, focused on the future",
+  "components": "a mint teal pill button, ghost pill buttons, small beta tags, a two column feature row, a product preview window, a coloured ribbon flowing behind the hero, lavender and blush cards"
+ }
+}

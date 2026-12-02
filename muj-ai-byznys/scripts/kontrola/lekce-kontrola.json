@@ -1,0 +1,2379 @@
+{
+ "version": 1,
+ "built_from": [
+  {
+   "id": "K01-P07",
+   "v": 42,
+   "hash": "3fee6d0fc76f"
+  },
+  {
+   "id": "K01-P12",
+   "v": 40,
+   "hash": "2fb59a96bf4a"
+  },
+  {
+   "id": "K01-P14",
+   "v": 39,
+   "hash": "fa3df8c6c82f"
+  },
+  {
+   "id": "K01-P15",
+   "v": 35,
+   "hash": "06d5592d1ad7"
+  },
+  {
+   "id": "K01-P20",
+   "v": 64,
+   "hash": "71d9968fb9f6"
+  },
+  {
+   "id": "K01-P21",
+   "v": 48,
+   "hash": "403fa62d8596"
+  },
+  {
+   "id": "K01-P22",
+   "v": 46,
+   "hash": "0744e1c41d99"
+  },
+  {
+   "id": "K01-P23",
+   "v": 33,
+   "hash": "9ef1a182a53d"
+  },
+  {
+   "id": "K01-P24",
+   "v": 15,
+   "hash": "5aa9f82f55cf"
+  }
+ ],
+ "sections": [
+  {
+   "lesson": "K01-P07",
+   "cast": "K01-P07",
+   "order": 1,
+   "heading": "### Přehled",
+   "cards": {
+    "kind": "Přehled",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Začni hned",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Velký projekt",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Malý přivýdělek",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Odložit",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P07",
+   "cast": "K01-P07",
+   "order": 2,
+   "heading": "#### 1.",
+   "numbered": true,
+   "match": "^####[ \\t]+\\d{1,2}\\.[ \\t]",
+   "cards": {
+    "kind": "1.",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Skupina",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co budeš dělat",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Ukázka hotové věci",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Čím to uděláš nejsnáz",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Jak získáš zákazníky a peníze",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Proč se to k tobě hodí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Za kolik to prodávají jiní",
+      "required": true,
+      "zdroj": {
+       "min": 1,
+       "odhad": 2,
+       "nebo": [
+        "Kolik za to platí platforma"
+       ]
+      }
+     },
+     {
+      "emoji": "",
+      "prefix": "Kdo to už dělá",
+      "required": true,
+      "zdroj": {
+       "min": 1,
+       "prvni": {
+        "karty": 3,
+        "min": 2
+       }
+      }
+     },
+     {
+      "emoji": "",
+      "prefix": "Na co pozor",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Příklad",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Pro koho a s jakým problémem",
+      "required": false
+     }
+    ],
+    "shapes": [
+     [
+      "Skupina",
+      "Co budeš dělat",
+      "Ukázka hotové věci",
+      "Čím to uděláš nejsnáz",
+      "Jak získáš zákazníky a peníze",
+      "Proč se to k tobě hodí",
+      "Za kolik to prodávají jiní",
+      "Kdo to už dělá",
+      "Na co pozor",
+      "Příklad"
+     ],
+     [
+      "Skupina",
+      "Co budeš dělat",
+      "Ukázka hotové věci",
+      "Čím to uděláš nejsnáz",
+      "Pro koho a s jakým problémem",
+      "Jak získáš zákazníky a peníze",
+      "Proč se to k tobě hodí",
+      "Za kolik to prodávají jiní",
+      "Kdo to už dělá"
+     ]
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P07",
+   "cast": "K01-P07",
+   "order": 3,
+   "heading": "### Moje doporučení",
+   "cards": {
+    "kind": "Moje doporučení",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "To, co tě zaujalo",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P12",
+   "cast": "K01-P12",
+   "order": 1,
+   "heading": "### Přehled",
+   "cards": {
+    "kind": "Přehled",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Obor",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Jak problémy měřím",
+      "required": false
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P12",
+   "cast": "K01-P12",
+   "order": 2,
+   "heading": "#### A1.",
+   "numbered": true,
+   "match": "^####[ \\t]+[A-Z]\\d{1,2}\\.[ \\t]",
+   "cards": {
+    "kind": "A1.",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Co v něm uděláš",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Ukázka hotové věci",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Čím to uděláš nejsnáz",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Problémy oboru",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Test 3 otázkami",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Kde je najdeš",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Roste obor",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Proč se to k tobě hodí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Nevýhoda",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Hlavní problém",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Další problémy",
+      "required": false
+     }
+    ],
+    "shapes": [
+     [
+      "Co v něm uděláš",
+      "Ukázka hotové věci",
+      "Čím to uděláš nejsnáz",
+      "Problémy oboru",
+      "Test 3 otázkami",
+      "Kde je najdeš",
+      "Roste obor",
+      "Proč se to k tobě hodí",
+      "Nevýhoda"
+     ],
+     [
+      "Co v něm uděláš",
+      "Hlavní problém",
+      "Další problémy",
+      "Test 3 otázkami",
+      "Roste obor",
+      "Proč se to k tobě hodí"
+     ]
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P14",
+   "cast": "K01-P14",
+   "order": 1,
+   "heading": "### Přehled",
+   "cards": {
+    "kind": "Přehled",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Kde hledáš",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Zelený obor",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Oranžový obor",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Červený obor",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P14",
+   "cast": "K01-P14",
+   "order": 2,
+   "heading": "### 📄 Moje 3 obory",
+   "cards": {
+    "kind": "📄",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Země a město",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P15",
+   "cast": "K01-P15",
+   "order": 1,
+   "heading": "### Přehled",
+   "cards": {
+    "kind": "Přehled",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Obor",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Jak problémy měřím",
+      "required": false
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P15",
+   "cast": "K01-P15",
+   "order": 2,
+   "heading": "#### Problémy oboru od nejvyššího skóre",
+   "cards": {
+    "kind": "Problémy oboru od nejvyššího skóre",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Další problém",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Menší problémy",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P15",
+   "cast": "K01-P15",
+   "order": 3,
+   "heading": "#### Problém číslo 1",
+   "cards": {
+    "kind": "Problém číslo 1",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Problém číslo 1",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co to firmu stojí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Slovy majitelů",
+      "required": true,
+      "zdroj": {
+       "min": 1
+      }
+     },
+     {
+      "emoji": "",
+      "prefix": "Příčiny",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "S čím pomůže AI",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Proč začít s ním",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P15",
+   "cast": "K01-P15",
+   "order": 4,
+   "heading": "#### Kde hledat dál",
+   "cards": {
+    "kind": "Kde hledat dál",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Místa",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Stížnosti, podle kterých hledat",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co s komentáři",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 1,
+   "heading": "### 🧭 Co tu najdeš",
+   "cards": {
+    "kind": "🧭",
+    "rows": [
+     {
+      "emoji": "⚖️",
+      "prefix": "Jak hodnotíme",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 2,
+   "heading": "### 🏢 Obor",
+   "cards": {
+    "kind": "🏢",
+    "rows": [
+     {
+      "emoji": "🛠️",
+      "prefix": "Co budeš prodávat",
+      "required": true
+     },
+     {
+      "emoji": "🧲",
+      "prefix": "Dárek do prvního oslovení",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 3,
+   "heading": "#### 🏆",
+   "cards": {
+    "kind": "🏆",
+    "rows": [
+     {
+      "emoji": "💬",
+      "prefix": "Nabídka",
+      "required": true
+     },
+     {
+      "emoji": "🔥",
+      "prefix": "Proč to kupující chce",
+      "required": true
+     },
+     {
+      "emoji": "📦",
+      "prefix": "Co přesně",
+      "required": true
+     },
+     {
+      "emoji": "➡️",
+      "prefix": "Jak to přinese výsledek",
+      "required": true
+     },
+     {
+      "emoji": "📌",
+      "prefix": "Podmínka",
+      "required": true
+     },
+     {
+      "emoji": "🧯",
+      "prefix": "Když to nevyjde",
+      "required": true
+     },
+     {
+      "emoji": "🗣️",
+      "prefix": "Námitky",
+      "required": true
+     },
+     {
+      "emoji": "🥇",
+      "prefix": "Proč vyhrála",
+      "required": true
+     },
+     {
+      "emoji": "👀",
+      "prefix": "Co vidíš",
+      "required": true
+     }
+    ],
+    "perObor": 1
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 4,
+   "heading": "##### 🔍 Jak nabídka",
+   "cards": {
+    "kind": "🔍",
+    "rows": [
+     {
+      "emoji": "🌟",
+      "prefix": "Výsledek snů",
+      "required": true
+     },
+     {
+      "emoji": "🔢",
+      "prefix": "Kde se číslo vzalo",
+      "required": true
+     },
+     {
+      "emoji": "🧩",
+      "prefix": "Řešení",
+      "required": true
+     },
+     {
+      "emoji": "✂️",
+      "prefix": "Nebudeš dělat",
+      "required": true
+     },
+     {
+      "emoji": "⏳",
+      "prefix": "Omezení",
+      "required": true
+     },
+     {
+      "emoji": "🏷️",
+      "prefix": "Název",
+      "required": true
+     },
+     {
+      "emoji": "⚖️",
+      "prefix": "Hodnocení",
+      "required": true
+     },
+     {
+      "emoji": "📈",
+      "prefix": "Co ji posílí",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 5,
+   "heading": "#### 🥈",
+   "cards": {
+    "kind": "🥈",
+    "rows": [
+     {
+      "emoji": "💬",
+      "prefix": "Nabídka",
+      "required": true
+     },
+     {
+      "emoji": "🔥",
+      "prefix": "Proč to kupující chce",
+      "required": true
+     },
+     {
+      "emoji": "📦",
+      "prefix": "Co přesně",
+      "required": true
+     },
+     {
+      "emoji": "➡️",
+      "prefix": "Jak to přinese výsledek",
+      "required": true
+     },
+     {
+      "emoji": "📌",
+      "prefix": "Podmínka",
+      "required": true
+     },
+     {
+      "emoji": "🧯",
+      "prefix": "Když to nevyjde",
+      "required": true
+     },
+     {
+      "emoji": "🗣️",
+      "prefix": "Námitka",
+      "required": true
+     },
+     {
+      "emoji": "⚖️",
+      "prefix": "Hodnocení",
+      "required": true
+     }
+    ],
+    "perObor": 1
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 6,
+   "heading": "#### 🥉",
+   "cards": {
+    "kind": "🥉",
+    "rows": [
+     {
+      "emoji": "💬",
+      "prefix": "Nabídka",
+      "required": true
+     },
+     {
+      "emoji": "🔥",
+      "prefix": "Proč to kupující chce",
+      "required": true
+     },
+     {
+      "emoji": "📦",
+      "prefix": "Co přesně",
+      "required": true
+     },
+     {
+      "emoji": "➡️",
+      "prefix": "Jak to přinese výsledek",
+      "required": true
+     },
+     {
+      "emoji": "📌",
+      "prefix": "Podmínka",
+      "required": true
+     },
+     {
+      "emoji": "🧯",
+      "prefix": "Když to nevyjde",
+      "required": true
+     },
+     {
+      "emoji": "🗣️",
+      "prefix": "Námitka",
+      "required": true
+     },
+     {
+      "emoji": "⚖️",
+      "prefix": "Hodnocení",
+      "required": true
+     }
+    ],
+    "perObor": 1
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 7,
+   "heading": "### 📝 Shrnutí",
+   "cards": {
+    "kind": "📝",
+    "rows": [
+     {
+      "emoji": "🏆",
+      "prefix": "Nejlepší nabídky",
+      "required": true
+     },
+     {
+      "emoji": "⚠️",
+      "prefix": "Slabé místo",
+      "required": true
+     },
+     {
+      "emoji": "🚀",
+      "prefix": "Čím začít",
+      "required": true
+     },
+     {
+      "emoji": "👉",
+      "prefix": "Potom",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P20",
+   "cast": "K01-P20",
+   "order": 8,
+   "heading": "#### Obor",
+   "cards": {
+    "kind": "Obor",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Nabídka a garance",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Problém číslo 1",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Služba",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Ukázka hotové věci",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Obavy kupujících",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Hodnocení 4 částí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Žebřík",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P21",
+   "cast": "K01-P21",
+   "order": 1,
+   "heading": "### 🧭 Co tu najdeš",
+   "cards": {
+    "kind": "🧭",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Ke každé nabídce",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P21",
+   "cast": "K01-P21",
+   "order": 2,
+   "heading": "### 💰",
+   "cards": {
+    "kind": "💰",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Jak ti zaplatí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Za kolik to prodávají jiní",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Kolik firmu problém stojí",
+      "required": true
+     },
+     {
+      "emoji": "💰",
+      "prefix": "Tvoje cena",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Pod 2krát",
+      "required": false
+     },
+     {
+      "emoji": "🛡️",
+      "prefix": "Nabídka a garance",
+      "required": true
+     },
+     {
+      "emoji": "💳",
+      "prefix": "Záloha",
+      "required": true
+     },
+     {
+      "emoji": "⏳",
+      "prefix": "Omezení",
+      "required": true
+     },
+     {
+      "emoji": "🎁",
+      "prefix": "Místo slevy",
+      "required": true
+     },
+     {
+      "emoji": "🪜",
+      "prefix": "Pořadí nabídek",
+      "required": true
+     },
+     {
+      "emoji": "🗣️",
+      "prefix": "Věta na hovor",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P21",
+   "cast": "K01-P21",
+   "order": 3,
+   "heading": "### Moje ceny",
+   "cards": {
+    "kind": "Moje ceny",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Zdražení",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P22",
+   "cast": "K01-P22",
+   "order": 1,
+   "heading": "### Přehled",
+   "cards": {
+    "kind": "Přehled",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Kde hledám",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Obor",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co mi o tobě chybí",
+      "required": false
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P22",
+   "cast": "K01-P22",
+   "order": 2,
+   "heading": "### Obor",
+   "cards": {
+    "kind": "Obor",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Nabídka",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P22",
+   "cast": "K01-P22",
+   "order": 3,
+   "heading": "#### 1.",
+   "numbered": true,
+   "match": "^####[ \\t]+\\d{1,2}\\.[ \\t]",
+   "cards": {
+    "kind": "1.",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Co tam uděláš",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Proč se to k tobě hodí",
+      "required": true
+     }
+    ],
+    "shapes": [
+     [
+      "Co tam uděláš",
+      "Proč se to k tobě hodí"
+     ]
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P23",
+   "cast": "K01-P23",
+   "order": 1,
+   "heading": "#### 1.",
+   "numbered": true,
+   "match": "^####[ \\t]+\\d{1,2}\\.[ \\t]",
+   "cards": {
+    "kind": "1.",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Co to je",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Co v něm první týden uděláš",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Pro kterou nabídku",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Co přesně se ti bez toho nepovede",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Zdarma",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "K čemu ho použiješ",
+      "required": false
+     }
+    ],
+    "shapes": [
+     [
+      "Co to je",
+      "Co v něm první týden uděláš",
+      "Pro kterou nabídku",
+      "Co přesně se ti bez toho nepovede",
+      "Zdarma"
+     ],
+     [
+      "Co to je",
+      "K čemu ho použiješ",
+      "Zdarma"
+     ]
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P23",
+   "cast": "K01-P23",
+   "order": 2,
+   "heading": "#### Nástroje na start",
+   "cards": {
+    "kind": "Nástroje na start",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Hned",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Až bude první zakázka",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Zatím ne",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P24",
+   "cast": "K01-P24",
+   "order": 1,
+   "heading": "### Přehled",
+   "cards": {
+    "kind": "Přehled",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Prověřená nabídka",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Proč právě tahle",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Verdikt",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P24",
+   "cast": "K01-P24",
+   "order": 2,
+   "heading": "### Problém klienta",
+   "cards": {
+    "kind": "Problém klienta",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Skutečný problém",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Řeší ho tvoje nabídka",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Problémy a obavy",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "První slabé místo",
+      "required": false
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P24",
+   "cast": "K01-P24",
+   "order": 3,
+   "heading": "### Moje nejlepší nabídka pro stejný obor",
+   "cards": {
+    "kind": "Moje nejlepší nabídka pro stejný obor",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Samotná hotová věc",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Služba",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Nabídka",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Garance",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Čím je jiná než tvoje",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P24",
+   "cast": "K01-P24",
+   "order": 4,
+   "heading": "### Která nabídka vyhraje",
+   "cards": {
+    "kind": "Která nabídka vyhraje",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Tvoje nabídka",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Moje nabídka",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Majitel neudělá nic",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Vyhraje",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P24",
+   "cast": "K01-P24",
+   "order": 5,
+   "heading": "### Proč by ji za 3 měsíce nikdo nekoupil",
+   "cards": {
+    "kind": "Proč by ji za 3 měsíce nikdo nekoupil",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Důvod 1",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Důvod 2",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Důvod 3",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "lesson": "K01-P24",
+   "cast": "K01-P24",
+   "order": 6,
+   "heading": "### Co se v nabídce změní",
+   "cards": {
+    "kind": "Co se v nabídce změní",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Změna 1",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Změna 2",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Beze změny",
+      "required": true
+     }
+    ]
+   }
+  }
+ ],
+ "limits": {
+  "sentenceWords": 22,
+  "nameWords": 9
+ },
+ "starRules": {},
+ "r12": {
+  "rule": "R12",
+  "lessons": [
+   "K01-P07",
+   "K01-P21"
+  ],
+  "rows": {
+   "K01-P21": [
+    "Za kolik to prodávají jiní",
+    "Kolik za to platí platforma",
+    "Jiní berou"
+   ]
+  }
+ },
+ "rules": [
+  {
+   "code": "P-TUCNE",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "^[ \t]*(?:>[ \t]*)?(?:\\d{1,2}\\.[ \t]+)?(?:[•◦-][ \t]+)?(?:[^\\sA-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ0-9*#|„\"•◦>-]{1,8}[ \t]+)?[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔ„][^\\s:*]*(?:[ \t]+[^\\s:*]+){0,6}:(?=[ \t]|$)",
+   "flags": "m",
+   "message_cs": "Text před dvojtečkou na začátku řádku piš tučně jako „**Štítek:** hodnota“, emoji uvnitř tučného.",
+   "hit": "• Pro koho: malé firmy",
+   "miss": "• **Pro koho:** malé firmy"
+  },
+  {
+   "code": "P-CISLA",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "(?<![-/A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])(?:[Jj]ed(?:en|na|no|nou|noho|nomu|nom|ním|ny)|[Dd]v(?:a|ě|ou|ěma|akrát)|[Tt]ř(?:i|í|ech|em|emi|ikrát)|[Čč]tyř(?:i|ech|em|mi|ikrát)|[Pp]ět(?:krát)?|[Šš]est(?:krát)?|[Ss]edm|[Oo]sm|[Dd]evět|[Dd]eset(?:krát)?)(?![-/A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])",
+   "message_cs": "Čísla piš číslicemi v každém tvaru: „3 služby“, „1×“, „z 1 zadání“, nikdy slovy.",
+   "hit": "Test třemi otázkami",
+   "miss": "Test 3 otázkami, jednoduchý web"
+  },
+  {
+   "code": "P-CENA1",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "(?:Moje cena je|[Tt]voje cena|[Vv]ěta na hovor|[Vv]ěta na prodejní stránku|ceny:)[^\\n]*?(?:(?:\\$|€|£)[ \\t]*\\d[\\d  .,]*(?:[–-]|až)|\\d[\\d  .,]*(?:tis\\.|tisíc)?[ \\t]*(?:Kč|CZK|korun|USD|dolar|\\$|EUR|€|£|GBP)[ \\t]*(?:[–-]|až)[ \\t]*(?:\\$|€|£)?[ \\t]*\\d|\\d[\\d  .,]*(?:[–-]|až)[ \\t]*\\d[\\d  .,]*(?:tis\\.|tisíc)?[ \\t]*(?:Kč|CZK|korun|USD|dolar|\\$|EUR|€|£|GBP))",
+   "mimoTrh": true,
+   "message_cs": "Klient slyší 1 cenu: v řádku pro klienta napiš 1 pevnou částku, ne rozpětí.",
+   "hit": "„Moje cena je 10 000 až 15 000 Kč.“",
+   "miss": "„Moje cena je 12 000 Kč za nastavení a 2 000 Kč měsíčně.“",
+   "green": [
+    "• **Věta na hovor:** „Každý týden vám napíšu 4 až 5 příspěvků. Moje cena je 9 000 Kč měsíčně. Šlo by to takhle?“",
+    "• **A, Zubaři, ceny:** Nastavení 9 000 Kč jednorázově. Jiní berou 3 000 až 6 000 Kč (Agentura, https://example.cz/cenik, 2026)."
+   ]
+  },
+  {
+   "code": "P-SMS",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "SMS|WhatsApp",
+   "allow": "předchozím souhlasem",
+   "message_cs": "Oslovuj jen e-mailem a přes LinkedIn, SMS ani WhatsApp nenavrhuj.",
+   "hit": "Pošli jim SMS s odkazem.",
+   "miss": "Smím poslat e-mail nebo SMS a zavolat jim jen s jejich předchozím souhlasem."
+  },
+  {
+   "code": "P-VRACENI",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "[Pp]eníze zpět|(?<![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])[Vv]rát(?:ím|íme)[ \t][^\\n.]{0,30}(?:peníze|zálohu|platbu|částku)",
+   "message_cs": "Neslibuj, že klientovi vrátíš peníze: slib práci zdarma, nebo že klient doplatek nezaplatí.",
+   "hit": "Když to nevyjde, vrátím vám celou zálohu.",
+   "miss": "Když to nevyjde, pracuju na tom 30 dní zadarmo."
+  },
+  {
+   "code": "P-CINA",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "patternFrom": "screen/data/chinese-models.json",
+   "message_cs": "Nenavrhuj nástroje čínských firem, dej místo nich nástroj, který kurz učí.",
+   "hit": "Video sestříhej v CapCut.",
+   "miss": "Video sestříhej v Canvě.",
+   "pattern": "(?<![^\\W_])(?i:DeepSeek|Qwen|Tongyi|Kimi|Moonshot|GLM|ChatGLM|Zhipu|MiniMax|Hailuo|ERNIE|Wenxin|Baidu|Alibaba Cloud|ByteDance|Doubao|Seedance|Seedream|Jimeng|BAAI|Hunyuan|Kling|Kuaishou|Wan 2|Wan2|Vidu|Baichuan|SenseNova|SenseTime|StepFun|Yi-Large|01\\.AI|iFlytek|PixVerse|Manus|CapCut|Trae|Dreamina)(?![^\\W\\d_])"
+  },
+  {
+   "code": "P-CHATGPT",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "patternFrom": "data/skill-muj-ai-byznys/chatboti.json",
+   "skipQuoted": true,
+   "outside": [
+    "muj-start",
+    "ai-a-prace"
+   ],
+   "message_cs": "Jako nástroj jmenuj Clauda, kterého kurz učí. Jiného chatbota jmenuj jen v části „Můj start“ a v „🤖 Co AI udělá s tvou prací“.",
+   "hit": "ChatGPT ti napíše texty na web.",
+   "miss": "Claude ti napíše texty na web.",
+   "pattern": "(?<![^\\W_])(?i:ChatGPT|Gemini|Copilot|Perplexity|Grok|Le Chat)(?![^\\W\\d_])"
+  },
+  {
+   "code": "P-RUCNE",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "Projdi|[Vv]ypíšeš si|si vypíšeš|[Pp]řečteš|(?:[Pp]řečti si|si přečti)(?![^.]*nahlas)",
+   "skipQuoted": true,
+   "outside": [
+    "muj-start"
+   ],
+   "message_cs": "Hledání a čtení udělá Claude: napiš, co mu Claude vypíše, ne co má člověk projít nebo přečíst.",
+   "hit": "- **Co tam uděláš:** koho si vypíšeš a co si o nich přečteš.",
+   "miss": "Claude ti z otevřených stránek vypíše, na co se lidé ptají.",
+   "allow": "kterou si přečti jako první",
+   "green": [
+    "- **🏆 Nejlepší nabídka z každého oboru:** tabulka, kterou si přečti jako první.",
+    "- **Co tam uděláš:** Claude ti z fór vypíše, na co se maminky ptají.",
+    "- **Krok:** Přečti si 3krát nahlas všechny 3 věty na hovor."
+   ]
+  },
+  {
+   "code": "P-HVEZDY",
+   "level": "varování",
+   "scope": "K01-P07|K01-P12|K01-P20|K01-P24",
+   "where": "line",
+   "pattern": "[★☆]|[Hh]vězd|(?<![\\d,])\\d(?:,\\d)? ze 4(?!\\d)",
+   "allow": "1 ze 4 zaplatí",
+   "message_cs": "Hvězdy ani body ze 4 nepiš: napiš slovy, co je silné, co napůl a co slabé.",
+   "hit": "#### 🏆 A1 „Večeře bez vymýšlení na 4 týdny: e-book pro maminky“ · 2,5 ze 4",
+   "miss": "#### 🏆 A1 „Večeře bez vymýšlení na 4 týdny: e-book pro maminky“",
+   "green": [
+    "- **⚖️ Hodnocení:** Rychlost je silná, výsledek a jistota napůl, protože každé ze 4 částí chybí důkaz.",
+    "| Aspoň 4 schůzky, platba ne (1 ze 4 zaplatí) | jiní lidé |",
+    "| | Základ | ⭐ Doporučený | Všechno |"
+   ]
+  },
+  {
+   "code": "P-NEJDE",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "(?<![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])(?:nejde|nelze|nedá se|nejdou|nedají se)[ \t]+(?:ani[ \t]+|přesně[ \t]+|vůbec[ \t]+)?(?:spočítat|vypočítat|odhadnout|určit)(?![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])",
+   "message_cs": "Číslo nikdy nenech prázdné: spočítej ho, nebo napiš „odhad“ s výpočtem a zdroji.",
+   "hit": "Ztrátu firmy nejde spočítat.",
+   "miss": "Ztráta firmy je odhad 20 000 Kč měsíčně."
+  },
+  {
+   "code": "P-POMLCKA",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "[—–]|(?<=\\S)[ \t]-[ \t]",
+   "message_cs": "Pomlčky nepiš, dej místo nich čárku nebo dvojtečku, u rozpětí „až“.",
+   "hit": "Web – hotový za 7 dní",
+   "miss": "Web, hotový za 7 dní"
+  },
+  {
+   "code": "P-LEKCE",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "pattern": "v další lekci|v příští lekci|v dalším zadání|z lekce „|(?<![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])v lekci \\d",
+   "message_cs": "Plán nemá lekce: napiš, ve které části plánu to je, třeba „v části Moje ceny“.",
+   "hit": "Ceny spočítáme v další lekci.",
+   "miss": "Ceny jsou v části „Moje ceny“."
+  },
+  {
+   "code": "P-NAZEV",
+   "level": "chyba",
+   "scope": "K01-P20|Moje nabídky",
+   "where": "line",
+   "pattern": "(?<![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])[Ss]print[a-záčďéěíňóřšťúůýžäôľĺŕ]*|^#{2,6}[^\\n]*„[^“\\n]*(?<![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])(?:[Ss]ystém|[Pp]lán)(?![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])[^“\\n]*“",
+   "flags": "m",
+   "message_cs": "Název nabídky bez slov sprint, systém a plán a bez dvojtečky: co firma dostane, pro koho, výsledek celou frází se slovesem a za kolik dní, třeba „Web pro zubaře, přes který přijdou noví pacienti“.",
+   "hit": "#### 🏆 A1 „30denní sprint pro zubaře“",
+   "miss": "#### 🏆 A1 „Web pro zubaře, přes který přijdou noví pacienti“",
+   "green": [
+    "#### 🥈 A2 „Stránka o bělení, která zubařům přivede nové pacienty“",
+    "#### 🥉 A3 „Web, který přivede pacienty ke každému lékaři ordinace“"
+   ]
+  },
+  {
+   "code": "P-ROD",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "skipQuoted": true,
+   "pattern": "(?<![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])(?:(?:jsi|ses|sis|jsem)[ \t]+(?:[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ]+[ \t]+)?[a-záčďéěíňóřšťúůýžäôľĺŕ]+l[ao]?|(?:bys|abys|kdybys)|(?:budeš|jsi|bys|budu|jsem)[ \t]+(?:[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ]+[ \t]+)?(?:rád|ráda))(?![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])|[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ]\\((?:a|á)\\)",
+   "message_cs": "Rod nehádej a svůj neukazuj: piš přítomný nebo budoucí čas, bez „bys“, „rád“ a „(a)“.",
+   "hit": "Už jsi vytvořil pár webů.",
+   "miss": "Pár webů už máš za sebou."
+  },
+  {
+   "code": "P-ROD-SAM",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "line",
+   "skipQuoted": true,
+   "pattern": "(?<![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])(?:(?:[Jj]si|[Bb]udeš|[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔa-záčďéěíňóřšťúůýžäôľĺŕ][a-záčďéěíňóřšťúůýžäôľĺŕ]*(?:eš|íš|áš))[ \t]+(?:[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ]+[ \t]+)?(?:sám|sama)|(?:sám|sama)[ \t]+(?:(?!(?:a|i|ale|ani|nebo|než|že)[ \t])[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ]+[ \t]+)?[a-záčďéěíňóřšťúůýžäôľĺŕ]+(?:eš|íš|áš))(?![A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÄÔĽĹŔáčďéěíňóřšťúůýžäôľĺŕ])",
+   "message_cs": "„Sám“ a „sama“ o člověku vynech, třeba „oslovíš pár firem“.",
+   "hit": "Firmy oslovíš sám.",
+   "miss": "Firmy oslovíš ty.",
+   "green": [
+    "Výsledek je napůl, vaří kupující sám a máš zatím jen ukázku."
+   ]
+  },
+  {
+   "code": "G4",
+   "level": "chyba",
+   "scope": "plan",
+   "where": "messageBlock",
+   "pattern": "^[ \t]*(?:>[ \t]*)?(?:\\*\\*)?„?(?:Dobrý den|Dobrý večer|Ahoj|Zdravím|Vážen[ýá]|Mil[ýá]|Předmět:|Subject:)",
+   "flags": "m",
+   "minSentences": 2,
+   "outside": [
+    "Prvních 30 dní"
+   ],
+   "message_cs": "Celou zprávu pro firmu nebo člověka piš jen v části „Prvních 30 dní“, jinde dej nejvýš 1 větu.",
+   "hit": "Dobrý den, pane Nováku,\nvšiml jsem si, že vaše ordinace nemá objednávání online. Rád vám ukážu, jak to změnit.",
+   "green": [
+    "• **Věta do oslovení:** „Pomůžu vám s webem, přes který se vám za 30 dní objedná 10 nových pacientů.“",
+    "• **🧲 Dárek do prvního oslovení:** Kontrola webu zdarma s 3 věcmi, které hned zlepšíte.",
+    "• **A, zubní ordinace, věta na hovor:** „Přicházíte o nové pacienty, protože se večer nemají kde objednat. Moje cena je 12 000 Kč. Šlo by to takhle?“",
+    "◦ **Odpověď:** „Máte pravdu, je to nový obor. Proto beru jen 3 ordinace do pilotu a riskuju svůj čas. Je to tak fér?“"
+   ]
+  }
+ ],
+ "chunks": [
+  {
+   "id": "muj-start",
+   "lekce": [],
+   "makes": [
+    "Můj start"
+   ],
+   "casti": [
+    "Můj start"
+   ],
+   "part": 0
+  },
+  {
+   "id": "ai-a-prace",
+   "lekce": [],
+   "makes": [
+    "🤖 Co AI udělá s tvou prací"
+   ],
+   "casti": [
+    "🤖 Co AI udělá s tvou prací"
+   ],
+   "part": 1
+  },
+  {
+   "id": "K01-P07",
+   "lekce": [
+    "K01-P07"
+   ],
+   "makes": [
+    "Jak budu vydělávat"
+   ],
+   "casti": [],
+   "part": 1
+  },
+  {
+   "id": "K01-P12+P14",
+   "lekce": [
+    "K01-P12",
+    "K01-P14"
+   ],
+   "makes": [
+    "Moje 3 obory"
+   ],
+   "casti": [],
+   "part": 2
+  },
+  {
+   "id": "K01-P15",
+   "lekce": [
+    "K01-P15"
+   ],
+   "makes": [
+    "Moji klienti"
+   ],
+   "casti": [],
+   "part": 2
+  },
+  {
+   "id": "K01-P20",
+   "lekce": [
+    "K01-P20"
+   ],
+   "makes": [
+    "Moje nabídky"
+   ],
+   "casti": [],
+   "part": 2
+  },
+  {
+   "id": "K01-P21",
+   "lekce": [
+    "K01-P21"
+   ],
+   "makes": [
+    "Moje ceny"
+   ],
+   "casti": [],
+   "part": 2
+  },
+  {
+   "id": "K01-P22",
+   "lekce": [
+    "K01-P22"
+   ],
+   "makes": [
+    "Kde najdu klienty",
+    "Firmy, pro které chci pracovat"
+   ],
+   "casti": [],
+   "part": 2
+  },
+  {
+   "id": "K01-P23",
+   "lekce": [
+    "K01-P23"
+   ],
+   "makes": [
+    "Nástroje na start"
+   ],
+   "casti": [],
+   "part": 3
+  },
+  {
+   "id": "papiry",
+   "lekce": [],
+   "makes": [
+    "Moje firma a papíry"
+   ],
+   "casti": [
+    "Moje firma a papíry"
+   ],
+   "part": 3
+  },
+  {
+   "id": "cisla",
+   "lekce": [],
+   "makes": [
+    "Čísla mého byznysu"
+   ],
+   "casti": [
+    "Čísla mého byznysu"
+   ],
+   "part": 3
+  },
+  {
+   "id": "prvnich-30-dni",
+   "lekce": [],
+   "makes": [
+    "Prvních 30 dní"
+   ],
+   "casti": [
+    "Prvních 30 dní"
+   ],
+   "part": 3
+  },
+  {
+   "id": "dodani",
+   "lekce": [],
+   "makes": [
+    "Jak zakázku dodám"
+   ],
+   "casti": [
+    "Jak zakázku dodám"
+   ],
+   "part": 3
+  },
+  {
+   "id": "prehled",
+   "lekce": [],
+   "makes": [
+    "📋 Můj plán na 1 pohled"
+   ],
+   "casti": [
+    "📋 Můj plán na 1 pohled"
+   ],
+   "part": 3
+  },
+  {
+   "id": "K01-P24",
+   "lekce": [
+    "K01-P24"
+   ],
+   "makes": [
+    "Moje nabídky"
+   ],
+   "casti": [],
+   "part": null,
+   "onRequest": true,
+   "when": "slabá místa"
+  }
+ ],
+ "counts": [
+  {
+   "key": "zpusoby",
+   "cast": "K01-P07",
+   "section": "#### 1.",
+   "per": "odpoved",
+   "min": 10,
+   "max": 10,
+   "src": "K01-P07:body:12"
+  },
+  {
+   "key": "celeZpusoby",
+   "cast": "K01-P07",
+   "section": "#### 1.",
+   "per": "odpoved",
+   "min": 3,
+   "max": 3,
+   "shape": 0,
+   "src": "K01-P07:body:16"
+  },
+  {
+   "key": "doporuceni",
+   "cast": "K01-P07",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 3,
+   "src": "block:spolecne.md:8"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P07",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 14,
+   "part": "Jak budu vydělávat",
+   "src": "K01-P07:body:24"
+  },
+  {
+   "key": "obory",
+   "cast": "K01-P12",
+   "section": "#### A1.",
+   "per": "A",
+   "min": 0,
+   "max": 3,
+   "src": "K01-P12:body:14"
+  },
+  {
+   "key": "obory",
+   "cast": "K01-P12",
+   "section": "#### A1.",
+   "per": "B",
+   "min": 3,
+   "max": 3,
+   "src": "K01-P12:body:14"
+  },
+  {
+   "key": "obory",
+   "cast": "K01-P12",
+   "section": "#### A1.",
+   "per": "C",
+   "min": 3,
+   "max": 3,
+   "src": "K01-P12:body:14"
+  },
+  {
+   "key": "celyObor",
+   "cast": "K01-P12",
+   "section": "#### A1.",
+   "per": "pismeno",
+   "min": 1,
+   "max": 1,
+   "shape": 0,
+   "src": "K01-P12:body:14"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P12",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 24,
+   "part": "Moje 3 obory",
+   "src": "K01-P12:body:30"
+  },
+  {
+   "key": "kontrola",
+   "cast": "K01-P14",
+   "section": null,
+   "per": "obor",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P14:body:9"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P14",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 24,
+   "part": "Moje 3 obory",
+   "src": "K01-P14:body:22"
+  },
+  {
+   "key": "klient",
+   "cast": "K01-P15",
+   "section": null,
+   "per": "obor",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P15:body:25"
+  },
+  {
+   "key": "problemy",
+   "cast": "K01-P15",
+   "section": null,
+   "per": "obor",
+   "min": 5,
+   "max": 7,
+   "src": "K01-P15:body:10"
+  },
+  {
+   "key": "slovyMajitelu",
+   "cast": "K01-P15",
+   "section": null,
+   "per": "obor",
+   "min": 0,
+   "max": 2,
+   "src": "K01-P15:body:25"
+  },
+  {
+   "key": "mista",
+   "cast": "K01-P15",
+   "section": null,
+   "per": "obor",
+   "min": 5,
+   "max": 8,
+   "src": "K01-P15:body:15"
+  },
+  {
+   "key": "vetyStiznosti",
+   "cast": "K01-P15",
+   "section": null,
+   "per": "obor",
+   "min": 3,
+   "max": 5,
+   "src": "K01-P15:body:15"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P15",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 27,
+   "part": "Moji klienti",
+   "src": "K01-P15:body:26"
+  },
+  {
+   "key": "nabidky",
+   "cast": "K01-P20",
+   "section": "#### 🏆",
+   "per": "obor:🏆",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P20:vzor:39"
+  },
+  {
+   "key": "nabidky",
+   "cast": "K01-P20",
+   "section": "#### 🥈",
+   "per": "obor:🥈",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P20:vzor:66"
+  },
+  {
+   "key": "nabidky",
+   "cast": "K01-P20",
+   "section": "#### 🥉",
+   "per": "obor:🥉",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P20:vzor:76"
+  },
+  {
+   "key": "nabidkyCelkem",
+   "cast": "K01-P20",
+   "section": null,
+   "per": "odpoved",
+   "min": 9,
+   "max": 9,
+   "src": "K01-P20:vzor:25"
+  },
+  {
+   "key": "namitky",
+   "cast": "K01-P20",
+   "section": "#### 🏆",
+   "per": "nabidka:🏆",
+   "min": 2,
+   "max": 2,
+   "src": "K01-P20:body:29"
+  },
+  {
+   "key": "namitky",
+   "cast": "K01-P20",
+   "section": "#### 🥈",
+   "per": "nabidka:🥈",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P20:body:29"
+  },
+  {
+   "key": "namitky",
+   "cast": "K01-P20",
+   "section": "#### 🥉",
+   "per": "nabidka:🥉",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P20:body:29"
+  },
+  {
+   "key": "problemy",
+   "cast": "K01-P20",
+   "section": null,
+   "per": "obor",
+   "min": 1,
+   "max": 8,
+   "src": "K01-P20:body:14"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P20",
+   "section": null,
+   "per": "obor",
+   "min": 7,
+   "max": 7,
+   "part": "Moje nabídky",
+   "src": "K01-P20:body:38"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P20",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 24,
+   "part": "Moje nabídky",
+   "src": "K01-P20:body:37"
+  },
+  {
+   "key": "nabidky",
+   "cast": "K01-P21",
+   "section": null,
+   "per": "obor:🏆",
+   "min": 1,
+   "max": 1,
+   "src": "K01-P21:body:38"
+  },
+  {
+   "key": "balicky",
+   "cast": "K01-P21",
+   "section": null,
+   "per": "obor",
+   "min": 3,
+   "max": 3,
+   "src": "K01-P21:body:21"
+  },
+  {
+   "key": "namitkyKCene",
+   "cast": "K01-P21",
+   "section": null,
+   "per": "obor",
+   "min": 3,
+   "max": 3,
+   "src": "K01-P21:body:26"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P21",
+   "section": null,
+   "per": "obor",
+   "min": 3,
+   "max": 3,
+   "part": "Moje ceny",
+   "src": "K01-P21:body:38"
+  },
+  {
+   "key": "zdrazeni",
+   "cast": "K01-P21",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 1,
+   "part": "Moje ceny",
+   "src": "K01-P21:body:38"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P21",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 12,
+   "part": "Moje ceny",
+   "src": "K01-P21:body:37"
+  },
+  {
+   "key": "zpusoby",
+   "cast": "K01-P22",
+   "section": "#### 1.",
+   "per": "obor",
+   "min": 2,
+   "max": 3,
+   "src": "K01-P22:body:13"
+  },
+  {
+   "key": "firmy",
+   "cast": "K01-P22",
+   "section": null,
+   "per": "obor",
+   "min": 5,
+   "max": 5,
+   "src": "K01-P22:body:15"
+  },
+  {
+   "key": "doporuceni",
+   "cast": "K01-P22",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 3,
+   "src": "K01-P22:body:17"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P22",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 12,
+   "part": "Kde najdu klienty",
+   "src": "K01-P22:body:25"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P22",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 18,
+   "part": "Firmy, pro které chci pracovat",
+   "src": "K01-P22:body:26"
+  },
+  {
+   "key": "hned",
+   "cast": "K01-P23",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 4,
+   "src": "K01-P23:body:11"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P23",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 8,
+   "part": "Nástroje na start",
+   "src": "K01-P23:body:22"
+  },
+  {
+   "key": "radky",
+   "cast": "K01-P24",
+   "section": null,
+   "per": "odpoved",
+   "min": 1,
+   "max": 24,
+   "part": "Moje nabídky",
+   "src": "K01-P24:body:24"
+  }
+ ],
+ "parts": [
+  {
+   "part": "🤖 Co AI udělá s tvou prací",
+   "order": 1,
+   "heading": "### 🤖 Co AI udělá s tvou prací",
+   "cards": {
+    "kind": "🤖",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Tvoje práce",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Riziko",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co AI už umí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co se už děje",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Výhled",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Co to znamená pro tebe",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Poslední věta",
+      "required": true
+     }
+    ]
+   },
+   "cast": "ai-a-prace"
+  },
+  {
+   "part": "Můj start",
+   "order": 2,
+   "heading": "### Můj start",
+   "cards": {
+    "kind": "Můj start",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Proč chceš s AI podnikat",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Odkud jsi",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Kolik hodin týdně budeš svému byznysu věnovat",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Čemu se teď věnuješ a co umíš",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Jak často používáš AI",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Co tě baví a co ti nejde",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Čeho chceš s AI do 90 dnů dosáhnout",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "V jakých oborech pracují lidé, které znáš",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Další odpovědi",
+      "required": false
+     }
+    ]
+   },
+   "cast": "muj-start"
+  },
+  {
+   "part": "Moje firma a papíry",
+   "order": 3,
+   "heading": "### Moje firma a papíry",
+   "cards": {
+    "kind": "Moje firma a papíry",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Co založím a kdy",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Souhlas a úřady",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Kolik měsíčně a kolik odložím",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Daň a termín",
+      "required": true,
+      "zdroj": {
+       "min": 1
+      }
+     },
+     {
+      "emoji": "",
+      "prefix": "DPH a nákupy ze zahraničí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Objednávka, faktura a účet",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Platby",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Data, AI a pojištění",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Název, doména a účetní",
+      "required": true
+     }
+    ]
+   },
+   "cast": "papiry"
+  },
+  {
+   "part": "Čísla mého byznysu",
+   "order": 4,
+   "heading": "### Čísla mého byznysu",
+   "cards": {
+    "kind": "Čísla mého byznysu",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Cíl měsíčně",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Klienti do cíle",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Kolik klientů zvládnu",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Kontakty a dny",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Kolik smí stát 1 klient",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Kolik mi vyjde hodina",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Kdy nejsem v minusu",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Poslední věta",
+      "required": true
+     }
+    ]
+   },
+   "cast": "cisla"
+  },
+  {
+   "part": "Prvních 30 dní",
+   "order": 5,
+   "heading": "### Prvních 30 dní",
+   "cards": {
+    "kind": "Prvních 30 dní",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Pořadí",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Hlavní obor, nabídka a cesta",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Cíl",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Test poptávky",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Týden 1",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "E-mail pro moje publikum",
+      "required": false
+     },
+     {
+      "emoji": "",
+      "prefix": "Návod na ukázku",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Týden 2",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Týden 3",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Týden 4",
+      "required": true
+     }
+    ]
+   },
+   "cast": "prvnich-30-dni"
+  },
+  {
+   "part": "Jak zakázku dodám",
+   "order": 6,
+   "heading": "### Jak zakázku dodám",
+   "cards": {
+    "kind": "Jak zakázku dodám",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Objednávka",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Do 48 hodin",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Výchozí číslo",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "První viditelná věc",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Předání",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Garance běží",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Po výsledku",
+      "required": true
+     }
+    ]
+   },
+   "cast": "dodani"
+  },
+  {
+   "part": "📋 Můj plán na 1 pohled",
+   "order": 7,
+   "heading": "### 📋 Můj plán na 1 pohled",
+   "cards": {
+    "kind": "📋",
+    "rows": [
+     {
+      "emoji": "",
+      "prefix": "Plán v 1 větě",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "První krok",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Cíl na 1 pohled",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Čas na 1 pohled",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "Cena na 1 pohled",
+      "required": true
+     },
+     {
+      "emoji": "",
+      "prefix": "K cíli na 1 pohled",
+      "required": true
+     }
+    ]
+   },
+   "cast": "prehled"
+  }
+ ]
+}

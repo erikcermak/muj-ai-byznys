@@ -1,0 +1,192 @@
+{
+ "base": "An image made by a top UX/UI and brand designer for an award-winning portfolio case study: a rich, detailed, modern 2026 interface, never a basic template. One exact design system. Colours by role: background {canvas}, surfaces {surface}, main text {ink}, secondary text {muted}, borders {line}, accent {accent}; nothing outside these colours. Type: {type}. Shapes: {shape}. Signature components: {components}. Depth: a soft glow or fine texture, crisp hairlines, real photos. One subject in one calm composition with generous empty space: never a collage, a grid of panels, a mood board, a brand board or several screens. No icons, pictograms, emoji or logos; buttons and labels are plain type in simple shapes. Feel: {feel}. Business: {industry}, serving {audience}.",
+ "this": "This image:",
+ "fine_text": "Long body copy on pages is very small typeset text, not meant to be read; every larger word is one listed below.",
+ "inspiration_rule": "The attached image is only a style reference by another designer: take its composition, camera angle, light, spacing and type hierarchy. Copy none of its words, logos, brand names, people, photos or artwork; every word comes from the list below.",
+ "looks": {
+  "kniha-obalka": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "fine": true,
+   "en": "Editorial book launch hero on a smooth background of {canvas} with a faint glow of {accent} at the top. Left 40%: a large elegant headline in {ink}, a short thin {accent} rule, a short italic subtitle in {muted} and the other listed lines in small letter-spaced type. Right 60%: the printed cover in {surface} tilted slightly in perspective, thin inner frame line in {accent}, small emblem at the top, centred title in {ink}, with 2 white inside pages fanned out behind it. Soft rim light, real paper thickness.",
+   "svg": "dokument",
+   "print": true
+  },
+  "kniha-balicek": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "fine": true,
+   "en": "Flat-on lineup of a digital bundle on a clean {canvas} backdrop: 3 to 5 printed documents of one design system stand side by side at equal height with soft long shadows; the covers share {surface}, a thin inner frame in {accent}, a small emblem and a centred title in {ink}; the last one is a white cheat sheet page with a neat table. Under each document a short bold label in {ink} and 1 line in {muted}.",
+   "svg": "dokument",
+   "print": true
+  },
+  "kniha-stranky": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "fine": true,
+   "en": "Three printed inside pages of the same guide laid flat side by side on a {canvas} backdrop with soft shadows, each a different page type: a chapter opening with a big title in {ink}, a small {accent} label and a short italic story; a page of boxed sections with thin {accent} left bars on {surface}; a worksheet page with a table and rating circles. A big headline in {ink} above, a short caption in {muted} under each page.",
+   "svg": "dokument",
+   "print": true
+  },
+  "kniha-otevrena": {
+   "ratios": [
+    "4:3",
+    "3:2",
+    "1:1"
+   ],
+   "screen": true,
+   "fine": true,
+   "en": "An open hardcover book lying on a solid {accent} backdrop, seen from a 30 degree high angle, its closed twin beside it showing the cover with a full-bleed photo of the topic and a large title. The open spread on white paper: left a contents page with large thin {accent} markers, right a facts page with a clean 2 column table and 3 rounded callout boxes in {ink} with {on_ink} text. Soft daylight, crisp paper.",
+   "svg": "dokument",
+   "print": true
+  },
+  "kniha-na-stole": {
+   "ratios": [
+    "4:3",
+    "4:5",
+    "1:1"
+   ],
+   "screen": true,
+   "en": "A printed paperback guide lying slightly rotated on a bright white desk next to a white keyboard, soft window daylight with long leaf shadows. The cover: a fluid abstract gradient of {accent} flowing into {surface}, a bold large title in {ink} top left, a frosted glass panel at the bottom with the subtitle.",
+   "svg": "dokument",
+   "print": true
+  },
+  "web-hero-foto": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "en": "A website hero shown straight-on as a large rounded browser window floating over a soft blurred backdrop: a full-bleed atmospheric photo of the business place under a dark gradient overlay, slim navigation on top with a filled {accent} button right, a large elegant headline in white centred with 1 word in italic {accent}, a short line under it, 2 small pill buttons.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "web-split": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "en": "A website shown straight-on in a minimal browser frame, split layout: left half {canvas} with a small letter-spaced label in {accent} only if one is listed, a huge headline in {ink} in 3 lines with the last word in italic, a short paragraph in {muted} and a filled {accent} button; right half an edge-to-edge photo of the product or service. Editorial magazine feel.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "web-bold": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "en": "A website shown straight-on: a solid {accent} or {ink} background, a huge condensed heavy headline in 2 to 3 lines on the left, a cut-out product photo on the right with a small floating {surface} card only if card lines are listed, 2 buttons. Energetic poster-like typography.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "web-monitor": {
+   "ratios": [
+    "4:3",
+    "1:1"
+   ],
+   "screen": true,
+   "en": "A large desktop monitor on a slim aluminium stand at a 3/4 angle in a bright light grey studio with a soft floor shadow, the screen crisp and filling most of the frame, the interface on {canvas} with {surface} cards and {accent} actions.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "app-svetly": {
+   "ratios": [
+    "16:9",
+    "3:2",
+    "4:3"
+   ],
+   "screen": true,
+   "en": "A web app dashboard shown straight-on as a full screen UI: a thin plain left rail with the listed nav items, {surface} rounded cards with soft shadows on a {canvas} canvas: a wide card with the listed card title or result line, if any, big in {ink} above a smooth {accent} gradient line chart, a card of tall pill-shaped {accent} bars, a right column card holding the other listed lines, each with a slider, check mark or toggle in {accent}. Charts are shapes only, with no axis numbers.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "app-tmavy": {
+   "ratios": [
+    "4:3",
+    "3:2"
+   ],
+   "screen": true,
+   "en": "A dashboard on a tablet floating on a soft neutral backdrop with a big rounded shadow: the listed nav items as pill-shaped top tabs, the first one active in {accent}, rounded {surface} cards on {canvas} with the listed card title or result line, if any, big in {ink}, a glowing {accent} area line chart, capsule bars half striped half filled, a donut ring in {accent}. Charts have no axis numbers.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "agent-landing": {
+   "ratios": [
+    "4:3",
+    "16:9"
+   ],
+   "screen": true,
+   "en": "A website hero of an AI tool, straight-on: background {canvas} with a large soft glowing light arc from the top in {accent}, slim navigation with a pill button, the listed badge, only if one is listed, as a small pill, a big centred headline in {ink} in 2 lines with the second in italic, a short line in {muted}, a wide frosted rounded prompt box on {surface} holding its listed line and a round {accent} send button.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "agent-pracovna": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "en": "A desktop app window of an AI assistant on a soft {canvas} to white gradient, straight-on: left {surface} sidebar with a small logo mark, the listed menu lines and a usage bar at the bottom; the main area centred: the listed badge, only if one is listed, as a small pill, a large friendly headline in {ink} with 1 word in {accent}, and a wide prompt box with a {line} border holding its listed line and a round {accent} run button.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "balicek-karta": {
+   "ratios": [
+    "4:5",
+    "1:1"
+   ],
+   "screen": true,
+   "en": "A modern social media post with the whole offer, flat-on, edge to edge on a solid {canvas} background, like a premium pricing page of a top design studio: the offer name huge and bold in {ink} at the top, then the listed rows with small filled {accent} check icons and generous even spacing, no row lines, the price very large and heavy in {ink} with the small listed lines under it in {muted}, the guarantee as a solid {accent} pill with bold {on_accent} text{scarcity}. No text that is not listed, no invented deadline or count. Flat solid shapes only: every button, badge and pill is filled solid, and text sits straight on the background with nothing drawn around it. Lots of empty space, crisp modern sans serif.",
+   "flat": true,
+   "svg": "balicek"
+  }
+ },
+ "base_photo": "A real photograph by a top interior and product photographer for a design magazine: natural light, true colours, realistic materials, calm composition, no graphic design, no text panels, no icons, no captions. Colour mood taken from {canvas}, {surface} and {accent}. Feel: {feel}.",
+ "system": "Design system: background {canvas}, surfaces {surface}, text {ink}, accent {accent}. Type: {type}. Shapes: {shape}. Components: {components}. No icons, pictograms or emoji.",
+ "scarcity": ", the scarcity line small under it",
+ "svg_bez_looku": {
+  "kind": {
+   "package": "balicek",
+   "ad": "reklama",
+   "post": "reklama"
+  },
+  "slova": [
+   [
+    "chat",
+    "chat"
+   ],
+   [
+    "report",
+    "dokument"
+   ],
+   [
+    "guide",
+    "dokument"
+   ],
+   [
+    "book",
+    "dokument"
+   ],
+   [
+    "posts",
+    "mrizka"
+   ],
+   [
+    "grid",
+    "mrizka"
+   ]
+  ],
+  "jinak": "zarizeni"
+ }
+}

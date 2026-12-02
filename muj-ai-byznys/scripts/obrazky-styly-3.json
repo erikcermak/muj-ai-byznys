@@ -1,0 +1,200 @@
+{
+ "porcelanovy-salon": {
+  "nazev": "Porcelánový salon",
+  "sedi": "Krása, kosmetika a péče o pleť: jemné, vzácné a pečlivé.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F2F1EF",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#333333",
+   "line": "#A09C97",
+   "accent": "#49369E"
+  },
+  "fonts": [
+   "Crimson Pro",
+   "DM Sans"
+  ],
+  "type": "refined light serif headlines with a classic book feel, small plain sans for labels and body",
+  "shape": "cards 30px radius, badges 10px, buttons only 3px radius and outlined, never pills, hairline borders",
+  "icons": "in charcoal thin hairline style, bare",
+  "feel": "glass bottles on warm linen, delicate, precious, careful",
+  "components": "violet outlined buttons with tight corners, a full width product stage with a soft blush wash, product cards on the surface colour, a slim announcement bar, small badges, an underline text field"
+ },
+ "svatebni-pozvanka": {
+  "nazev": "Svatební pozvánka",
+  "sedi": "Svatby, oslavy a romantické chvíle: něžné, osobní a slavnostní.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FEF1EC",
+   "surface": "#FFFFFF",
+   "ink": "#11223F",
+   "muted": "#193C35",
+   "line": "#F6BBA4",
+   "accent": "#FF5734"
+  },
+  "fonts": [
+   "Playfair Display",
+   "Inter"
+  ],
+  "type": "airy high contrast serif display for names and headlines, serif caps section titles, small widely tracked uppercase sans",
+  "shape": "square 0px cards, outlined pill buttons, botanical line drawings framing sections, no shadows",
+  "icons": "in navy or forest green hand drawn line art, bare",
+  "feel": "a handwritten card for a summer celebration, tender, personal, sunny",
+  "components": "coral outlined pill buttons in widely tracked caps, a large names display under a date eyebrow, a botanical frame in olive, mustard and forest tones, white question cards in a grid, an underline on hover"
+ },
+ "cestovni-pas": {
+  "nazev": "Cestovní pas",
+  "sedi": "Cestování, poznávání světa a služby pro lidi na cestách: otevřené, veselé a moderní.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F2F7FD",
+   "surface": "#FFFFFF",
+   "ink": "#252B2F",
+   "muted": "#666E7E",
+   "line": "#D6DEE6",
+   "accent": "#11EE92"
+  },
+  "fonts": [
+   "Poppins",
+   "Poppins"
+  ],
+  "type": "a geometric sans with extra bold 800 headlines, friendly regular body, short warm greetings",
+  "shape": "cards 16px radius, pill buttons 45px, round tiles and photos, inputs 5px, very light shadows",
+  "icons": "in signal blue line style, bare, plus small round country badges",
+  "feel": "a stamped passport and a sky full of greetings, open, curious, welcoming",
+  "components": "a wide hero washed from deep indigo into sky blue, a spring mint pill button with dark text, floating speech bubbles with short greetings over a faint world map, a row of round destination tiles with arrow controls, outlined and ghost buttons in the top bar, a rating strip with stars"
+ },
+ "psi-pohoda": {
+  "nazev": "Psí pohoda",
+  "sedi": "Zvířata, mazlíčci a péče o ně: hřejivé, hravé a laskavé.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#FFCFDB",
+   "ink": "#321004",
+   "muted": "#161345",
+   "line": "#EBEBEB",
+   "accent": "#FF7F00"
+  },
+  "fonts": [
+   "Antonio",
+   "DM Sans"
+  ],
+  "type": "tall condensed bold headlines, warm friendly sans body, button labels that end with an arrow",
+  "shape": "everything pill shaped at 60px radius, a blush pink hero band, soft grey product tiles, no hard edges",
+  "icons": "in mint or orange, minimal checkmark bullets, bare",
+  "feel": "warm cuddly comfort, playful but caring",
+  "components": "deep navy pill buttons with a right arrow, outlined and ghost pills, a blush pink hero, product tiles on soft grey, benefit rows with checkmark bullets, a slim announcement bar, a testimonial card"
+ },
+ "seversky-showroom": {
+  "nazev": "Severský showroom",
+  "sedi": "Nábytek, interiéry a bydlení pro lidi, kteří chtějí čistý a tichý styl.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#F1EFE9",
+   "ink": "#000000",
+   "muted": "#6A6A6A",
+   "line": "#333333",
+   "accent": "#1E37A0"
+  },
+  "fonts": [
+   "Hanken Grotesk",
+   "Hanken Grotesk"
+  ],
+  "type": "a clean modern grotesk with slightly tight tracking, medium headlines, quiet body",
+  "shape": "cards 8px radius, pill buttons, full width photos, thin graphite hairlines, lots of white space",
+  "icons": "in black, thin and bare, very few",
+  "feel": "a bright showroom of chairs and tables against bare walls, calm, light, considered",
+  "components": "a single cobalt pill button, ghost buttons, an image gallery carousel with round arrow buttons, feature cards on bone, a client logo strip, a text overlay on the hero photo"
+ },
+ "samolepkova-bomba": {
+  "nazev": "Samolepková bomba",
+  "sedi": "Mladé publikum, akce a sociální sítě: hlasité, vtipné a nepřehlédnutelné.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFE9CE",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#666666",
+   "line": "#101010",
+   "accent": "#8A53FF"
+  },
+  "fonts": [
+   "Fredoka",
+   "Nunito"
+  ],
+  "type": "chunky rounded bold headlines, playful mixed sizes, friendly rounded body",
+  "shape": "cards 15px radius, pills, buttons 5px radius with a 2px yellow ring, jagged starburst and round stickers, rotated decals, no shadows",
+  "icons": "in black, bare, mostly replaced by short shout words inside sticker shapes",
+  "feel": "a table covered in stickers, loud, funny, chaotic in a good way",
+  "components": "a jagged starburst sticker with one shout word, white speech bubble tags, round badge stickers, diagonal sticker labels, a white button with a yellow ring that flips to black on hover, solid violet and yellow colour blocks"
+ },
+ "vecerni-aperitiv": {
+  "nazev": "Večerní aperitiv",
+  "sedi": "Malé značky, nápoje a gastro s nostalgií: slunné, hravé a elegantní.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F2E2D5",
+   "surface": "#FEF6EE",
+   "ink": "#651C32",
+   "muted": "#3E4938",
+   "line": "#DFCAC8",
+   "accent": "#EF6079"
+  },
+  "fonts": [
+   "DM Serif Display",
+   "Barlow Condensed"
+  ],
+  "type": "soft retro serif headlines in burgundy, condensed uppercase labels, plain body",
+  "shape": "cards 16px radius, large containers 24px, pill buttons, round product frames, sticker tags",
+  "icons": "in burgundy, bare, small",
+  "feel": "an old drinks label at sunset, sunny, nostalgic, charming",
+  "components": "a coral pill button, an outlined pill button, a slim moving strip of trust messages, circular product cards, a split story block with photo and text, yellow highlight sticker tags, category filter pills"
+ },
+ "mentolove-konfety": {
+  "nazev": "Mentolové konfety",
+  "sedi": "Lifestyle, osobní značky a komunity: lehké, pastelové a s úsměvem.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F5F4F0",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#333333",
+   "line": "#DDDFE2",
+   "accent": "#99FFCC"
+  },
+  "fonts": [
+   "Fraunces",
+   "Inter"
+  ],
+  "type": "a soft bold serif for headlines with a hand drawn swash behind key words, a plain clean sans body",
+  "shape": "cards 16px radius, large blocks 40px, buttons 12px, pill tags, hairline black outlines, confetti dots scattered around",
+  "icons": "in ink black, simple line style, beside a small friendly mascot",
+  "feel": "a hand made zine in a pastel sweet shop, light, cheerful, personal",
+  "components": "a mint filled button, a dark outline button, a pill call to action in the top bar, white feature cards, a hand drawn highlight swash behind headline words, confetti dots in bubblegum, sky and peach, a small mascot character, underlined links"
+ },
+ "jantarova-kuze": {
+  "nazev": "Jantarová kůže",
+  "sedi": "Luxus, řemeslo a prémiové zážitky pro lidi, kteří chtějí to nejlepší.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#140B00",
+   "surface": "#181109",
+   "ink": "#FFF1E0",
+   "muted": "#85796C",
+   "line": "#43392D",
+   "accent": "#FFB442"
+  },
+  "fonts": [
+   "Manrope",
+   "Inter"
+  ],
+  "type": "a clean modern grotesk in warm cream, medium weight headlines, calm body",
+  "shape": "cards 6px radius, pill buttons and pill inputs, round icon containers, walnut hairline borders",
+  "icons": "in warm cream line style, inside small round walnut outlined circles",
+  "feel": "dark leather lit by a warm fire, rich, exclusive",
+  "components": "an amber filled pill button, a cream outlined pill button, round arrow buttons, feature cards with icon, title and text, FAQ rows that open, a pill email field, a clock dial graphic"
+ }
+}

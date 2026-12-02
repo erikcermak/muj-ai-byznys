@@ -1,0 +1,200 @@
+{
+ "pohadkova-broskev": {
+  "nazev": "Pohádková broskev",
+  "sedi": "Děti, rodiny a hravé kurzy: veselé, barevné a bezpečné.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F6E0DB",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#981082",
+   "line": "#000000",
+   "accent": "#981082"
+  },
+  "fonts": [
+   "Alfa Slab One",
+   "Outfit"
+  ],
+  "type": "one chunky slab serif for big shouting headlines, a friendly geometric sans for body and pill labels",
+  "shape": "very round 40px cards with 2px black outlines, full pill buttons, flat colour panels, some cards slightly tilted, no shadows",
+  "icons": "in black line art, bare, scattered like crayon scribbles around the content",
+  "feel": "a picture book page on soft peach paper, cheerful, hand drawn, safe and fun",
+  "components": "pill navigation buttons with black outlines that fill with magenta, orange or mint when active, white outlined cards beside solid orange, magenta and yellow panels, one tilted highlight card, small pill tags, loose line art scribbles floating around the headline"
+ },
+ "zelene-hriste": {
+  "nazev": "Zelené hřiště",
+  "sedi": "Výuka, kurzy a aplikace pro začátečníky: povzbudivé, jasné a hravé.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#D7FFB8",
+   "ink": "#042C60",
+   "muted": "#4B4B4B",
+   "line": "#3C3C3C",
+   "accent": "#58CC02"
+  },
+  "fonts": [
+   "Nunito",
+   "Nunito"
+  ],
+  "type": "a rounded heavy sans at 800 weight for headlines and buttons, friendly regular body, short punchy lines",
+  "shape": "cards and buttons 12px radius with thick 2px outlines, buttons carry a deeper bottom edge so they look pressable, no soft shadows",
+  "icons": "in bright green or sky blue, simple and chunky, often next to a cheerful character illustration",
+  "feel": "an upbeat playground, encouraging, clear small steps, every click feels like progress",
+  "components": "a big green pressable button with a deeper bottom edge, an outlined secondary button, a grid of course tiles each with a round flag badge, alternating rows of short text beside a large friendly character illustration, a small selector pill in the footer"
+ },
+ "laskava-ordinace": {
+  "nazev": "Laskavá ordinace",
+  "sedi": "Zdraví, terapie a péče, kde má člověk cítit klid, lidskost a důvěru.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F8F3EB",
+   "surface": "#FFFFFF",
+   "ink": "#080331",
+   "muted": "#333333",
+   "line": "#DCE4FB",
+   "accent": "#4865FF"
+  },
+  "fonts": [
+   "Source Serif 4",
+   "DM Sans"
+  ],
+  "type": "a warm regular weight serif for headlines, a friendly clean sans for body and buttons",
+  "shape": "cards 16px radius, fully round pill buttons, badges and photos, softly tinted feature cards, gentle shadows",
+  "icons": "in deep violet ink, small and simple, on pale blue pill badges",
+  "feel": "a friendly clinic with soft paper tones and dark violet lettering, human, kind, never sterile",
+  "components": "a bright indigo pill button with a ghost text button beside it, feature cards tinted in ember, blossom pink and petal, white product cards, round portrait photo frames, small info pills, a pill shaped navigation bar"
+ },
+ "presna-mrizka": {
+  "nazev": "Přesná mřížka",
+  "sedi": "Účetnictví, právo, finance a firmy, kde rozhoduje přesnost a pořádek.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#F0F8F9",
+   "ink": "#151515",
+   "muted": "#706F6F",
+   "line": "#DCDCDC",
+   "accent": "#29735C"
+  },
+  "fonts": [
+   "Instrument Sans",
+   "Instrument Sans"
+  ],
+  "type": "a neutral exact grotesk, medium weight headlines, small uppercase mono style eyebrows, plain body",
+  "shape": "almost square 2px corners, fine grid rules like graph paper, ice tinted panels, no shadows",
+  "icons": "in near black, small and monochrome, bare; green only on the connection lines",
+  "feel": "orderly, exact, trustworthy, a quiet working sheet where every number has its place",
+  "components": "a flow diagram of labelled nodes joined by thin green lines, ice blue story cards, a deep plum feature card, near black compact buttons with sharp corners, round carousel arrows, a mint subscribe button beside an email field"
+ },
+ "pizzerie-plakat": {
+  "nazev": "Plakát z pizzerie",
+  "sedi": "Rychlé jídlo, bary a akce pro partu: hlučné, veselé a nespoutané.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#2B2F36",
+   "line": "#000000",
+   "accent": "#ED2023"
+  },
+  "fonts": [
+   "Bebas Neue",
+   "Space Grotesk"
+  ],
+  "type": "tall condensed uppercase display headlines like a street poster, tracked geometric sans for labels and body",
+  "shape": "buttons 7px radius, shapes that round 2 corners and keep 2 square, hard unblurred drop shadows on hover, checkered red and white ribbons",
+  "icons": "in white line style on red, small stamps such as a star, a slice and a skull between sections",
+  "feel": "a loud poster wall, a neighbourhood party, cheeky and warm",
+  "components": "a solid red button next to a charcoal one, a checkered ribbon between sections, a band of repeating stars, tilted instant photo tiles in a social wall, a link that gains a hard retro shadow, full red poster sections with huge type"
+ },
+ "skleneny-sklenik": {
+  "nazev": "Skleněný skleník",
+  "sedi": "Udržitelnost, zahrady, bio a zelené projekty: svěží, živé a optimistické.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFBEC",
+   "surface": "#FAF2D5",
+   "ink": "#032019",
+   "muted": "#222222",
+   "line": "#CCDAD7",
+   "accent": "#56F09F"
+  },
+  "fonts": [
+   "Inter",
+   "Inter"
+  ],
+  "type": "a clean geometric sans, regular weight headlines with tight tracking, easy body",
+  "shape": "cards 19px radius, large panels 60px, buttons 40px, pills fully round, small chips 10px, flat rounded shapes",
+  "icons": "in deep forest green, inside small square tiles with soft corners",
+  "feel": "a sunny glasshouse full of young plants, fresh, alive, hopeful",
+  "components": "a bright mint filled button, a dark outlined button, deep forest green hero panels, warm bone cards, tinted feature cards, rounded plant like shapes built from simple blocks, a language selector pill"
+ },
+ "kasmirovy-pult": {
+  "nazev": "Kašmírový pult",
+  "sedi": "Prémiové služby a obchody pro náročné klienty: klidné, vkusné a sebejisté.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#F7F4F1",
+   "ink": "#000000",
+   "muted": "#595959",
+   "line": "#919191",
+   "accent": "#3B281D"
+  },
+  "fonts": [
+   "Inter",
+   "Inter"
+  ],
+  "type": "large clean neutral sans headlines in regular weight, small monospace eyebrows, calm body",
+  "shape": "pill buttons and badges, media 24px radius, images 16px, oat cream cards, almost no borders, a faint inner highlight on buttons",
+  "icons": "in black thin line style, sparse, bare",
+  "feel": "cashmere and espresso, quiet confidence, premium restraint",
+  "components": "a dark brown pill button beside an oat pill button, cream feature cards, a deep espresso demo card holding a product view, a small floating approval toast, a large terracotta circle as decoration, a row of category cells"
+ },
+ "mechova-mapa": {
+  "nazev": "Mechová mapa",
+  "sedi": "Výpravy, příroda a zážitky v terénu: dobrodružné a klidné zároveň.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#314218",
+   "surface": "#3D521E",
+   "ink": "#FFFFFF",
+   "muted": "#D8DCD2",
+   "line": "#64754B",
+   "accent": "#DC8C46"
+  },
+  "fonts": [
+   "Fraunces",
+   "Inter"
+  ],
+  "type": "elegant regular weight serif headlines, light clean sans body, small uppercase labels",
+  "shape": "buttons 20px radius, images and badges 6px, layered green panels stepping darker, contour line patterns, no shadows",
+  "icons": "in bone white thin line style, with amber map pins",
+  "feel": "a trail map read by lantern light, calm adventure, earthy depth",
+  "components": "an amber filled button, ghost text links, a slow scrolling ticker band, a light map panel with contour lines and amber pins, small tags, layered green sections"
+ },
+ "vystrazna-zluta": {
+  "nazev": "Výstražná žlutá",
+  "sedi": "Stavby, technika, energie a řemesla, kde jde o sílu, bezpečí a spolehlivost.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#000000",
+   "surface": "#333333",
+   "ink": "#EEEEEE",
+   "muted": "#AFAFAF",
+   "line": "#4B4B4B",
+   "accent": "#FFF313"
+  },
+  "fonts": [
+   "Public Sans",
+   "Public Sans"
+  ],
+  "type": "a wide neutral grotesk in light and regular weight, large calm headlines, small uppercase labels",
+  "shape": "cards 9px radius, buttons 6px, sections 24px, full width yellow statement blocks, no shadows",
+  "icons": "in caution yellow or white, bare, technical",
+  "feel": "an industrial night shift, strong, safe, precise",
+  "components": "a yellow button with black text, dark pill navigation, a full width yellow statement section with black type, product highlight cards on carbon grey, news cards with photos, thin gunmetal dividers"
+ }
+}

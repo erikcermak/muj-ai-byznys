@@ -1,0 +1,76 @@
+
+/* „Tvůj plán ve zkratce“, design „1 · Jasná volba“ (2026-12-01): plan + picture, 1 row of offer cards, the first step as a blue band. */
+.hero{display:flex;flex-direction:column;gap:28px;container-type:inline-size;scroll-margin-top:calc(var(--head) + 24px)}
+.hero p{margin:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:center}
+.hero-top>:only-child{grid-column:1/-1}
+.hero-t{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lbl{margin:0;font-size:14px;line-height:1.2;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink)}
+.hero h2{margin:0;font-size:34px;line-height:1.22;font-weight:800;letter-spacing:-.02em}
+.hero h2 span{color:var(--blue-ink)}
+.hero .hero-sub{font-size:18px;line-height:1.5;color:var(--grey)}
+.hero-pic{min-width:0}
+.hero-pic>div{display:flex;flex-direction:column;gap:8px}
+.hero-pic img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.hero-pic .note{font-size:14px;line-height:1.2}
+
+.hero-offers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hero-offers.n1{grid-template-columns:minmax(0,1fr)}
+.hero-offers.n2,.hero-offers.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ho{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ho-rec{border:2px solid var(--blue)}
+.hero .ho-k{align-self:flex-start;background:var(--tint);color:var(--blue-ink);font-size:13px;line-height:1.2;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.hero .ho-rec .ho-k{background:var(--blue);color:#fff}
+.hero .ho-o{font-size:15px;line-height:1.45;color:var(--grey)}
+.hero .ho-n{font-size:20px;line-height:1.3;font-weight:800;color:var(--ink)}
+.hero .ho-s{flex-grow:1;font-size:16px;line-height:1.55;color:var(--text)}
+.hero .ho-p{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:28px;line-height:1.2;font-weight:800;color:var(--ink)}
+.hero .ho-rec .ho-p{color:var(--blue-ink)}
+
+.hero-step{background:var(--blue);color:#fff;border-radius:20px;padding:24px 28px;display:flex;align-items:center;gap:22px}
+.hs-i{width:52px;height:52px;flex:none;border-radius:14px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.hs-i svg{width:26px;height:26px}
+.hs-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hero-step .lbl{color:#fff}
+.hero .hs-s{font-size:18px;line-height:1.5;color:#fff}
+.hero-step b,.hero-step strong,.hero-step a{color:inherit}
+.hero .hs-w{flex:none;background:#fff;color:var(--blue-ink);border-radius:14px;padding:12px 18px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.hs-d{font-size:13px;line-height:1.2;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hs-c{font-size:22px;line-height:1.2;font-weight:800;white-space:nowrap}
+
+@container (max-width:820px){
+  .hero-top{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@container (max-width:700px){
+  .hero h2{font-size:28px}
+  .hero .hero-sub,.hero .hs-s{font-size:17px}
+  .hero-offers,.hero-offers.n2,.hero-offers.n4{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ho{padding:20px}
+  .hero-step{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:14px 16px;padding:20px}
+  .hs-i{width:44px;height:44px;border-radius:12px}
+  .hs-i svg{width:22px;height:22px}
+  .hero .hs-w{grid-column:2;justify-self:start;padding:10px 16px}
+}
+@media print{
+  .hero{gap:10pt;break-inside:avoid;container-type:normal} /* A4 is ~699px wide: no phone container rule in print */
+  .hero-top{grid-template-columns:minmax(0,1fr) 60mm;gap:14pt}
+  .hero h2{font-size:20pt}
+  .hero .hero-sub{font-size:11pt}
+  .hero-pic .note{font-size:8pt}
+  .hero-offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8pt}
+  .hero-offers.n1{grid-template-columns:minmax(0,1fr)}
+  .hero-offers.n2,.hero-offers.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ho{padding:10pt;gap:5pt;border-radius:10pt;break-inside:avoid}
+  .hero .ho-k{font-size:8pt;padding:3pt 7pt}
+  .hero .ho-o,.hero .ho-s{font-size:9.5pt}
+  .hero .ho-n{font-size:11pt}
+  .hero .ho-p{font-size:15pt;padding-top:6pt}
+  .hero-step{padding:10pt 12pt;gap:10pt;border-radius:10pt}
+  .hs-i{width:30pt;height:30pt;border-radius:8pt}
+  .hs-i svg{width:16pt;height:16pt}
+  .hero-step .lbl{font-size:8pt}
+  .hero .hs-s{font-size:11pt}
+  .hero .hs-w{padding:6pt 10pt}
+  .hs-d{font-size:8pt}
+  .hs-c{font-size:13pt}
+}

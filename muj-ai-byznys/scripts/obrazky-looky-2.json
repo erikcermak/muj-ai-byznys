@@ -1,0 +1,219 @@
+{
+ "looks": {
+  "reklama-feed": {
+   "ratios": [
+    "4:5",
+    "1:1"
+   ],
+   "screen": true,
+   "overlay": true,
+   "max_words": 24,
+   "plain": true,
+   "en": "A scroll-stopping paid social ad creative, the creative alone edge to edge: no social-app frame, no likes. {visual}; the listed headline huge and bold in 2 to 3 short lines on a calm area, 1 or 2 key words on a solid {accent} highlight block in {on_accent}; each listed benefit row, only if one is listed, as a short row with a small filled {accent} check icon; the listed badge, only if one is listed, as a solid {accent} block with bold {on_accent} text; the listed button as a solid {accent} pill with bold {on_accent} text. Nothing else on the creative. Readable on a phone at a glance.",
+   "visual_device": "One device, large in the frame and tilted under 10 degrees, its screen showing the listed screen lines",
+   "visual_photo": "One big real photo of the product working or of the result for the client fills most of the frame",
+   "svg": "reklama"
+  },
+  "reklama-pribeh": {
+   "ratios": [
+    "9:16"
+   ],
+   "screen": true,
+   "overlay": true,
+   "max_words": 14,
+   "plain": true,
+   "en": "A vertical paid social story ad creative, the creative alone edge to edge: no social-app frame. Keep the top 15% and the bottom 25% free of text and buttons: the app draws its own controls and button there. Just below the top free zone the listed headline huge and bold in short lines with 1 key word on a solid {accent} highlight block in {on_accent}, and right under it the listed badge, only if one is listed, as a solid {accent} pill with bold {on_accent} text; {visual}. Nothing else on the creative.",
+   "visual_device": "below them one phone, large in the rest of the middle band, its screen showing the listed screen lines",
+   "visual_photo": "one big real photo of the product working or of the result fills the whole frame behind them",
+   "svg": "reklama"
+  },
+  "obraz-svetly": {
+   "ratios": [
+    "4:3",
+    "3:2"
+   ],
+   "en": "A large framed painting on a white wall of a bright minimal room: a big window with soft daylight on the left, a tall white vase with golden dried branches, a white designer lounge chair in the foreground right, glossy pale floor. Straight-on camera, the painting fills about half of the frame, perfectly sharp, with visible paint texture.",
+   "photo": true,
+   "bez_klice": "nabidka-cast"
+  },
+  "obraz-obyvak": {
+   "ratios": [
+    "4:5",
+    "3:4"
+   ],
+   "en": "A tall framed canvas on a white wall in a bright Scandinavian living room: light oak floor, low white sideboard with a plant, a grey sofa and a round wooden coffee table, a black designer pendant lamp, a patterned rug. Daylight, straight-on camera at eye level, the painting is the hero.",
+   "photo": true,
+   "bez_klice": "karusel-slide"
+  },
+  "obraz-detail": {
+   "ratios": [
+    "1:1",
+    "4:5"
+   ],
+   "en": "Close-up of a corner of the painting at a low angle in raking side light: thick brush strokes and canvas weave visible, the frame edge sharp, the wall softly blurred.",
+   "photo": true,
+   "bez_klice": "reklama-feed"
+  },
+  "chat-mobil": {
+   "ratios": [
+    "2:3",
+    "9:16",
+    "4:5"
+   ],
+   "screen": true,
+   "en": "A single phone shown flat-on, centred on a pure {canvas} backdrop, thin minimal frame, no hand, no desk, no props. Minimal AI assistant app on {surface} with lots of empty space: tiny status bar, a centred title with a small round {accent} mark left and a dots menu right, bubbles with generous spacing, customer bubbles filled {ink} with {on_ink} text, bot bubbles {canvas} with {ink} text, a rounded result card with a soft {accent} tint under the last bot message, a rounded input with a hairline {line} border and a round {accent} send button.",
+   "device": true,
+   "svg": "chat"
+  },
+  "chat-okno": {
+   "ratios": [
+    "4:3",
+    "1:1"
+   ],
+   "screen": true,
+   "en": "A minimal chat window floating over a softly blurred website in {canvas}, straight-on: a {surface} rounded card with a thin close mark, bot bubbles {canvas} on the left, customer bubbles {ink} with {on_ink} text on the right, a thin input field with a {line} border at the bottom and an {accent} send button, a mouse pointer near it. Very clean, lots of empty space.",
+   "device": true,
+   "svg": "chat"
+  },
+  "foto-hero": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "photo": true,
+   "max_words": 0,
+   "en": "A wide hero photograph for the top of a website: the real place or the real work of this business in natural light, one clear subject on one side and calm, softly blurred space on the other side where the website will set its headline. Shallow depth of field, true colours.",
+   "bez_klice": "web-notebook"
+  },
+  "nabidka-cast": {
+   "ratios": [
+    "3:2",
+    "16:9",
+    "4:5"
+   ],
+   "screen": true,
+   "max_words": 12,
+   "en": "One part of the package shown working, as a single hero shot: one device, one printed piece or one real moment, large and sharp, on a calm backdrop of {canvas} with a soft glow of {accent}. The listed title is set large in {ink} in the free side of the frame, any other listed line small under it in {muted}. One subject only, generous empty space.",
+   "plain": true,
+   "overlay": true,
+   "svg": "reklama"
+  },
+  "karusel-slide": {
+   "ratios": [
+    "4:5",
+    "1:1"
+   ],
+   "screen": true,
+   "max_words": 16,
+   "en": "One slide of a social media carousel, edge to edge, no social-app frame: background {canvas} or {ink}, the listed line huge and bold in 2 to 4 short lines in the top half, {visual}. Every slide of this carousel shares this exact layout and type.",
+   "plain": true,
+   "overlay": true,
+   "visual_device": "one device large in the bottom half with a soft {accent} glow, its screen showing the listed screen lines",
+   "visual_photo": "one large real photo or product close-up filling the bottom half with a soft {accent} glow",
+   "svg": "reklama"
+  },
+  "balicek-foto": {
+   "ratios": [
+    "4:5"
+   ],
+   "screen": true,
+   "en": "A modern social media post with the whole offer, edge to edge: the upper half one real photo of this business's place or work fading into a solid {canvas} lower half; on it the offer name huge and bold in {ink}, the listed rows with small filled {accent} check icons and generous spacing, the price very large and heavy, the guarantee as a solid {accent} pill with bold {on_accent} text{scarcity}. Flat solid shapes only: every button, badge and pill is filled solid, and the text sits straight on the {canvas} half with nothing drawn around it. No text that is not listed, no invented deadline or count. Readable on a phone.",
+   "flat": true,
+   "svg": "balicek"
+  },
+  "web-notebook": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "en": "A realistic mockup of one modern laptop on a clean desk at a slight 3/4 angle in soft daylight, nothing else but a cup; the crisp screen fills much of the frame and shows the hero section of this business's website on {canvas}: slim navigation on top with a button right filled {accent} with bold {on_accent} text, a large bold headline in {ink} on the left, a short line under it, 1 button filled {accent} with bold {on_accent} text, and on the right half a real photo of this business's place or work.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "web-mobil": {
+   "ratios": [
+    "4:5",
+    "3:4",
+    "9:16"
+   ],
+   "screen": true,
+   "en": "A realistic mockup of one smartphone held upright in a hand, the background a softly blurred real place of this business; the crisp screen shows the mobile hero section of the same website on {canvas}: the business name and a menu icon on top, a real photo of the place or work, a large bold headline in {ink} in 2 to 3 short lines, 1 short line, 1 full width button filled {accent} with bold {on_accent} text.",
+   "device": true,
+   "svg": "zarizeni"
+  },
+  "prispevky-mrizka": {
+   "ratios": [
+    "4:5",
+    "9:16"
+   ],
+   "screen": true,
+   "device": true,
+   "en": "One smartphone held upright in a hand over a softly blurred real place of this business; the crisp screen shows a neutral social profile of this business on {canvas}, no network logo: the listed profile name and bio line on top, under them a grid of 6 square posts in one design system, real photos and bold {accent} tiles, each tile carrying only its listed headline or no text.",
+   "svg": "mrizka"
+  },
+  "prispevek-mobil": {
+   "ratios": [
+    "4:5",
+    "9:16"
+   ],
+   "screen": true,
+   "device": true,
+   "en": "One smartphone flat-on on a calm {canvas} desk; the crisp screen shows 1 finished post of this business in a neutral feed, no network logo: the listed account name small on top, a large square post image with its listed headline, then the listed caption line under it.",
+   "svg": "mrizka"
+  }
+ },
+ "base_plain": "An image by a top art director for an award-winning brand campaign: one subject, large and sharp, in one calm composition with generous empty space; never a collage, a grid of panels, a mood board or more than 1 screen. Colours by role: background {canvas}, surfaces {surface}, main text {ink}, accent {accent}; nothing outside these colours. Type: {type}. Real photos, real materials, soft natural light; a device screen holds a real, detailed modern 2026 interface. The only icons are the small filled check icons of the listed rows; no other icons, pictograms, emoji or logos. Feel: {feel}. Business: {industry}, serving {audience}.",
+ "base_flat": "An image by a top UX/UI and brand designer for an award-winning social media campaign: a modern 2026 flat design, never a basic template. Colours by role: background {canvas}, surfaces {surface}, main text {ink}, secondary text {muted}, accent {accent}; nothing outside these colours. Type: {type}. Flat solid fills and real photos only, the photos in soft natural light. One subject in one calm composition with generous empty space: never a collage, a grid of panels, a mood board or several screens. The only icons are the small filled check icons of the listed rows; no other icons, pictograms, emoji or logos. Feel: {feel}. Business: {industry}, serving {audience}.",
+ "logo_rule": "The attached image is this business's own logo. Show exactly this logo, unchanged in shape and colour, small at the left of the website navigation bar, with the business name in the heading font next to it. It is the only logo in the image: no other logo, mark or brand.",
+ "products": {
+  "web": {
+   "preview": [
+    "web-notebook",
+    "web-mobil"
+   ]
+  },
+  "report": {
+   "preview": [
+    "kniha-stranky",
+    "kniha-otevrena",
+    "kniha-obalka",
+    "kniha-balicek",
+    "kniha-na-stole"
+   ]
+  },
+  "posts": {
+   "preview": [
+    "prispevky-mrizka",
+    "prispevek-mobil"
+   ]
+  },
+  "chat": {
+   "preview": [
+    "chat-mobil",
+    "chat-okno"
+   ]
+  },
+  "agent": {
+   "preview": [
+    "agent-landing",
+    "agent-pracovna",
+    "chat-mobil"
+   ]
+  },
+  "app": {
+   "preview": [
+    "app-svetly",
+    "app-tmavy",
+    "web-monitor"
+   ]
+  },
+  "obraz": {
+   "preview": [
+    "obraz-obyvak",
+    "obraz-svetly",
+    "obraz-detail"
+   ]
+  }
+ }
+}

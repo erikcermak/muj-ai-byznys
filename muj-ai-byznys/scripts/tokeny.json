@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "frozen": "2026-11-30 W0c (plan 2026-11-30-hypeadvisor-prompt-revize §14.2). report/ and kresleni/ only READ this file; a change is a contract change.",
+ "rules": {
+  "white_on_colour": {
+   "rule": "Text on every coloured fill is white #ffffff. Never ink text on a fill, never a coloured text on a fill.",
+   "main_fill": "#0d9488",
+   "contrast_white_on_main_fill": 3.74,
+   "_source": "owner 11-30 (memory muj-ai-byznys-html-dictation-2026-11-30: 'vivid turquoise #0d9488 under white text'); memory muj-ai-byznys-brand-from-web; ratios computed W0c (WCAG 2 relative luminance)",
+   "binding": "All white text sits on #0d9488 (or another rules.white_text_fills colour). No size floor is binding until the owner answers open_questions.small_white_text."
+  },
+  "white_text_fills": {
+   "allowed": [
+    "#0d9488",
+    "#0f766e",
+    "#115e59",
+    "#A85A06",
+    "#A3560A",
+    "#6234C9",
+    "#545C6C",
+    "#157A3C"
+   ],
+   "contrast_with_white": {
+    "#0d9488": 3.74,
+    "#0f766e": 5.47,
+    "#115e59": 7.58,
+    "#A85A06": 5.08,
+    "#A3560A": 5.39,
+    "#6234C9": 7.36,
+    "#545C6C": 6.72,
+    "#157A3C": 5.41
+   },
+   "never_text_background": [
+    "#5eead4",
+    "#f5b301"
+   ],
+   "why_never": "#5eead4 with white = 1.48:1, #f5b301 is the star colour; both are marks, bars, highlight bands and stars only. The Časopis .mk highlighter band (#5eead4 behind ink text) is the one owner-approved exception. Handoff 2026-11-30-handoff-muj-ai-byznys-two-outputs.md:30 ('#5eead4 (dark text #0b0d0c)') is replaced by the later 11-30 ruling '#0d9488 under white text'."
+  },
+  "no_dark_backgrounds": {
+   "rule": "No black or navy background anywhere. The ink colours are TEXT ONLY, never a fill.",
+   "text_only": [
+    "#0b0d0c",
+    "#2a302e",
+    "#1B2540",
+    "#2A3450"
+   ],
+   "_source": "owner 11-30 (memory muj-ai-byznys-html-dictation-2026-11-30); css_casopis.py:47-48 already moved .o-price from ink to --tq-b"
+  },
+  "no_double_border": "A fill never also gets a ring or border; never 2 stacked separator lines (memory single-border-highlight).",
+  "logos": "The person's logo only on web mockups. Never drawn into ads, posts, packages (memory muj-ai-byznys-brand-from-web).",
+  "photos": "No photos without a key. The no-key path draws SVG only (plan §3 SVG pick).",
+  "light_only": "Light theme only; every page sets color-scheme: light (plan, ui-designer fork 3 default).",
+  "designs_ship": "Both designs ship: Časopis + Sešit, 1 renderer + 2 CSS skins (owner 11-30 'Ano, oba designy')."
+ },
+ "shared": {
+  "_source": "H/generators-2026-11-30/common.py:395-446 (VCSS, used by both designs)",
+  "fill": "#0d9488",
+  "fill_dark": "#0f766e",
+  "accent_text": "#0f766e",
+  "meter_off": "#d5e9e6",
+  "tag_go": "#0d9488",
+  "tag_big": {
+   "casopis": "#A85A06",
+   "sesit": "#A3560A"
+  },
+  "tag_small": "#6234C9",
+  "tag_later": "#545C6C",
+  "white": "#ffffff"
+ },
+ "designs": {
+  "casopis": {
+   "_source": "H/n2-casopis/_work/src.html:10-16 (:root), with the overrides in H/generators-2026-11-30/css_casopis.py:12-61",
+   "paper": "#F4F5F2",
+   "sheet": "#FFFFFF",
+   "ink": "#0b0d0c",
+   "ink2": "#2a302e",
+   "mute": "#4c5452",
+   "rule": "#cfd5d3",
+   "rule2": "#e3e7e5",
+   "tq": "#5eead4",
+   "tq_d": "#0f766e",
+   "tq_dd": "#115e59",
+   "tq_b": "#0d9488",
+   "tq_bh": "#0f766e",
+   "gold": "#f5b301",
+   "gold_d": "#b98500",
+   "star_off": "#dde2e1",
+   "amber": "#A85A06",
+   "violet": "#6234C9",
+   "grey": "#545C6C",
+   "fill_for_white_text": "#0d9488",
+   "font_display": "URW Gothic",
+   "font_body": "C059",
+   "css_stacks": {
+    "disp": "\"Gothic\",\"URW Gothic\",\"Century Gothic\",\"Avenir Next\",\"Futura\",sans-serif",
+    "body": "\"Schoolbook\",\"C059\",\"Century Schoolbook\",Georgia,serif"
+   }
+  },
+  "sesit": {
+   "_source": "H/n2-sesit/_work/src.html:10-17 (:root), with the line edits in H/generators-2026-11-30/css_sesit.py:23-198",
+   "desk": "#E9EDF3",
+   "paper": "#fff",
+   "soft": "#F5F7FA",
+   "ink": "#1B2540",
+   "ink2": "#2A3450",
+   "muted": "#4F5A73",
+   "line": "#D8DEE9",
+   "line2": "#E6EAF1",
+   "c": "#5eead4",
+   "c_dk": "#14b8a6",
+   "c_50": "#e9fdfb",
+   "c_100": "#9adcd4",
+   "cb": "#0d9488",
+   "cb_h": "#0f766e",
+   "c_ink": "#0f766e",
+   "on_cb": "#fff",
+   "gold": "#f5b301",
+   "gold_d": "#b98500",
+   "gold_50": "#FFF7DC",
+   "gold_ink": "#6E4E00",
+   "star_off": "#dde2e1",
+   "green": "#157A3C",
+   "amber": "#A3560A",
+   "amber_50": "#FDF2E1",
+   "violet": "#6234C9",
+   "violet_50": "#F1ECFD",
+   "grey": "#545C6C",
+   "grey_50": "#EDEFF3",
+   "fill_for_white_text": "#0d9488",
+   "font_display": "URW Gothic",
+   "font_body": "C059",
+   "css_stacks": {
+    "head": "\"Gothic\",\"URW Gothic\",\"Century Gothic\",\"Avenir Next\",sans-serif",
+    "body": "\"Book\",\"C059\",\"Century Schoolbook\",\"Georgia\",serif"
+   }
+  }
+ },
+ "svg": {
+  "font": "URW Gothic only (Book 400, Demi 700). C059 is not used in pictures.",
+  "palette": "the design's own colours above; fills obey rules.white_on_colour and rules.no_dark_backgrounds",
+  "embed": "One @font-face per weight inside the SVG's own <style>, src:url(data:font/woff2;base64,...). An @font-face on the hosting HTML page does NOT reach an SVG shown as <img>.",
+  "family_name": "Use a private family name (e.g. 'MabGothic') with a clearly different fallback, so a box that has URW Gothic installed cannot hide a broken embed.",
+  "text_fit": {
+   "metrics": "pdf_font.Font(<otf>).width(text, size_px) = sum of advances, no kerning.",
+   "rule": "Wrap so width(text,size) <= box width. Then write EVERY <text> with textLength=\"<that width>\" lengthAdjust=\"spacing\". This pins the drawn width to the measure in every renderer and at every scale.",
+   "evidence": "W0c spike, Chromium (Playwright 1.62.1): WITHOUT textLength the drawn width missed the measure by -15.5px (56px caps) to +14.3px (13px, 131 chars, +1.8%), and more when the <img> is scaled to phone width. WITH textLength every line ended exactly on the measured mark on screen at 1280px, at 390px (scaled) and in the PDF print.",
+   "min_size_px": 13
+  },
+  "missing_glyphs": "URW Gothic has no U+2011 (non-breaking hyphen), ★, ☆, ✓; the woff2 subsets also lack →. SVG text never wraps, so use a plain '-' in SVG; draw stars/ticks as shapes, never as characters."
+ },
+ "fonts": {
+  "files_dir_planned": "scripts/report/fonts/ (plan §5 W1c 'fonts + LICENSE'); kresleni/ reads the same files, it never ships a second copy",
+  "faces": [
+   {
+    "family": "URW Gothic",
+    "weight": 400,
+    "style": "normal",
+    "ps_name": "URWGothic-Book",
+    "embed": "URWGothic-Book.woff2",
+    "embed_from": "H/n2-sesit/_work/URWGothic-Book.woff2",
+    "metrics": "URWGothic-Book.otf",
+    "metrics_from": "/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf",
+    "used_by": [
+     "report",
+     "svg"
+    ]
+   },
+   {
+    "family": "URW Gothic",
+    "weight": 700,
+    "style": "normal",
+    "ps_name": "URWGothic-Demi",
+    "embed": "URWGothic-Demi.woff2",
+    "embed_from": "H/n2-sesit/_work/URWGothic-Demi.woff2",
+    "metrics": "URWGothic-Demi.otf",
+    "metrics_from": "/usr/share/fonts/opentype/urw-base35/URWGothic-Demi.otf",
+    "used_by": [
+     "report",
+     "svg"
+    ]
+   },
+   {
+    "family": "C059",
+    "weight": 400,
+    "style": "normal",
+    "ps_name": "C059-Roman",
+    "embed": "C059-Roman.woff2",
+    "embed_from": "H/n2-sesit/_work/C059-Roman.woff2",
+    "used_by": [
+     "report"
+    ]
+   },
+   {
+    "family": "C059",
+    "weight": 700,
+    "style": "normal",
+    "ps_name": "C059-Bold",
+    "embed": "C059-Bold.woff2",
+    "embed_from": "H/n2-sesit/_work/C059-Bold.woff2",
+    "used_by": [
+     "report"
+    ]
+   },
+   {
+    "family": "C059",
+    "weight": 400,
+    "style": "italic",
+    "ps_name": "C059-Italic",
+    "embed": "C059-Italic.woff2",
+    "embed_from": "H/n2-sesit/_work/C059-Italic.woff2",
+    "used_by": [
+     "report"
+    ]
+   }
+  ],
+  "metrics_source": {
+   "reader": "scripts/pdf_font.py Font(path).width(text, size) (:85-94), stdlib, reused as is",
+   "why_otf": "stdlib cannot decode woff2 (brotli). The .otf files are read for metrics only; pdf_font.Font reads head/hhea/maxp/hmtx/cmap, which CFF .otf files have (Font.subset() needs glyf and is NOT valid for them).",
+   "verified": "W0c: the woff2 and .otf advance sums are equal for all 5 faces (fontTools check, dev only)",
+   "woff2_coverage": "subset of 334 code points (Latin, Czech/Slovak diacritics, „ “ – — … € $ % ×). Missing: ★ ☆ ✓ → U+2011."
+  },
+  "pdf_writer_fonts": {
+   "_note": "unchanged, pinned by the peer (memory muj-ai-byznys-brand-from-web); do not add files to scripts/fonts/ before W5 (plan §14.4)",
+   "dir": "scripts/fonts/",
+   "faces": [
+    "LiberationSans-Regular.ttf",
+    "LiberationSans-Bold.ttf",
+    "LiberationSans-Italic.ttf",
+    "LiberationSans-BoldItalic.ttf",
+    "symboly.ttf"
+   ]
+  }
+ },
+ "licences": {
+  "urw_base35": {
+   "fonts": [
+    "URWGothic-Book",
+    "URWGothic-Demi",
+    "C059-Roman",
+    "C059-Bold",
+    "C059-Italic"
+   ],
+   "licence": "AGPL-3 with Font exception",
+   "_source": "/usr/share/doc/fonts-urw-base35/copyright (upstream github.com/ArtifexSoftware/urw-base35-fonts)",
+   "exception_text": "permission is granted to include these font programs in a Postscript or PDF file that consists of a document that contains text to be displayed or printed using this font, regardless of the conditions or license applying to the document itself.",
+   "open_point": "The exception names only PostScript and PDF. Embedding the font as data: inside SVG or HTML files is NOT named. This already applies to the n2 HTML report. Owner/legal call; until then ship the AGPL-3 text + the exception next to the fonts (LICENSE-URW.txt) and note the source URL.",
+   "ship_with": "LICENSE-URW.txt = the copyright file section above + the AGPL-3 text"
+  },
+  "liberation": {
+   "fonts": [
+    "LiberationSans-*"
+   ],
+   "licence": "SIL OFL 1.1",
+   "_source": "scripts/fonts/LICENSE-Liberation.txt"
+  },
+  "symboly": {
+   "fonts": [
+    "symboly.ttf"
+   ],
+   "licence": "Bitstream Vera (DejaVu changes public domain), renamed subset",
+   "_source": "scripts/fonts/LICENSE-symboly.txt"
+  }
+ },
+ "open_questions": {
+  "small_white_text": {
+   "fact": "White on #0d9488 = 3.74:1. WCAG AA needs 4.5:1 for text under 24px (under 18.67px when bold). White on #0f766e = 5.47:1.",
+   "today_below_the_line": [
+    "common.py:399-401 .v-fill + .v-in .9rem bold",
+    "common.py:415 .v-cell.pr b .85rem",
+    "common.py:435-437 .v-pay .85rem/.8rem",
+    "common.py:442-443 .v-tag .8rem",
+    "n2-sesit/_work/src.html:86 .btn .95rem bold",
+    "n2-casopis/_work/src.html:42 .btn 1rem bold"
+   ],
+   "proposal": "small white text on #0f766e (already .v-fill.dk / --cb-h), #0d9488 for everything larger. Not binding: the owner decides."
+  },
+  "body_font": {
+   "fact": "Handoff 2026-11-30-handoff-muj-ai-byznys-two-outputs.md:31 says 'ONE font (URW Gothic) everywhere'. The n2 builds (src.html --body, build.py:9-10, 11:45 on 11-30) use C059 for body text, and this file lists that state.",
+   "proposal": "caller/owner decides; SVG pictures use URW Gothic only either way."
+  }
+ }
+}

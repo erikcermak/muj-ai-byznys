@@ -1,0 +1,121 @@
+(() => {
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  const cards = [...document.querySelectorAll('details[data-card]')];
+  const show = (sel, fn) => document.querySelectorAll(sel).forEach(b => { b.hidden = false; b.addEventListener('click', () => fn(b)); });
+  show('[data-print]', () => window.print());
+  show('[data-all]', b => { const on = b.dataset.all === 'open'; cards.forEach(d => { d.open = on; }); });
+  let saved = null;
+  addEventListener('beforeprint', () => { if (!saved) saved = cards.map(d => d.open); cards.forEach(d => { d.open = true; }); });
+  addEventListener('afterprint', () => { if (saved) cards.forEach((d, i) => { d.open = saved[i]; }); saved = null; });
+
+  function reveal(id, scroll) {
+    const el = id && $(id);
+    if (!el) return;
+    const d = el.closest('details');
+    if (d) d.open = true;
+    if (scroll) el.scrollIntoView();
+  }
+  addEventListener('hashchange', () => reveal(location.hash.slice(1), true));
+  reveal(location.hash.slice(1), true);
+
+  const wraps = [...document.querySelectorAll('.grid-wrap')], aimed = new WeakSet();
+  const edge = w => w.classList.toggle('more', w.scrollLeft + w.clientWidth < w.scrollWidth - 2);
+  function aim(w) {
+    if (aimed.has(w) || !w.clientWidth) return;
+    aimed.add(w);
+    const hl = w.querySelector('thead .hl'), corner = w.querySelector('.corner');
+    if (!hl || !corner) return;
+    const box = w.getBoundingClientRect(), cell = hl.getBoundingClientRect();
+    if (cell.right > box.right + 1) w.scrollLeft += cell.left - box.left - corner.offsetWidth;
+  }
+  const fit = () => wraps.forEach(w => { aim(w); edge(w); });
+  wraps.forEach(w => w.addEventListener('scroll', () => edge(w), { passive: true }));
+  cards.forEach(d => d.addEventListener('toggle', fit));
+  addEventListener('resize', fit);
+  fit();
+
+  const zooms = document.querySelectorAll('button.zoom');
+  if (zooms.length) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'zoom-d';
+    dlg.setAttribute('aria-label', 'Zvětšený obrázek');
+    dlg.innerHTML = '<button class="zoom-x" type="button" aria-label="Zavřít obrázek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    const big = document.createElement('img'), cap = document.createElement('p');
+    dlg.append(big, cap);
+    document.body.append(dlg);
+    let from = null, timer = 0;
+    const done = () => { clearTimeout(timer); dlg.removeEventListener('transitionend', done); if (dlg.open) dlg.close(); };
+    function shut() {
+      if (!dlg.open || !dlg.classList.contains('in')) return;
+      dlg.classList.remove('in');
+      dlg.addEventListener('transitionend', done);
+      timer = setTimeout(done, 320);
+    }
+    zooms.forEach(b => b.addEventListener('click', () => {
+      const img = b.querySelector('img');
+      if (!img || dlg.open) return;
+      from = b; big.src = img.currentSrc || img.src; big.alt = img.alt;
+      cap.textContent = img.alt; cap.hidden = !img.alt;
+      dlg.showModal();
+      void dlg.offsetWidth;
+      dlg.classList.add('in');
+    }));
+    dlg.addEventListener('click', shut);
+    dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+    dlg.addEventListener('close', () => { clearTimeout(timer); dlg.classList.remove('in'); if (from) from.focus({ preventScroll: true }); from = null; });
+    addEventListener('beforeprint', done);
+    root.classList.add('zoom-on');
+  }
+
+  const side = $('side'), toc = $('toc'), btn = $('menu-btn');
+  if (!side || !toc || !btn) return;
+  const links = [...toc.querySelectorAll('[data-toc]')];
+  let cur = null;
+  const narrow = matchMedia('(max-width:899.98px)');
+  const isOpen = () => root.classList.contains('menu-open');
+  const focusables = () => [...side.querySelectorAll('a[href],button:not([hidden])')].filter(e => e.offsetParent !== null);
+  function open() {
+    root.classList.add('menu-open'); btn.setAttribute('aria-expanded', 'true');
+    (toc.querySelector('a.on') || $('menu-close')).focus({ preventScroll: true });
+  }
+  function close(returnFocus) {
+    if (!isOpen()) return;
+    root.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) btn.focus({ preventScroll: true });
+  }
+  btn.hidden = false;
+  btn.addEventListener('click', () => (isOpen() ? close(true) : open()));
+  document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => close(true)));
+  links.forEach(a => a.addEventListener('click', () => { reveal(a.hash.slice(1), false); close(false); }));
+  document.addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+    if (e.key !== 'Tab') return;
+    const f = focusables(), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  narrow.addEventListener('change', () => close(false));
+
+  function keep(a) {
+    const top = a.offsetTop, bottom = top + a.offsetHeight;
+    if (top < toc.scrollTop) toc.scrollTop = top - 8;
+    else if (bottom > toc.scrollTop + toc.clientHeight) toc.scrollTop = bottom - toc.clientHeight + 8;
+  }
+  function mark(id) {
+    const a = links.find(l => l.hash === '#' + id);
+    if (!a || a === cur) return;
+    if (cur) { cur.classList.remove('on'); cur.removeAttribute('aria-current'); }
+    cur = a; a.classList.add('on'); a.setAttribute('aria-current', 'true'); keep(a);
+  }
+  const atEnd = () => innerHeight + scrollY >= root.scrollHeight - 2;
+  const last = links[links.length - 1];
+  // A thin band at 30 % of the viewport decides the active section.
+  const io = new IntersectionObserver(es => { if (atEnd()) return mark(last.hash.slice(1)); es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }); },
+    { rootMargin: '-30% 0px -69% 0px' });
+  const targets = links.map(a => $(a.hash.slice(1))).filter(Boolean);
+  targets.forEach(t => io.observe(t));
+  const inBand = () => { const y = innerHeight * 0.3; let id = targets[0].id; targets.forEach(t => { if (t.getBoundingClientRect().top <= y) id = t.id; }); return id; };
+  addEventListener('scroll', () => { if (atEnd()) mark(last.hash.slice(1)); else if (cur === last) mark(inBand()); }, { passive: true });
+  if (links[0]) mark(links[0].hash.slice(1));
+})();

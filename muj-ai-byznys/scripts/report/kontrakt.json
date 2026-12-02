@@ -1,0 +1,59 @@
+{
+  "doc": "The page contract of prehled.html (design A, owner-approved 2026-12-01). stranka.py builds to it, over.py checks against it. Change a hash only together with report.css / report-media.css / zoom.css / hero.css / script.part and a re-pin (W2).",
+  "file": "prehled.html",
+  "script_sha256": "uQQ6DlWlIMe7o1b3rfdXaljOmRA8RY+cSSi6QCgCLDk=",
+  "style_sha256": "u1+Ex+rYTPLDqAObEIdTrwXcM4sCmVC/iqQ6Pe6imsc=",
+  "hash_rule": "base64(sha256(\"\\n\" + tag body)); the style body is report.css + report-media.css + zoom.css + hero.css with @FONT@ = base64(inter-latin-ext.woff2)",
+  "csp": "default-src 'none'; script-src 'sha256-{script}'; style-src 'sha256-{style}'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'",
+  "head": {
+    "lang": "cs",
+    "title": "Čím budeš vydělávat s AI | Můj AI byznys",
+    "meta": {"viewport": "width=device-width, initial-scale=1", "color-scheme": "light", "robots": "noindex, nofollow", "referrer": "no-referrer"}
+  },
+  "join": "https://aitvurci.cz/komunita?z=skill",
+  "join_hosted": "The web host rewrites every JOIN href to https://aitvurci.cz/komunita?z=report&r=<public id> when it serves the page; the skill never writes an id. The rewritten href must fullmatch join_hosted_pattern and, like JOIN, sits only on a .pill (SEC-7).",
+  "join_hosted_pattern": "^https://aitvurci\\.cz/komunita\\?z=report&r=[A-Za-z0-9_-]{8,64}$",
+  "links": {
+    "rel": "nofollow noopener noreferrer",
+    "join_rel": "noopener",
+    "target": "every https link (plan links and JOIN) has target=\"_blank\"; JOIN keeps its referrer (rel join_rel, no noreferrer)",
+    "rule": "https only; ASCII host with a dot; no IP, port, userinfo, punycode or bidi; every plan link sits in span.src; a label that names another address shows the link's own site (SEC-2)",
+    "internal": "#id of a section on the page; never href=\"#\""
+  },
+  "pictures": {
+    "hosted": "img/<letter>-<manifest file>, name ^[a-z]-[0-9A-Za-z][0-9A-Za-z._-]{0,80}\\.(png|jpe?g|webp)$",
+    "standalone": "data:image/(png|jpeg|webp|svg+xml);base64,…",
+    "svg": "only as a data: URI inside <img>, never inline markup (SEC-4)",
+    "source": "the manifest of each offer letter; files outside the pictures folder or with wrong magic bytes are skipped (SEC-3)"
+  },
+  "tags": {
+    "a": ["class", "data-toc", "href", "rel", "target"],
+    "aside": ["aria-label", "class", "id"],
+    "b": [], "body": [], "caption": ["class"], "h1": [], "head": [], "s": [], "script": [], "strong": [], "style": [],
+    "summary": [], "tbody": [], "thead": [], "title": [],
+    "button": ["aria-controls", "aria-expanded", "aria-label", "class", "data-all", "data-close", "data-print", "hidden", "id", "type"],
+    "details": ["class", "data-card", "id"],
+    "div": ["aria-hidden", "aria-label", "class", "data-close", "role", "tabindex"],
+    "h2": ["class", "id"],
+    "header": ["class"],
+    "html": ["lang"],
+    "img": ["alt", "class", "height", "src", "width"],
+    "li": ["class"],
+    "main": ["id"],
+    "meta": ["charset", "content", "http-equiv", "name"],
+    "nav": ["aria-label", "class"],
+    "ol": ["class", "id"],
+    "p": ["class"],
+    "path": ["d"],
+    "rect": ["fill", "height", "rx", "width"],
+    "section": ["aria-labelledby", "class", "id"],
+    "span": ["aria-hidden", "class"],
+    "svg": ["aria-hidden", "class", "fill", "preserveaspectratio", "stroke", "stroke-linecap", "stroke-linejoin", "stroke-width", "viewbox"],
+    "table": ["class"], "td": ["class"], "th": ["class", "scope"], "tr": ["class"],
+    "ul": ["aria-label", "class"]
+  },
+  "chrome_classes": ["num", "n", "lbl", "tile-k", "sum-l", "badge", "sr", "kicker", "toc-t", "brand-t", "mark", "pill", "tg"],
+  "chrome_note": "Text inside these classes (and the header, menu and buttons) is page chrome, not plan text; the number and link trace skips it.",
+  "sections": ["ai-a-prace", "zpusoby", "kde-zacit", "obory", "nabidky", "cena", "klienti", "reklamy", "nastroje", "cisla", "prvnich-30-dni", "papiry", "dodani", "komunita"],
+  "history": "page.js never calls history.pushState/replaceState (SEC-8)"
+}

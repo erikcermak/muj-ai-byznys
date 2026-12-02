@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Můj AI byznys: návod ke skillu pro Claude</title>
+<meta name="description" content="Skill pro Claude, který s tebou sestaví plán podnikání s AI. Jak ho stáhnout, nainstalovat a spustit.">
+<style>
+:root{--blue:#1d4ed8;--blue-dark:#1e3a8a;--blue-soft:#eff4ff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#ffffff;--card:#ffffff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.hero{background:var(--blue);color:#fff;padding:56px 0 48px}
+.hero .tag{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:16px 0 12px}
+.hero p{font-size:clamp(17px,2.4vw,20px);max-width:640px;margin:0 0 28px;color:#fff}
+.btn{display:inline-block;background:#fff;color:var(--blue-dark);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:12px;font-size:18px}
+.btn:hover{background:var(--blue-soft)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);margin-left:8px}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:0 0 20px}
+h3{font-size:20px;margin:0 0 12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.card.blue a{color:#fff}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin:6px 0}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px}
+code{background:var(--blue-soft);padding:2px 6px;border-radius:6px}
+pre{background:#0f172a;color:#fff;padding:14px 16px;border-radius:12px;overflow-x:auto;margin:8px 0 0}
+pre code{background:none;padding:0;color:#fff}
+.note{background:var(--blue-soft);border-radius:12px;padding:14px 16px;margin-top:16px;color:var(--ink)}
+.muted{color:var(--muted)}
+footer{padding:32px 0 48px;color:var(--muted);font-size:15px}
+@media (max-width:520px){.btn{display:block;text-align:center}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Skill pro Claude</span>
+    <h1>Můj AI byznys</h1>
+    <p>Claude s tebou krok za krokem sestaví plán podnikání s AI: co budeš prodávat, komu, za kolik a kde najdeš první klienty. Pro začátečníky z Česka a Slovenska.</p>
+    <a class="btn" href="https://github.com/erikcermak/muj-ai-byznys/releases/latest/download/muj-ai-byznys.zip">Stáhnout skill (zip)</a>
+    <a class="btn ghost" href="https://github.com/erikcermak/muj-ai-byznys">Kód na GitHubu</a>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Co na konci dostaneš</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Plán v chatu</h3>
+        <ul class="plain">
+          <li>jak budeš s AI vydělávat</li>
+          <li>3 obory a jejich problémy</li>
+          <li>nabídky s garancí a ceny</li>
+          <li>kde najdeš klienty a které firmy oslovit</li>
+          <li>nástroje, úřední věci v ČR a SR</li>
+          <li>co dělat prvních 30 dní</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Soubory k uložení</h3>
+        <ul class="plain">
+          <li>přehledná webová stránka s plánem</li>
+          <li>celý plán jako PDF</li>
+          <li>krátké PDF „v kostce“</li>
+          <li>plán jako soubor <code>muj-ai-byznys-plan.md</code></li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>Z opravdových zdrojů</h3>
+        <p style="margin:0">Ceny, firmy a čísla bere skill z webových stránek, které během práce otevře, a u každého údaje dá odkaz. Částky v plánu jsou příklady tržeb, ne slib příjmu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Instalace</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>claude.ai</h3>
+        <ol class="steps">
+          <li><a href="https://github.com/erikcermak/muj-ai-byznys/releases/latest/download/muj-ai-byznys.zip">Stáhni zip</a>.</li>
+          <li>V Settings ➜ Capabilities zapni „Vytváření a úprava souborů“.</li>
+          <li>V Customize ➜ Skills klikni na „+“ a pak „Upload a skill“. Vyber stažený zip.</li>
+          <li>V chatu zapni hledání na webu: „+“ v poli pro zprávu ➜ „Web search“.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Claude Code</h3>
+        <ol class="steps">
+          <li><a href="https://github.com/erikcermak/muj-ai-byznys/releases/latest/download/muj-ai-byznys.zip">Stáhni zip</a>.</li>
+          <li>Přetáhni zip do okna Claude Code a napiš: „Nainstaluj tenhle skill a spusť ho.“</li>
+          <li>Nebo ho rozbal sám do složky se skilly:
+            <pre><code>mkdir -p ~/.claude/skills
+unzip -o muj-ai-byznys.zip -d ~/.claude/skills/</code></pre>
+            <span class="muted">Na Windows rozbal zip do <code>%USERPROFILE%\.claude\skills\</code>.</span>
+          </li>
+        </ol>
+        <div class="note">Skill potřebuje Python 3.9 nebo novější. Když ho nemáš, Claude ti pomůže ho nainstalovat z <a href="https://www.python.org/downloads/">python.org</a>. Na Windows zaškrtni „Add Python to PATH“.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Jak začít</h2>
+    <ol class="steps">
+      <li>Otevři nový chat. V Claude Code si nejdřív udělej prázdnou složku a spusť ho v ní, protože tam skill uloží plán, stránku a PDF.</li>
+      <li>Napiš třeba „Ahoj, chci začít s AI vydělávat.“ V Claude Code můžeš napsat <code>/muj-ai-byznys</code>.</li>
+      <li>Odpovídej na otázky. Claude pak sám hledá na webu ceny a firmy a skládá plán po krocích. Celé to zabere zhruba hodinu.</li>
+      <li>Na konci si stáhni stránku a obě PDF.</li>
+    </ol>
+    <div class="grid" style="margin-top:8px">
+      <div class="card">
+        <h3>Nechceš otázky?</h3>
+        <p style="margin:0">Napiš „Bez otázek“ a skill udělá celý plán sám. Nebo vlož představení o sobě a skill se doptá jen na to, co chybí.</p>
+      </div>
+      <div class="card">
+        <h3>Máš rozpracovaný plán?</h3>
+        <p style="margin:0">Vlož dokument „Můj byznys na jedné stránce“ a skill ho dokončí. Když se chat přeruší, napiš cokoli a skill pokračuje tam, kde skončil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Dobré vědět</h2>
+    <ul class="plain">
+      <li>Claude Code se před spuštěním skriptů skillu může ptát na povolení. Odklikni „Yes“. Na claude.ai se neptá.</li>
+      <li>Obrázky k nabídkám nakreslí skill v Claude Code zdarma. Fotky z generátoru obrázků jsou volitelné a potřebuješ na ně vlastní účet na OpenRouteru s kreditem. Skill ti řekne cenu předem.</li>
+      <li>GIFy potřebují <code>pip install pillow</code>. Bez něj je skill vynechá.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Skill vychází z kurzu komunity <a href="https://aitvurci.cz/komunita?z=github">AI Tvůrci</a>.
+  </div>
+</footer>
+
+</body>
+</html>

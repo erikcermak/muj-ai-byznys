@@ -1,0 +1,200 @@
+{
+ "klidna-modra": {
+  "nazev": "Klidná modrá",
+  "sedi": "Rezervace, termíny a služby, kde zákazník chce jistotu a rychlost.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F8F9FB",
+   "surface": "#FFFFFF",
+   "ink": "#0B3558",
+   "muted": "#476788",
+   "line": "#D4E0ED",
+   "accent": "#006BFF"
+  },
+  "fonts": [
+   "Manrope",
+   "Manrope"
+  ],
+  "type": "one friendly geometric sans for everything, bold 700 headlines with tight tracking, regular body",
+  "shape": "cards 24px radius on hairline borders, buttons 8px radius, pill badges, very soft cool shadows",
+  "icons": "in the accent blue, each inside a small pale blue rounded square",
+  "feel": "calm, trustworthy, efficient, cool marble light",
+  "components": "an elevated product card holding a crisp UI preview, highlighted feature rows with the active one in a raised surface card and the others muted, pill badges, a navy secondary button beside the blue one, a soft radial glow behind the hero visual"
+ },
+ "cerna-cervena": {
+  "nazev": "Černá a červená",
+  "sedi": "Auta, sport, výkon a řemeslo, kde má být cítit síla a precizita.",
+  "tema": "tmavy",
+  "colors": {
+   "canvas": "#000000",
+   "surface": "#181818",
+   "ink": "#FFFFFF",
+   "muted": "#8F8F8F",
+   "line": "#303030",
+   "accent": "#DA291C"
+  },
+  "fonts": [
+   "Archivo",
+   "Inter"
+  ],
+  "type": "wide strong grotesk headlines in uppercase with generous letter spacing, small uppercase labels, plain neutral body",
+  "shape": "square 0px corners everywhere, thin 1px dividers, full-bleed cinematic photography, no shadows",
+  "icons": "in white or red, bare, no container",
+  "feel": "powerful, precise, cinematic, black marble with one red signal",
+  "components": "a full-bleed cinematic hero photo under a dark gradient, uppercase section label chips with thin borders, small carousel indicator dots, editorial cards split by 1px dividers, square utility icon buttons"
+ },
+ "zvyraznovac": {
+  "nazev": "Žlutý zvýrazňovač",
+  "sedi": "Peníze, čísla a výsledky: když chceš, aby úspora nebo zisk byly vidět hned.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F4F2F0",
+   "surface": "#FFFFFF",
+   "ink": "#0C0A08",
+   "muted": "#6D6C6B",
+   "line": "#E5E7EB",
+   "accent": "#E4F222"
+  },
+  "fonts": [
+   "Inter Tight",
+   "Inter"
+  ],
+  "type": "large confident neutral grotesk headlines, medium weight, tight tracking, editorial black and white",
+  "shape": "cards 16px radius with 1px hairline, buttons 6px radius, flat, almost no shadow",
+  "icons": "in near-black, inside small bone rounded squares",
+  "feel": "editorial, sharp, money focused, near monochrome with one neon highlighter mark",
+  "components": "a highlighter yellow primary button, outlined secondary button, hairline content cards, bone wash stat cards, each holding one listed line large, square icon buttons, an email input joined to a button"
+ },
+ "lesni-limetka": {
+  "nazev": "Lesní limetka",
+  "sedi": "Řemeslo, příroda, zdraví a domov: poctivé, živé a čisté.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FCFCF7",
+   "surface": "#EEEEE9",
+   "ink": "#1C3A13",
+   "muted": "#666666",
+   "line": "#C4C7C4",
+   "accent": "#D3FA99"
+  },
+  "fonts": [
+   "Inter",
+   "Inter"
+  ],
+  "type": "light 300 weight large sans headlines with calm tracking, small mono style labels",
+  "shape": "cards 16px radius, pill buttons filled deep forest green, frosted glass panels, soft natural shadows",
+  "icons": "in deep forest green, bare or on a lime pill",
+  "feel": "natural, fresh, honest, living things under clear glass",
+  "components": "product cards on a deep forest green section, small pill tag badges, text links with a thin arrow, frosted glass panels over photos, a lime wash band behind key lines"
+ },
+ "oranzovy-signal": {
+  "nazev": "Oranžový signál",
+  "sedi": "Rychlé služby a odpovědi do minuty: energie, teplo a akce.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FFFFFF",
+   "surface": "#FDEDEA",
+   "ink": "#360802",
+   "muted": "#ABABAB",
+   "line": "#E7DCDB",
+   "accent": "#F73B20"
+  },
+  "fonts": [
+   "Manrope",
+   "Manrope"
+  ],
+  "type": "bold rounded grotesk headlines in warm near-black with key words in signal orange, friendly body",
+  "shape": "cards and inputs 16px radius, buttons 12px radius, warm tinted surfaces, soft shadows",
+  "icons": "in signal orange, inside soft blush rounded tiles",
+  "feel": "warm, energetic, fast, editorial on warm marble",
+  "components": "frosted glass floating panels over photos, feature tiles with 1 large icon and a short title, pill primary button, round utility icon buttons, a warm radial glow"
+ },
+ "tepla-redakce": {
+  "nazev": "Teplá redakce",
+  "sedi": "Lidské služby, nábor, poradenství a vzdělávání: přátelské a věrohodné.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FBFAF8",
+   "surface": "#FEF1E1",
+   "ink": "#0F161E",
+   "muted": "#6F7073",
+   "line": "#EFEFEF",
+   "accent": "#004038"
+  },
+  "fonts": [
+   "Nunito Sans",
+   "Nunito Sans"
+  ],
+  "type": "humanist sans, large semibold headlines, short teal phrases for emphasis, warm readable body",
+  "shape": "cards 16px radius on warm cream, buttons 8px radius, pastel peach and lavender feature bands",
+  "icons": "in deep teal, bare beside text",
+  "feel": "warm newsroom, human, friendly and credible",
+  "components": "a slim announcement pill bar on top, white product cards with UI previews, warm peach feature cards, underline text links, a teal filled button"
+ },
+ "slunecni-galerie": {
+  "nazev": "Sluneční galerie",
+  "sedi": "Kreativa, design, móda a kampaně: luxusní redakční pocit.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#FBFAF6",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#222222",
+   "line": "#DADBDD",
+   "accent": "#813413"
+  },
+  "fonts": [
+   "Cormorant Garamond",
+   "Archivo"
+  ],
+  "type": "elegant high-contrast serif display headlines in thin weight, small clean grotesk labels and mono captions",
+  "shape": "portfolio tiles 16px radius, pill buttons, large rust coloured copy panels, generous gallery spacing",
+  "icons": "in ink, a diagonal arrow inside a small cream circle",
+  "feel": "sunlit editorial diptych, warm campaign photography, gallery calm",
+  "components": "a cinematic hero with warm sunlit campaign photography, a split editorial panel in rust with serif copy, portfolio image tiles, outlined pill links with a round arrow end, small mono navigation"
+ },
+ "brutalni-pismo": {
+  "nazev": "Brutální písmo",
+  "sedi": "Agentury, tvůrci a značky, které chtějí být odvážné a výrazné.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F8F8F8",
+   "surface": "#FFFFFF",
+   "ink": "#161616",
+   "muted": "#7B7A7C",
+   "line": "#C9C7CC",
+   "accent": "#FF6436"
+  },
+  "fonts": [
+   "Anton",
+   "Inter"
+  ],
+  "type": "huge condensed heavy display headlines in uppercase, neutral grotesk body, small mono labels",
+  "shape": "square 0px cards on a visible thin grid, pill buttons and pill tags, no shadows",
+  "icons": "in ink, bare, plus tiny ember orange status dots",
+  "feel": "brutalist type foundry at dusk, bold, confident, graphic",
+  "components": "pill navigation buttons, project cards with work images on a visible thin grid, pill tag badges, ember orange status dots, ghost glass tags on dark images"
+ },
+ "omitkova-galerie": {
+  "nazev": "Omítková galerie",
+  "sedi": "Architektura, interiéry, umění a reality: tiché a vznešené.",
+  "tema": "svetly",
+  "colors": {
+   "canvas": "#F4EDE6",
+   "surface": "#FFFFFF",
+   "ink": "#000000",
+   "muted": "#5C5650",
+   "line": "#000000",
+   "accent": "#001060"
+  },
+  "fonts": [
+   "Cormorant Garamond",
+   "Archivo"
+  ],
+  "type": "refined serif headlines in regular weight, small plain sans captions",
+  "shape": "square 0px corners, black hairline rules as structure, asymmetric photo-led columns, terracotta wash blocks",
+  "icons": "in black, bare, very few",
+  "feel": "printed architectural portfolio on warm plaster, quiet and noble",
+  "components": "a white masthead with a centred wordmark and a menu control, a tracked small eyebrow above each section, a large editorial serif statement, an asymmetric photo mosaic grid split by black hairlines"
+ }
+}
