@@ -16,6 +16,6 @@ Místo otázky „ano“ hned připoj „Název a ukázka“ (`vzory-plan.md`). 
 2. Složky `muj-ai-byznys-obrazky/a`, `b`, `c` s `brief.json` podle `obrazky-claude-code.md`, část 2, a obrázky nakreslené zdarma podle části 3 tamtéž.
 3. Přehled a hned za ním krátkou verzi podle `konec-planu.md`, krok 1.
 
-Fotky z generátoru (`--kresli gpt`) spusť, jen když to zadání výslovně dovolí i s limitem v dolarech, pro každou složku po jedné, s limitem děleným 3 jako `--max-usd`. Klíč nikdy nevytvářej ani nehledej, bere se jen z prostředí (`obrazky-klic.md`).
+Fotky z generátoru (`--kresli gpt`) spusť, jen když to zadání výslovně dovolí i s limitem v dolarech, pro každou složku po jedné, s limitem děleným 3 jako `--max-usd`. Klíč nikdy nevytvářej ani nehledej, skript ho bere ze souboru `.env` nebo z prostředí (`obrazky-klic.md`).
 
 Na konci napiš jen cestu ke složce. V každé složce nabídky je `manifest.json` se seznamem všech souborů, z něj web udělá stránku výsledku, PDF a ZIP ke stažení.

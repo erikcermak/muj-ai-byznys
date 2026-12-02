@@ -124,6 +124,7 @@ unzip -o muj-ai-byznys.zip -d ~/.claude/skills/</code></pre>
     <ol class="steps">
       <li>Otevři nový chat. V Claude Code si nejdřív udělej prázdnou složku a spusť ho v ní, protože tam skill uloží plán, stránku a PDF.</li>
       <li>Napiš třeba „Ahoj, chci začít s AI vydělávat.“ V Claude Code můžeš napsat <code>/muj-ai-byznys</code>.</li>
+      <li>Skill ti na začátku řekne, jak to celé půjde, a nabídne klíč na fotky. Ten je volitelný, rozhovor na něj nečeká.</li>
       <li>Odpovídej na otázky. Claude pak sám hledá na webu ceny a firmy a skládá plán po krocích. Celé to zabere zhruba hodinu.</li>
       <li>Na konci si stáhni stránku a obě PDF.</li>
     </ol>
@@ -145,7 +146,7 @@ unzip -o muj-ai-byznys.zip -d ~/.claude/skills/</code></pre>
     <h2>Dobré vědět</h2>
     <ul class="plain">
       <li>Claude Code se před spuštěním skriptů skillu může ptát na povolení. Odklikni „Yes“. Na claude.ai se neptá.</li>
-      <li>Obrázky k nabídkám nakreslí skill v Claude Code zdarma. Fotky z generátoru obrázků jsou volitelné a potřebuješ na ně vlastní účet na OpenRouteru s kreditem. Skill ti řekne cenu předem.</li>
+      <li>Obrázky k nabídkám nakreslí skill v Claude Code zdarma. Fotky z generátoru obrázků jsou volitelné a potřebuješ na ně vlastní klíč k OpenRouteru s kreditem aspoň 20 USD. Na začátku ti skill ukáže 3 kroky, jak klíč získat, a otevře ti soubor <code>.env</code>. Klíč do něj vložíš hned za <code>OPENROUTER_API_KEY=</code> a soubor uložíš, žádný příkaz nepíšeš. Bez klíče dostaneš všechno kromě fotek. Cenu fotek ti skill řekne předem.</li>
       <li>GIFy potřebují <code>pip install pillow</code>. Bez něj je skill vynechá.</li>
     </ul>
   </div>

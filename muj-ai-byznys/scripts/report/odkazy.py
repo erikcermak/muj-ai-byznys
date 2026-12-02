@@ -1,5 +1,5 @@
-"""The ONE outbound link door (kontrakt.json `join`, `call`): the only 2 links code writes on the page. JOIN counts the
-click, then redirects to Skool; CALL books the owner's free call („Konzultace zdarma“). Both keep their referrer
+"""The ONE outbound link door (kontrakt.json `join`, `call`): the only 2 links code writes on the page. JOIN is the Skool About page
+of the community; CALL books the owner's free call („Konzultace zdarma“). Both keep their referrer
 (REL). Loads no other module.
 
 door(href): "join" for JOIN or the hosted rewrite the web host serves (SEC-7), "call" for CALL, None for any other link.

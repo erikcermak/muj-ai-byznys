@@ -91,7 +91,7 @@ def _pdf(doc, title, name, parts, marks, off):
         links = []
         ops = draw(doc, lay, placed, links, marks, off)
         ops.append(rect(ML, H - MB + 20, W - ML - MR, 0.6, LINE))
-        for txt, x, right in (("%s · aitvurci.cz/komunita" % name, ML, False), ("strana %d z %d" % (n, len(flat)), W - MR, True)):
+        for txt, x, right in (("%s · skool.com/aitvurci" % name, ML, False), ("strana %d z %d" % (n, len(flat)), W - MR, True)):
             w = doc.width("R", txt, 9.5)
             ops.append("BT /FR 9.5 Tf %.3f %.3f %.3f rg %.2f %.2f Td %s Tj ET"
                        % (*MUTE, x - w if right else x, MB - 36, doc.hexed("R", txt)))

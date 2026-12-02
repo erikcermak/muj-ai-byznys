@@ -60,7 +60,8 @@ Celý plán zabere zhruba hodinu, protože skill během práce hledá na webu sk
 ## Dobré vědět
 
 - Claude Code se před spuštěním skriptů skillu může ptát na povolení. Odklikni „Yes“. Na claude.ai se neptá.
-- Obrázky k nabídkám nakreslí skill v Claude Code zdarma. Fotky z generátoru obrázků jsou volitelné a potřebuješ na ně vlastní účet na OpenRouteru s kreditem. Skill ti řekne cenu předem.
+- Obrázky k nabídkám nakreslí skill v Claude Code zdarma. Fotky z generátoru obrázků jsou volitelné a potřebuješ na ně vlastní klíč k OpenRouteru s kreditem aspoň 20 USD. Na začátku ti skill ukáže 3 kroky, jak klíč získat, a otevře ti soubor `.env`. Klíč do něj vložíš hned za `OPENROUTER_API_KEY=` a soubor uložíš, žádný příkaz nepíšeš. Bez klíče dostaneš všechno kromě fotek. Cenu fotek ti skill řekne předem.
+- Soubor s klíčem je `.config/muj-ai-byznys/.env` ve tvé domovské složce, takže zůstane i po instalaci nové verze.
 - GIFy potřebují `pip install pillow`. Bez něj je skill vynechá.
 
 ## Komunita

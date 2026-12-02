@@ -5,6 +5,8 @@
   python3 obrazky.py muj-ai-byznys-obrazky                         SVG všech nabídek a/, b/, c/ najednou
   python3 obrazky.py --kresli gpt brief.json [--dry-run] [--only SLUG] [--max-usd 6] [--out SLOŽKA] [--model M]
   python3 obrazky.py --save-key | --forget-key                     klíč ze vstupu (práva 600) / smaže uložený klíč
+  python3 obrazky.py --klic [--otevri]                             založí .env na klíč, poprvé (s --otevri vždy) ho otevře
+  python3 obrazky.py --ma-klic                                     „ano“, „ne: proč“ nebo „claude.ai“; klíč nikdy nevypíše
   python3 obrazky.py --kresli gpt brief.json --gifs-only           jen GIFy z hotových obrázků, zdarma
 
 Volba, kterou má jen placená cesta (--dry-run, --gifs-only, --model, --max-usd, --quality, klíč), bez --kresli vybere gpt.
@@ -16,7 +18,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-PAID = ("--dry-run", "--gifs-only", "--save-key", "--forget-key", "--model", "--max-usd", "--quality", "-h", "--help")
+PAID = ("--dry-run", "--gifs-only", "--save-key", "--forget-key", "--ma-klic", "--klic", "--otevri", "--model", "--max-usd", "--quality", "-h", "--help")
 
 
 def kresli(argv):
@@ -37,7 +39,7 @@ if __name__ == "__main__" and kresli(sys.argv[1:]) == "svg":  # before the paid 
     sys.exit(_svg(sys.argv[1:]))
 
 from obrazky_openrouter import DEFAULT_MODEL, Stop, _usd, build_request, check_model  # noqa: E402
-from obrazky_klic import KEY_FILE, forget_key, key_remaining, load_key, save_key  # noqa: E402
+from obrazky_klic import KEY_FILE, forget_key, has_key, key_remaining, load_key, prepare_env, save_key, where  # noqa: E402
 from obrazky_beh import draw, estimate, shot_usd  # noqa: E402
 from obrazky_brief import load  # noqa: E402
 from obrazky_nabidka import LOOKS, ROLES, STYLES  # noqa: E402,F401 (tests and callers read them here)
@@ -107,8 +109,10 @@ def run(a):
     key, from_env = load_key()
     left = key_remaining(key)
     if from_env:
-        say("Používám klíč z proměnné OPENROUTER_API_KEY, protože uložený klíč nemáš. Limit klíče: %s."
+        say("Používám klíč z proměnné OPENROUTER_API_KEY, protože v souboru .env klíč nemáš. Limit klíče: %s."
             % (_usd(left) if left is not None else "žádný, nastav ho na https://openrouter.ai/settings/keys"))
+    elif left is None:
+        say("Klíč nemá limit. Nastav ho na https://openrouter.ai/settings/keys, ať nikdy neutratíš víc, než chceš.")
     if left is not None and left < need:
         raise Stop("Na klíči zbývá %s, běh může stát až %s. Zvyš limit klíče na "
                    "https://openrouter.ai/settings/keys, nebo vyber ukázky přes --only." % (_usd(left), _usd(need)))
@@ -156,14 +160,22 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="jen vypíše prompty a odhad, nic nevolá")
     ap.add_argument("--save-key", action="store_true", help="uloží klíč ze vstupu")
     ap.add_argument("--forget-key", action="store_true", help="smaže uložený klíč")
+    ap.add_argument("--ma-klic", action="store_true", help="ano / ne: proč; klíč nevypíše")
+    ap.add_argument("--klic", action="store_true", help="založí .env na klíč a poprvé ho otevře v editoru")
+    ap.add_argument("--otevri", action="store_true", help="s --klic otevře .env v editoru i znovu")
     a = ap.parse_args(argv)
     try:
-        if a.save_key:
+        if a.ma_klic or a.klic:
+            if where() == "claude.ai":
+                say("claude.ai")
+                return
+            opened = prepare_env(force_open=a.otevri, open_new=a.klic)
+            ok, why = has_key()
+            say("ano" if ok else "ne: " + why + (" (soubor je otevřený v editoru)" if opened else ""))
+        elif a.save_key:
             save_key(say)
         elif a.forget_key:
-            had = KEY_FILE.is_file()
-            forget_key()
-            say("Uložený klíč je smazaný." if had else "Žádný uložený klíč nebyl.")
+            say("Uložený klíč je smazaný." if forget_key() else "Žádný uložený klíč nebyl.")
         elif a.brief:
             run(a)
         else:

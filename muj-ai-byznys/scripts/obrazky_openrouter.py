@@ -81,8 +81,8 @@ def explain(status, body, model=None):
         return ("Obrázek se nepodařilo uložit (%s). Zkus to znovu." % body if isinstance(body, str)
                 else "Odpověď neobsahovala obrázek. Zkus to znovu.")
     if status == 401:
-        return ("Klíč nefunguje (401). Vytvoř nový na https://openrouter.ai/keys, "
-                "pak spusť obrazky.py s --forget-key a potom s --save-key.")
+        return ("Klíč nefunguje (401). Vytvoř nový na https://openrouter.ai/keys "
+                "a vlož ho do souboru ~/.config/muj-ai-byznys/.env místo starého.")
     if status == 402:
         return ("Na OpenRouteru nemáš kredit (402). Dobij ho na "
                 "https://openrouter.ai/settings/credits a spusť to znovu.")

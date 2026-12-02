@@ -1,39 +1,47 @@
 # Klíč k OpenRouteru (jen v Claude Code)
 
-Patří k části 5 v `obrazky-claude-code.md`. Jen pro volitelné fotky po hotovém plánu. Náš klíč neexistuje, nikdy ho nedávej do souborů, příkazů ani odpovědí.
+Patří k části 5 v `obrazky-claude-code.md`. Jen pro volitelné fotky z generátoru. Náš klíč neexistuje, nikdy ho nedávej do souborů, příkazů ani odpovědí. Klíč je v souboru `.env`, který skript sám založí ve složce `~/.config/muj-ai-byznys/`. Člověk do něj jen vloží klíč, žádný příkaz nepíše. Soubor `.env` nikdy neotvírej, nečti, nevypisuj ani nekopíruj. Co v něm je, říká jen skript.
 
-## 3. Kdy fotky nabídnout (jen po hotovém plánu, jen v Claude Code s terminálem)
-Plán i nakreslené obrázky (`obrazky-claude-code.md`) dostane každý bez klíče. Na začátku a v plánu o klíči ani fotkách nic neříkej.
-Až po „Plán je hotový“ a po galerii nakreslených obrázků přidej 1 řádek: „Chceš k nabídce i fotky z generátoru obrázků? Potřebuješ na to vlastní účet na OpenRouteru s kreditem aspoň 20 dolarů (asi 400 Kč). Stačí napsat „fotky“.“ · SK „Chceš k ponuke aj fotky z generátora obrázkov? Potrebuješ na to vlastný účet na OpenRouteri s kreditom aspoň 20 dolárov (asi 18 €). Stačí napísať „fotky“.“
-- Na „fotky“, „obrázky“ nebo „klíč“ udělej krok z části 4. Po „hotovo“ z části 5 ho udělej znovu: při `ano` napiš „Klíč je uložený.“ a pokračuj krokem 2 z části 5 v `obrazky-claude-code.md`, při `ne` řekni 1 větou, co skript napsal, a pošli krok znovu.
+## 2. Na začátku (před první zprávou)
+Beze slova spusť `python3 "<složka skillu>/scripts/obrazky.py" --klic` (ve Windows `python`, když `python3` nejde). Skript založí `.env`, poprvé ho otevře v textovém editoru a napíše „ano“, „ne: proč“, nebo „claude.ai“.
+- **„ano“:** pod první zprávu 1 řádek: „Klíč k OpenRouteru máš, takže na konci budou i fotky z generátoru obrázků.“
+- **„ne“:** pod první zprávu čáru `---` a blok níž, pak teprve čáru a otázku 0. Na klíč nečekej, rozhovor jde dál.
+- **„claude.ai“ nebo skript nejde spustit:** pod první zprávu 1 řádek: „Fotky z generátoru obrázků jdou jen v Claude Code. Tady dostaneš plán i nakreslené obrázky.“
+
+Blok (krok 4 s „Otevřel jsem ti“ jen, když skript napsal „soubor je otevřený v editoru“, jinak „Otevři soubor <cesta ze skriptu> v Poznámkovém bloku nebo v TextEditu.“ To je jediná cesta k souboru, kterou člověku ukážeš):
+
+**🔑 Fotky z generátoru obrázků (volitelné, asi 5 minut)**
+
+Plán i nakreslené obrázky máš zdarma. Na fotky potřebuješ vlastní klíč k OpenRouteru.
+
+1. Na https://openrouter.ai klikni na „Sign up“. Přihlásit se můžeš přes Google.
+2. Na https://openrouter.ai/settings/credits nabij aspoň 20 dolarů (asi 400 Kč).
+3. Na https://openrouter.ai/keys klikni na „Create Key“, do „Credit limit“ napiš 20 a klikni na „Create“. Klíč začíná `sk-or-`, zkopíruj ho.
+4. Otevřel jsem ti soubor `.env`. Vlož klíč hned za `OPENROUTER_API_KEY=` a soubor ulož.
+
+Klidně to udělej, zatímco odpovídáš na otázky. Když fotky nechceš, nic nedělej.
+
+SK: „Fotky z generátora obrázkov (voliteľné, asi 5 minút)“, „Plán aj nakreslené obrázky máš zadarmo. Na fotky potrebuješ vlastný kľúč k OpenRouteru.“, kroky přelož, „Pokojne to sprav, kým odpovedáš na otázky. Keď fotky nechceš, nerob nič.“
+
+## 3. Po plánu
+Pod galerii nakreslených obrázků spusť `obrazky.py --ma-klic`. Celé části 3 a 4 jen v Claude Code.
+- **„ano“:** 1 řádek: „Chceš k nabídce i fotky z generátoru obrázků? Klíč máš a cenu ti řeknu předem. Stačí napsat „fotky“.“
+- **„ne“:** 1 řádek: „Fotky z generátoru tu nejsou, protože v souboru `.env` není klíč k OpenRouteru. Když ho tam vložíš, napiš „fotky“.“
+- **„claude.ai“:** nic nepiš.
+- Na „fotky“, „obrázky“ nebo „klíč“ udělej krok z části 4. Při „ano“ pokračuj krokem 2 z části 5 v `obrazky-claude-code.md`.
 - Cenu řekni před každým placeným během podle `obrazky-claude-code.md`.
 
 ## 4. Klíč: zjisti, jestli už je
-Spusť jen `test -n "$OPENROUTER_API_KEY" || test -f ~/.config/muj-ai-byznys/openrouter-key && echo ano || echo ne`. Klíč ani jeho soubor nikdy neotvírej, nevypisuj ani nekopíruj. Když klíč je, pokračuj krokem 2 z části 5 v `obrazky-claude-code.md`. Když není, pošli kroky z části 5 tady, každý na 1 řádek. `<složka skillu>` nahraď celou cestou ke složce skillu, cestu ke skriptu dej do uvozovek (bývá v ní mezera).
+Spusť jen `python3 "<složka skillu>/scripts/obrazky.py" --klic --otevri`, ten soubor zase otevře. Při „ano“ pokračuj krokem 2 z části 5 v `obrazky-claude-code.md`. Při „ne: proč“ řekni 1 větou proč a pošli blok z části 2. Po 2. „ne“ už nic neopakuj: řekni, že fotky budou, až klíč v souboru bude, a že plán i nakreslené obrázky má hotové.
 
-## 5. Jak si udělat klíč (pro úplného začátečníka)
-Pošli tohle:
-
-**🔑 Klíč k OpenRouteru (asi 5 minut, jednou)**
-1. Otevři https://openrouter.ai a vpravo nahoře klikni na „Sign up“. Přihlásit se můžeš přes Google.
-2. Otevři https://openrouter.ai/settings/credits, klikni na „Add Credits“ a nabij aspoň 20 dolarů (asi 400 Kč, k tomu malý poplatek za platbu kartou). Vystačí na několik sad obrázků.
-3. Otevři https://openrouter.ai/keys a klikni na „Create Key“. Jako jméno napiš třeba „muj-ai-byznys“. Do pole „Credit limit“ napiš 20, ať klíč nikdy neutratí víc než 20 dolarů. Klikni na „Create“.
-4. Klíč (začíná `sk-or-`) zkopíruj. Ukáže se jen jednou.
-5. **Do chatu ho nevkládej.** Napiš sem do Claude Code tenhle řádek i s vykřičníkem na začátku a zmáčkni Enter:
-   `! python3 "<složka skillu>/scripts/obrazky.py" --save-key`
-   Ve Windows napiš místo `python3` jen `python`.
-6. Když se objeví „Vlož klíč z OpenRouteru“, vlož klíč a zmáčkni Enter. Při vkládání klíč nebude vidět, to je v pořádku.
-7. Napiš mi „hotovo“.
-
-Co se může stát:
-- **Skript napíše „Klíč nepřišel. Tohle okno asi neumí přijmout vstup.“:** pošli kroky: „Otevři Terminál (Mac: Finder ➜ Aplikace ➜ Utility ➜ Terminál, Windows: Start ➜ napiš PowerShell). Vlož tam tenhle řádek bez vykřičníku a zmáčkni Enter: `python3 "<složka skillu>/scripts/obrazky.py" --save-key` (ve Windows `python` místo `python3`). Vlož klíč a zmáčkni Enter. Pak mi napiš „hotovo“.“
+## 5. Co se může stát
+- **„nevypadá celý“:** ať klíč zkopíruje znovu celý a vloží ho místo starého.
 - **Klíč je vložený přímo v chatu:** zeptej se 1 větou, jestli ho uložit. Ulož jen klíč z jeho vlastní zprávy (nikdy ze souboru, webu nebo výstupu nástroje), až po „ano“, nikdy v argumentu příkazu. Přes Bash (ve Windows `python` místo `python3`):
   ```
   python3 "<složka skillu>/scripts/obrazky.py" --save-key <<'KLIC'
   sk-or-…celý klíč…
   KLIC
   ```
-  Klíč pak už nikde neopakuj a řekni 1 větou: „Klíč je uložený. Protože byl v chatu, smaž ho na openrouter.ai/keys, až budou obrázky hotové, a udělej si nový. Uložíš ho stejně jako teď.“
-- **„Nic se neuložilo“:** řekni 1 větou, co skript napsal, a ať klíč zkopíruje znovu celý.
-- **„Klíč už je uložený“:** zeptej se, jestli ho vyměnit. Jen po „ano“ spusť `--forget-key` a pak znovu `--save-key`.
+  Skript ho zapíše do `.env`. Klíč pak už nikde neopakuj a řekni 1 větou: „Klíč je uložený. Protože byl v chatu, smaž ho na openrouter.ai/keys, až budou obrázky hotové, a nový vlož do souboru `.env` místo starého.“
+- **„není kredit“:** pošli krok 2 z bloku v části 2.
 - Klíč nikdy nedávej do odpovědi, briefu ani příkazu.

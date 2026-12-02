@@ -10,7 +10,7 @@
     "title": "Čím budeš vydělávat s AI | Můj AI byznys",
     "meta": {"viewport": "width=device-width, initial-scale=1", "color-scheme": "light", "robots": "noindex, nofollow", "referrer": "no-referrer"}
   },
-  "join": "https://aitvurci.cz/komunita?z=skill",
+  "join": "https://www.skool.com/aitvurci",
   "call": "https://cal.com/hypedigitaly-pavelcermak/ai-tvurci-uvodni-hovor-zdarma",
   "call_note": "The owner's free call „Konzultace zdarma“ (rulings 11 + 18, 2026-12-02); this is the only place of the URL. JOIN and CALL are the only 2 links code writes (odkazy.py); both sit only on a .pill, the top bar and the band.",
   "join_hosted": "The web host rewrites every JOIN href to https://aitvurci.cz/komunita?z=report&r=<public id> when it serves the page; the skill never writes an id. The rewritten href must fullmatch join_hosted_pattern and, like JOIN, sits only on a .pill (SEC-7).",

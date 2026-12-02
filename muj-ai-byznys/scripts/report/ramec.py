@@ -66,9 +66,9 @@ def pill(cls, href, label):
 
 
 def adresa(url):
-    """A door link as print text, „aitvurci.cz/komunita“: no scheme, no query (odkazy.py stays the one source)."""
+    """A door link as print text, „skool.com/aitvurci“: no scheme, no query (odkazy.py stays the one source)."""
     u = urlsplit(url)
-    return esc(u.netloc + u.path.rstrip("/"))
+    return esc(u.netloc.removeprefix("www.") + u.path.rstrip("/"))
 
 
 def band(sid, title, cta, adresy=False):

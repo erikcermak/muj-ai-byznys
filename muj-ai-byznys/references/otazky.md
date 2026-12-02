@@ -2,7 +2,7 @@
 
 ## Kolik otázek
 Polož otázky 0 až 12 v tomto pořadí, 1 za zprávu, a vynech zodpovězené, i mimochodem nebo ve vloženém textu. Otázka 0 je vždy první, když na ni odpověď nepadla. Po dokumentu s „pokračuj“ se neptej vůbec, ani na otázku 0. Fakt, který člověk nenapsal (město, peníze, AI nástroj, známý s firmou), nedomýšlej, zeptej se na něj; výchozí hodnotu z „Nevím“ ber v chatu jen po „nevím“ nebo „vyber za mě“, protože vymyšlený fakt pokazí celý plán.
-Neúplnou odpověď vezmi, jak je, a pokračuj další otázkou: doptávání začátečníka unaví. Před otázkami na webu nehledej, jen vlastní web z otázky 0 (`znacka-z-webu.md`).
+Odpověď, které chybí údaj, doptej nejvýš 1× podle `rozhovor.md`, Doptání. Před otázkami na webu nehledej, jen vlastní web z otázky 0 (`znacka-z-webu.md`).
 
 ## Tvar zprávy s otázkou
 Pod nadpisem otázky je řádek česky a řádek SK slovensky: věty proč · **otázka** · výchozí možnosti. Zpráva je bez nadpisu i čísla. Mezi řádky je prázdný řádek, ať se v tom oko vyzná za 2 vteřiny. Emoji jen `❓` u otázky:
