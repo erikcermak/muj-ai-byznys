@@ -68,7 +68,7 @@ html:not(.js) :is(.tgl,.arr){display:none}
 .track>*{flex:none;scroll-snap-align:start}
 .track.go{scroll-snap-type:none;cursor:grabbing;user-select:none}
 .arr{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
-.arr button{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--go);color:#fff;transition:background-color .25s,transform .25s var(--e)}
+.arr button{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--go);color:#fff;transition:background-color .25s,transform .25s var(--e)}
 .arr button:hover{background:var(--go2)}
 .arr svg{width:24px;height:24px}
 .pbar{position:relative;width:200px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
@@ -85,7 +85,7 @@ html:not(.zoom-on) .zoom{cursor:default}
 
 @media(max-width:760px){
 .nav{height:65px;padding:8px 14px;gap:10px}
-.nb{font-size:14.5px;gap:8px}
+.nb{font-size:clamp(12.5px,3.9vw,14.5px);gap:8px;min-width:0;white-space:normal;text-wrap:balance;line-height:1.15}  /* 2 lines only below 320 px */
 .nb .si{width:24px;height:24px}
 html{scroll-padding-top:76px}
 body{font-size:17px}

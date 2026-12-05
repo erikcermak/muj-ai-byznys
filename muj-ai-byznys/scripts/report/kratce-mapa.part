@@ -7,18 +7,29 @@ document.documentElement.classList.add('js');
   const copy = (c, cls) => { const p = photo(c); if (!p) return null; const i = new Image(); i.src = p.currentSrc || p.src; i.alt = ''; i.className = cls; return i; };
   pins.forEach(p => { const i = copy(card(p), 'pi'); if (i) p.querySelector('.px').before(i); });
 
-  // From the whole name down to the short one without a picture: the first step where no word is cut wins.
-  const over = e => e && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1);
-  const fit = () => pins.forEach(p => {
-    const name = p.querySelector('.pt-n'), pays = [...p.querySelectorAll('.pl')];
-    for (const step of ['', 'n2', 'n1', 'n1 xs', 'n2 nt', 'n1 nt', 'n1 nt xs']) {
-      p.classList.remove('n1', 'n2', 'nt', 'xs');
-      if (step) p.classList.add(...step.split(' '));
-      if (!over(name) && !over(p.querySelector('.px')) && !pays.some(e => e.scrollWidth > e.clientWidth + 1)) break;
-    }
-  });
+  // The first step from the whole name down whose pin keeps to the budget (.ph) and its width wins; else its row grows.
+  const map = document.querySelector('.map'), budget = map && map.appendChild(Object.assign(document.createElement('i'), { className: 'ph' }));
+  const over = e => e.scrollWidth > e.clientWidth + 1;
+  const fit = () => {
+    if (!map) return;
+    map.classList.add('mx');  // pins at their own height while measured
+    const most = budget.offsetHeight + 1;
+    pins.forEach(p => {
+      const name = p.querySelector('.pt-n'), pays = [...p.querySelectorAll('.pl')];
+      for (const step of ['', 'n2', 'n1', 'n1 xs', 'n2 nt', 'n1 nt', 'n1 nt xs']) {
+        p.classList.remove('n1', 'n2', 'nt', 'xs');
+        if (step) p.classList.add(...step.split(' '));
+        if (p.offsetHeight <= most && !over(name) && !pays.some(over)) break;
+      }
+      // a price still wider than its pin lets go of its words („od“, „až“, „Kč“), never of a number („39 900“)
+      pays.filter(over).forEach(l => l.childNodes.forEach(t => { if (t.nodeType === 3) t.data = t.data.replace(/(?<![\d+])\u00a0|\u00a0(?!\d)/g, ' '); }));
+    });
+    map.classList.remove('mx');
+  };
   fit();
-  addEventListener('resize', fit);
+  // a phone's address bar fires resize while scrolling: refit only when the width or the budget really changed
+  let seen = '';
+  addEventListener('resize', () => requestAnimationFrame(() => { const k = innerWidth + ' ' + (budget && budget.offsetHeight); if (k !== seen) { seen = k; fit(); } }));
   if (document.fonts) document.fonts.ready.then(fit);
 
   if (tip) {
@@ -85,6 +96,7 @@ document.documentElement.classList.add('js');
     tip.addEventListener('click', e => { if (!e.target.closest('a') && !touch.matches) $('.tgo').click(); });
     document.addEventListener('click', e => { if (at && (e.target.closest('.tgo') || !tip.contains(e.target))) shut(true); });
     document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !at) return; const p = at, back = tip.contains(document.activeElement); shut(true); if (back) p.focus({ preventScroll: true }); });
-    addEventListener('resize', () => { if (at) shut(true); });
+    let wide = innerWidth;
+    addEventListener('resize', () => { if (at && innerWidth !== wide) shut(true); wide = innerWidth; });
   }
 }

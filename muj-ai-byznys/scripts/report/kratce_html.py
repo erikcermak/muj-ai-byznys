@@ -19,6 +19,7 @@ SPOJ = re.compile(r"(?<![\w-])[^\W\d_]+(?:-[^\W_]+)+(?![\w-])")
 ROZSAH = re.compile(r"(\d)\saž\s(?=\d)")  # „3 až 6 měsíců“ is 1 amount
 PENIZE = re.compile(r"(\d)\u00a0až\u00a0(?=\d[\d\u00a0]*\u00a0?(?:Kč|€|\$))")  # a money range may break after „až“
 PLUS = re.compile(r"(?<!\S)\+ (?=\S)")  # „+ 190 Kč měsíčně“: the „+“ never ends a line on its own
+OD = re.compile(r"(?<!\S)([Oo]d|[Dd]o) (?=\d[\d\u00a0]*\u00a0?(?:Kč|€|\$))")  # „od 7 499 Kč“ stays 1 amount
 
 
 def titulek(jazyk):
@@ -33,11 +34,11 @@ def assets():
 
 def sazba(body):
     """Line breaks of the whole page: html.typeset, a word with a hyphen („E-kniha“) stays on 1 line and a „+“ sticks
-    to the amount after it."""
+    to the amount after it, so does „od“ / „do“."""
     out, last = [], 0
     body = PENIZE.sub("\\1\u00a0až ", ROZSAH.sub("\\1\u00a0až\u00a0", typeset(body)))
     for m in re.finditer(r">([^<]+)<", body):
-        text = SPOJ.sub(lambda w: '<span class="nw">%s</span>' % w[0] if len(w[0]) <= 20 else w[0], PLUS.sub("+\u00a0", m[1]))
+        text = SPOJ.sub(lambda w: '<span class="nw">%s</span>' % w[0] if len(w[0]) <= 20 else w[0], PLUS.sub("+\u00a0", OD.sub("\\1\u00a0", m[1])))
         out += [body[last:m.start(1)], text]
         last = m.end(1)
     return "".join(out) + body[last:]
