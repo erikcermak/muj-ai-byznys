@@ -5,10 +5,16 @@
 - Ke každé ceně odsud napiš odkaz z jejího řádku a „viděno“ s datem ceníků, u ceny ze „Seznam z kurzu“ „podle kurzu AI Tvůrci“ s jeho datem. Název seznamu ani souboru nepiš, člověk ho neotevře. Ceny stárnou a člověk musí vědět, z kdy jsou.
 - Služba, která tu není, odsud cenu nedostane. Řádek jiné služby ani průměr z více řádků nepoužij.
 - Cenu „v akci“ napiš i s běžnou cenou v závorce, protože akce může skončit.
-- Řádky HypeDigitaly jsou cena chatbota. U AI agenta a hlasového asistenta to dodej a svou cenu z ní nepočítej.
+
+## Nastavení a měsíc
+Platí pro každou tvou cenu, i když prodejce v tabulce níž dělí jinak. Nastavení je za práci 1×, měsíční cena za práci, která se opakuje, proto nejsou nikdy skoro stejné. Tvar vyber podle práce:
+- **Věc, kterou postavíš a pak každý měsíc spravuješ** (chatbot, automatizace, web, aplikace): nastavení aspoň 3× měsíční cena. Main & Machine 12 000 $ a 1 500 $ měsíčně, Virtual Receptionist běžně 699 € a 199 € měsíčně.
+- **Práce každý měsíc** (reklamy, příspěvky, e-maily): jen měsíčně, nebo nastavení nejvýš ½ měsíční ceny. Marketing Deck 700 $ měsíčně.
+- **Jen údržba věci, kterou kupec už má:** jen měsíčně. WebFX od 125 $ měsíčně za recenze.
+- **Věc, kterou předáš hotovou, nebo 1 zakázka:** jen jednorázově, nebo za kus. ColorWhistle běžně 3 000 $ za web, BoxBrownie 2 € za fotku.
 
 ## Kurzy
-Použij je, když se aktuální kurz nepodaří otevřít. Jsou jen pro tvůj výpočet, člověk vidí jen zaokrouhlené „asi“ podle `vyzkum.md`, Měny.
+Použij je, když se aktuální kurz nepodaří otevřít. Jsou jen pro tvůj výpočet, člověk vidí jen zaokrouhlené „asi“.
 
 | Měna klienta | Kurz | Banka a datum | Odkaz |
 |---|---|---|---|
@@ -40,9 +46,6 @@ Jsou to veřejné ceníky prodejců, tedy za kolik to nabízejí. Každá strán
 | 1 AI agent na kancelářskou práci | od 4 900 € jednorázově, XH Group | https://xh.de/en/ai-automation |
 | Několik propojených agentů | 14 900 až 29 900 € jednorázově, XH Group | https://xh.de/en/ai-automation |
 | Hlasový asistent na telefon | 199 € měsíčně s 600 minutami a nastavení v akci zdarma (běžně 699 €), Virtual Receptionist | https://virtuellerezeptionist.de/preise |
-| Chatbot na web pro obec do 10 000 obyvatel (Česko) | vývoj od 10 000 Kč a 3 500 Kč měsíčně bez DPH, HypeDigitaly | https://hypedigitaly.ai/chatbot |
-| Chatbot na web pro kraj nebo větší město (Česko) | vývoj od 150 000 Kč a 5 000 Kč měsíčně bez DPH, HypeDigitaly | https://hypedigitaly.ai/chatbot |
-| AI chatboti na webech 5 krajů a měst (Česko), případová studie HypeDigitaly | investice: Kraj Vysočina 210 000 Kč (od ledna 2025), Královéhradecký kraj 210 000 Kč (od května 2025), Ústecký kraj 200 000 Kč (od září 2024), Litoměřice 160 000 Kč a Teplice 125 000 Kč (obě od ledna 2025) | https://hypedigitaly.ai/blog/pripadova-studie-5-kraju-cr |
 | Rychlé odpovědi na poptávky | od 1 999 $ měsíčně, Growigami | https://growigami.com/services/speed-to-lead |
 | Oslovování firem e-mailem a přes LinkedIn | kolem 3 000 £ měsíčně, Sopro | https://sopro.io/pricing/ |
 | Domluvené schůzky s firmami | od 750 $ za schůzku v balíčku 10 schůzek a nastavení 1 500 $, Belkins | https://belkins.io/pay-per-appointment |
@@ -56,7 +59,6 @@ Jsou to veřejné ceníky prodejců, tedy za kolik to nabízejí. Každá strán
 | Pověst a recenze na internetu | od 125 $ měsíčně za 1 provozovnu, WebFX | https://www.webfx.com/digital-marketing/pricing/reputation-management/ |
 | Správa webu ve WordPressu | 99 $ měsíčně a nastavení 199 $, větší balíčky 349 a 700 $ měsíčně, StateWP | https://clutch.co/go-to-review/statewp/450352 |
 | Úprava fotek nemovitostí | 2 € za fotku, BoxBrownie | https://www.boxbrownie.com/pricing |
-| Reklamní video s AI (Česko) | 2 690 Kč za 1 video, 1 890 Kč za kus při 10 videích, Videntix | https://videntix.cz/cenik |
 | AI dabing videa | od 3 $ za minutu, s úplnou kontrolou člověkem od 35 $, 3Play Media | https://www.3playmedia.com/platform/dubbing/ |
 | Školení AI ve firmě | od 1 795 £ bez DPH za den pro nejvýš 10 lidí, AI Awareness | https://www.aiawareness.ai/purchase/ai-awareness-training-for-innovation-and-digital-transformation-one-day-on-site-course/ |
 | Školení obchodníků | 2 995 £ bez DPH za den, JDR Business Coaches | https://www.jdrgroup.co.uk/sales-training-workshop |

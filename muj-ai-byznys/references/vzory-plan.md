@@ -15,8 +15,8 @@ Vždy 1 UX/UI ukázka 🏆 produktu v akci pro zákazníka (`ukazky.md`, části
 3. 3 až 5 kroků na tento týden, číslované, z řádku „Týden 1“, krok 1 je první krok plánu slovo od slova. Každý tučně, co uděláš, a vnořeně **Proč teď:** 1 věta podle `hormozi-money-leads.md`, bod 6: peníze a důkaz dřív než vzhled, víc oslovení dřív než lepší nástroj, nabídka a ukázka dřív než web a logo. Den, čas a „Hotovo, když“ nese „Prvních 30 dní“.
 4. Poslední řádek: „**Další krok:** v příštím kurzu v komunitě AI Tvůrci se naučíš s Claude Code udělat to, co nabízíš (…).“ · SK „**Ďalší krok:** v nasledujúcom kurze v komunite AI Tvůrci sa naučíš s Claude Code urobiť to, čo ponúkaš (…).“ Do závorky hotovou věc hlavního způsobu, třeba web, automatizaci nebo chatbota. Kdo ji už dělá (technika 4 a 5), dostane místo „s Claude Code udělat to, co nabízíš (…)“ slova „najít a oslovit první klienty“ (SK „nájsť a osloviť prvých klientov“), protože se nemá učit, co umí.
 
-## Název a ukázka (jen na „ano“ po hotovém plánu)
-Poslední závěrečná věta (`zpravy.md`) nabízí tohle. Jen na „ano“ nebo „áno“ pošli 1 zprávu, jinak nic.
+## Název a ukázka (po hotovém plánu, bez otázky)
+1 zpráva v Úplném režimu, hned po kroku `prehled` (`konec-planu.md`).
 `### 🎨 Název a ukázka` · SK `### 🎨 Názov a ukážka`
 - **Název firmy:** když ho člověk má (otázka 0), ber ho doslova a nový nevymýšlej. Jinak 3 návrhy, u každého 1 věta proč. Doporučený první a pod ním podnadpis: 1 věta, komu co přinese. Každý vyhledej na webu a v ARES (v SR v ORSR), obsazený v jeho oboru a zemi vyřaď.
 - **Název služby nebo produktu:** z názvu 🏆 nabídky.

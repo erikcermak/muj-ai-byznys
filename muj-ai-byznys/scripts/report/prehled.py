@@ -10,14 +10,16 @@ The tiles and the block under them (chart, community bridge, AI cards: vydelek.p
 dict (dlazdice.py); a plan without its input block keeps its written „… na 1 pohled“ rows with 1 warning. Card
 summaries read as sentences (souhrn.py).
 „Moje nabídky“: per letter the latest version in chain order (verze.py). The sections live in sekce.py, the offers in
-nabidky.py; this door only binds them.
+nabidky.py and cenik.py; this door only binds them.
 """
+import copy
 import re
 from html import unescape
 
-from . import prosa, souhrn, vydelek
+from . import pole, prosa, souhrn, vydelek
 from .html import RATING, blocks, inl, unrated
 from .markdown import Plan, sentences
+from .cenik import Cenik, cena_sloupce, popis
 from .nabidky import Nabidky, offers_of
 from .dlazdice import STARA_RADA, _blok, _paid, _penize, money, stara, v_mesici  # noqa: F401  _penize: tests inject the calculator here
 from .obsah import STUB_KEY, STUB_NOTE, Krok
@@ -41,7 +43,7 @@ CARDS = (("ai-a-prace", "AI a tvoje práce", "ai"), ("zpusoby", "Způsoby výdě
          ("komunita", "Komunita", "band"))
 
 
-class _Page(Sekce, Nabidky):
+class _Page(Sekce, Nabidky, Cenik):
     def __init__(self, text, obrazky, pictures):
         self.text = text
         self.p = Plan(text)
@@ -102,8 +104,14 @@ class _Page(Sekce, Nabidky):
             if s["id"] == "cisla" and self.d and self.m["veta"] and s.get("key") != STUB_KEY:
                 s["key"] = self.m["veta"]
         top, w = vydelek.bloky(self.text, self.d, getattr(self, "z", None))
+        cenik, wc = self.cenik()
+        z = copy.deepcopy(getattr(self, "z", None))  # G6: the short page keeps the ways when their card shows plain text
+        _unscored({"label": "zpusoby", "z": z})
         return {"hero": hero, "tiles": tiles, "penize": top, "sections": sections, "letters": [o["letter"] for o in self.offers],
-                "rec": self.rec, "warnings": warnings + w, "fallbacks": fallbacks}
+                "rec": self.rec, "cenik": [_unscored_offer(c) for c in cenik], "mista": pole.mista(self.text), "kroky": self.kroky(),
+                "zpusoby": z,
+                "warnings": warnings + w + wc,
+                "fallbacks": fallbacks}
 
     def tiles(self):
         """(4 tiles, warnings): Kolik · Kdy · Hodiny · Náklady from the 1 calculator dict (dlazdice.money)."""
@@ -126,18 +134,16 @@ class _Page(Sekce, Nabidky):
         out = []
         for o in sorted(self.offers, key=lambda o: o["letter"] != self.rec):
             L, card = o["letter"], {"letter": o["letter"], "rec": o["letter"] == self.rec, "name": o["name"]}
-            rest = OFFER_HEAD.match(o["part"].title).group(3)
-            card["obor"] = rest.removesuffix("„%s“" % o["name"]).removesuffix(o["name"]).rstrip(": ")
+            card["obor"] = self.obor(o)
             try:
                 card["slib"] = self.terms(o)["p20"].replace("**", "").strip("„“ ")
             except Chybi:
                 card["slib"] = ""
             try:
-                sh = self.sheet(L)
-                once, month = _paid(sh["price"]), _paid(sh["monthly"])
-                card["price"] = " + ".join(x for x in (once, month and "%s měsíčně" % month) if x)
+                card["cena"] = cena_sloupce(self.sheet(L))
             except Chybi:
-                card["price"] = ""
+                card["cena"] = None
+            card["price"] = popis(card["cena"])  # the full page speaks Czech
             out.append(card)
         return out
 
@@ -200,6 +206,12 @@ def _unscored(sec):
     walk(sec)
     found = list(dict.fromkeys(found))
     return ["karta „%s“: stránka neukáže skóre %s" % (sec["label"], ", ".join("„%s“" % f for f in found))] if found else []
+
+
+def _unscored_offer(c):
+    """1 „Nabídka a ceník“ offer without stars or scores (owner drop list), like every card."""
+    return {k: [unrated(x) for x in v] if isinstance(v, list) else unrated(v) if isinstance(v, str) and RATING.search(v) else v
+            for k, v in c.items()}
 
 
 def offers(text):

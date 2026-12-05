@@ -1,10 +1,9 @@
 """The save door behind stranka.py: fetch pages in parallel, save them, find sentences, write evidence rows.
 
-najdi(urls, vety, slozka) -> Vysledek; radky(v) -> printed lines; kod(v) -> exit. Never raises.
-Writes hold an OS lock on <slozka>/.zamek: each page is saved as it arrives, then 1 evidence pass in URL order
-(exact on every page, then shoda.veta).
-evidence.jsonl has no other writer; ids go on after the highest E-number. A page already in index.json is never
-fetched again, with or without sentences (old quotes stay valid). stranka/dukazy: imported per call.
+najdi(urls, vety, slozka, trh) -> Vysledek, never raises (`trh`: the buyer's 2-letter market, on each new row);
+radky(v) -> printed lines; kod(v) -> exit code. Writes hold an OS lock on <slozka>/.zamek: pages saved as they come,
+then 1 evidence pass in URL order (exact, then shoda.veta); evidence.jsonl has no other writer, ids go on after the
+highest E-number. A page in index.json is never fetched again (old quotes stay valid).
 """
 import datetime, json, os, queue, re, socket, tempfile, threading, time
 from collections import namedtuple
@@ -18,27 +17,31 @@ SLOZKA = "muj-ai-byznys-zdroje"
 NEPRELOZENO = "adresu nejde přeložit"
 CAS = "vypršel čas 10 s"
 SITOVE = (NEPRELOZENO, "spojení selhalo", CAS)
-SIT_TEST = "example.com"  # probed only to tell a mistyped host from no network at all
+SIT_TEST = "example.com"  # tells a mistyped host from no network
 MAX_SOUBEZNE, DOBEH_S = 8, 2.0
 ZAMEK, ZAMEK_CEKA_S = ".zamek", 10.0
 ZAMCENO = "složka zdrojů je zamčená jiným zápisem, zkus to znovu"
 DUKAZY = "evidence.jsonl"
-BEZ_SITE = "bez-site.txt"  # present: the last fetch found no network; V1 takes „Doplníš:“ (zdroj.py)
-Veta = namedtuple("Veta", "text id citace url podobne")  # id None: not found; url = the page after redirects
+BEZ_SITE = "bez-site.txt"  # the last fetch found no network; V1 takes „Doplníš:“ (zdroj.py)
+Veta = namedtuple("Veta", "text id citace url podobne")  # id None: not found; url: after redirects
 Vysledek = namedtuple("Vysledek", "urls stranky vety bez_site slozka chyba")  # chyba: the evidence write failed
 
 
-def najdi(urls, vety=(), slozka=SLOZKA):
-    """Save `urls`, look for each of `vety` on them (first URL wins); a hit is 1 evidence row (a repeat keeps its id)."""
+def najdi(urls, vety=(), slozka=SLOZKA, trh=None):
+    """Save `urls` and look for each of `vety` on them (first URL wins): 1 evidence row per hit, a repeat keeps its id."""
     import stranka
     urls, folder = list(urls), Path(slozka)
     vety = [shoda.cisty(v).strip() for v in vety]
     got = [_ulozena(folder, u) for u in urls]
+    bez = Vysledek(urls, got, [Veta(v, None, None, None, []) for v in vety], True, str(slozka), None)
+    if (folder / BEZ_SITE).exists() and not any(got) and not _sit_jde():
+        got[:] = [{"ok": False, "error": BEZ_SITE}] * len(urls)
+        return bez  # known outage (claude.ai): 1 probe, no fetch per URL
     _stahni_vse(stranka, folder, urls, got)
     pages = [dict(r, od=u) for u, r in zip(urls, got) if r.get("ok")]
     if urls and not pages and all(r.get("error", "").startswith(SITOVE) for r in got) and not _sit_jde():
         _sit(folder, False)
-        return Vysledek(urls, got, [Veta(v, None, None, None, []) for v in vety], True, str(slozka), None)
+        return bez
     if any(r.get("ok") and not r.get("driv") for r in got):
         _sit(folder, True)
     found, chyba = [None] * len(vety), None
@@ -46,7 +49,7 @@ def najdi(urls, vety=(), slozka=SLOZKA):
         hits = [_hledej(v, pages) for v in vety]  # before the lock: the near search may take seconds
         try:
             with _zamek(folder):
-                found = _zapis_dukazy(folder, hits)
+                found = _zapis_dukazy(folder, hits, trh)
         except TimeoutError:
             chyba = ZAMCENO
         except (OSError, ValueError) as e:
@@ -80,12 +83,12 @@ def radky(v):
 
 
 def kod(v):
-    """Exit code: 0 when every page was saved and every sentence found, else 1."""
+    """0 when every page was saved and every sentence found, else 1."""
     return 0 if all(r.get("ok") for r in v.stranky) and all(s.id for s in v.vety) and not v.chyba else 1
 
 
 def _stahni_vse(stranka, folder, urls, got):
-    """Fetch the None slots of `got` on daemon threads and save each page as it arrives; a hung one costs itself."""
+    """Fetch the None slots of `got` on daemon threads, saving each page as it comes; a hung one costs itself."""
     todo, q, sem = [i for i, r in enumerate(got) if r is None], queue.Queue(), threading.Semaphore(MAX_SOUBEZNE)
 
     def run(i):
@@ -154,7 +157,7 @@ def _index(folder):
     try:
         index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return {}  # missing or corrupt: rebuilt from the pages saved from now on
+        return {}  # missing or corrupt: rebuilt from the pages saved next
     return index if isinstance(index, dict) else {}
 
 
@@ -163,7 +166,7 @@ def _dnes():
 
 
 def _sit(folder, jde):
-    """Records (or, once a page is fetched again, clears) the no-network flag; a failed write never fails the call."""
+    """Sets (or, once a page is fetched again, clears) the no-network flag; a failed write never fails the call."""
     if jde and not (folder / BEZ_SITE).exists():
         return
     with suppress(OSError, TimeoutError), _zamek(folder):
@@ -174,7 +177,7 @@ def _sit(folder, jde):
 
 
 def _sit_jde():
-    """DNS and a 3 s TCP connect to SIT_TEST: a resolver that answers is not yet a network."""
+    """DNS and a 3 s TCP connect to SIT_TEST: an answering resolver is not yet a network."""
     try:
         addr = socket.getaddrinfo(SIT_TEST, 443, type=socket.SOCK_STREAM)[0][4][:2]
         socket.create_connection(addr, timeout=3).close()
@@ -185,8 +188,8 @@ def _sit_jde():
 
 @contextmanager
 def _zamek(folder):
-    """flock/msvcrt on <folder>/.zamek (dies with its process); TimeoutError after ZAMEK_CEKA_S. Never unlinked:
-    that would let 2 writers lock 2 different files."""
+    """flock/msvcrt on <folder>/.zamek (dies with its process); TimeoutError after ZAMEK_CEKA_S. Never unlinked: 2
+    writers would lock 2 files."""
     folder.mkdir(parents=True, exist_ok=True)
     fd = os.open(folder / ZAMEK, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
     try:
@@ -218,7 +221,7 @@ def _zamkni(fd, on):
 
 
 def _napis(path, text):
-    """Atomic write through a unique temp file, so a reader never sees half a file."""
+    """Atomic write through a unique temp file: a reader never sees half a file."""
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -227,7 +230,7 @@ def _napis(path, text):
             try:
                 os.replace(tmp, path)
                 return
-            except PermissionError:  # Windows: a reader holds the target open for a moment
+            except PermissionError:  # Windows: a reader may hold it briefly
                 if i == 4:
                     raise
                 time.sleep(0.1)
@@ -240,23 +243,22 @@ ID_RE = re.compile(r'"id"\s*:\s*"[eE](\d+)"')
 
 
 def _hledej(veta, pages):
-    """(page, row) of the first page holding `veta`: exact on every page first, so a near copy on page 1 never hides
-    an exact hit on page 3."""
+    """(page, row) of the first page holding `veta`: exact on every page first, so a near copy never hides an exact one."""
     import dukazy  # lazy: dukazy imports this module
     return next(((r, x) for volne in (False, True) for r in pages
                  for x in [dukazy.radek_ze_stranky(veta, r["url"], r["text"], volne)] if x), None)
 
 
-def _zapis_dukazy(folder, hits):
-    """[(id, citace, url) | None] per `_hledej` hit; new rows are appended, a row already there is reused. A new row
-    keeps the requested URL as `od` when a redirect moved it."""
+def _zapis_dukazy(folder, hits, trh=None):
+    """[(id, citace, url) | None] per `_hledej` hit, reusing a row already there. A new row keeps the asked URL as
+    `od` after a redirect and the buyer's `trh`; each market gets its own row of a quote."""
     import dukazy
     path = folder / DUKAZY
     if path.is_symlink():
         raise OSError("evidence.jsonl je odkaz")
     old_text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
     rows = [r for r in dukazy.nacti_dukazy(path) if dukazy.VADNY not in r]
-    have = {(klic(r["url"]), dukazy.norm(r["citace"])): r.get("id") for r in rows}
+    have = {(klic(r["url"]), dukazy.norm(r["citace"]), r.get("trh")): r.get("id") for r in rows}
     next_id = max([int(n) for n in ID_RE.findall(old_text)] + [0]) + 1
     new, out = [], []
     for hit in hits:
@@ -264,8 +266,8 @@ def _zapis_dukazy(folder, hits):
             out.append(None)
             continue
         od = {"od": hit[0]["od"]} if klic(hit[0]["od"]) != klic(hit[1]["url"]) else {}
-        hit = dict(id=None, **hit[1], **od, videno=_dnes().strftime("%Y-%m"))
-        key = (klic(hit["url"]), dukazy.norm(hit["citace"]))
+        hit = dict(id=None, **hit[1], **od, **({"trh": trh} if trh else {}), videno=_dnes().strftime("%Y-%m"))
+        key = (klic(hit["url"]), dukazy.norm(hit["citace"]), trh)
         if key not in have:
             have[key] = hit["id"] = "E%d" % next_id
             next_id += 1

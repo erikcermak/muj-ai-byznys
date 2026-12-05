@@ -17,6 +17,8 @@ CAST = re.compile(r"^\s*<!-- cast: ([^\s>]+) -->\s*$")
 ITEM = re.compile(r"^(\s*)(?:>\s?)?(\s*)(?:[-*•◦]|\d+\.)\s+(.*)$")
 LABEL = re.compile(r"^(?:%s)?\*\*(.+?):\*\*\s?(.*)$" % ICON.pattern[1:])
 BOLD_ICON = re.compile(r"^\*\*" + ICON.pattern[1:])
+# Rychlý mode writes in fewer chunks (plan 2026-12-02 „Interface contract“): its parts are read under the Úplný chunk ids.
+ALIAS = {"rychly-nabidky": ("K01-P12+P14", "K01-P20", "K01-P21"), "rychly-start": ("prvnich-30-dni",)}
 SENT = re.compile(r"(?<=[.!?“])\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ„])")
 
 
@@ -194,7 +196,12 @@ class Plan:
             self._fill(subs, body)
 
     def has(self, chunk):
-        return chunk in self.chunks
+        return bool(self._roots(chunk))
+
+    def _roots(self, chunk):
+        """The chunk itself plus every Rychlý chunk that stands in for it (ALIAS)."""
+        own = [self.chunks[chunk]] if chunk in self.chunks else []
+        return own + [self.chunks[a] for a, ids in ALIAS.items() if chunk in ids and a in self.chunks]
 
     def part(self, chunk, title):
         """A part by its icon-free title (string or test) inside `chunk`; a plan without markers searches all of it."""
@@ -202,7 +209,7 @@ class Plan:
 
     def parts(self, chunk, title):
         f = title if callable(title) else (lambda t: t == title)
-        root = self.chunks.get(chunk) if self.order else self.chunks[""]
+        roots = self._roots(chunk) if self.order else [self.chunks[""]]
         out = []
 
         def walk(p):
@@ -210,6 +217,6 @@ class Plan:
                 if s.level > TITLE_LEVEL and f(s.title):
                     out.append(s)
                 walk(s)
-        if root is not None:
+        for root in roots:
             walk(root)
         return out

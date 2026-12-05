@@ -12,7 +12,7 @@ Ceny, balíčky, zálohu, větu na hovor, námitky, „Pořadí nabídek“ a zd
 7. věta na hovor má stejnou částku jako ceník
 
 **Když cena stejné práce po hledání chybí,** skonči u prvního, co vyjde:
-1. stejná práce v `ceny-v-zahranici.md`
+1. stejná práce v `ceny-v-cesku.md` (kupec v ČR), `ceny-na-slovensku.md` (kupec v SR), jinak v `ceny-v-zahranici.md`
 2. cena největší části téže služby, a člověk prodává nejdřív jen ji
 3. jiná nabídka téhož oboru z tohoto chatu, která cenu má (výběr z dokumentu neměň, jen ji navrhni)
 4. výpočet z `cisla.md`, bod 2 bez kroku 2, označený slovem „výpočet“

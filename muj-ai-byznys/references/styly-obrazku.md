@@ -53,7 +53,7 @@ Každý obrázek z generátoru má vypadat jako ukázka od špičkového UX/UI d
 - Reklama, příspěvek a část ukážou hotovou věc jako ukázka (`ukazky.md`, část 2). Se zařízením ve `scene` mají na obrazovce řádky ukázky produktu, nebo vlastní `screen` (`obrazky-claude-code.md`, část 2).
 - 2 reklamy do příspěvků jsou 2 různé varianty: jiný úhel, jiný nadpis, jiná fotka. Nadpis řekne, co to je a pro koho, a nese cenu nebo garanci.
 - Reklama je `kind` ad s `platform_copy` (primary_text, headline, cta „Další informace“). Galerie ji sama ukáže v příspěvku na Facebooku a Instagramu, ve Story a v Reels, se štítkem AI. Rámeček aplikace do `scene` nepiš.
-- Na obrázku nejsou ikony ani loga, jen malé fajfky u vypsaných řádků. Jen ukázky webu dostanou do navigace logo z vlastního webu člověka (`znacka-z-webu.md`). Každý štítek a tlačítko má svůj text v `areas`, jinak je to prostý tvar.
+- Na obrázku nejsou ikony ani loga platforem, jen malé fajfky u vypsaných řádků. Logo z vlastního webu člověka (`znacka-z-webu.md`) dá skript do místa pro avatar nebo logo v každém obrázku, sám ho nepiš. Každý štítek a tlačítko má svůj text v `areas`, jinak je to prostý tvar.
 
 ## 3. Víc návrhů
 - Jen na přání ukaž hlavní produkt ve 2 ukázkách s různým lookem, třeba `kniha-obalka` a `kniha-stranky`, nebo `web-hero-foto` a `web-split`. Člověk si vybere, co se mu líbí.

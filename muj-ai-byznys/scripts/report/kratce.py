@@ -1,158 +1,127 @@
-"""The short version's slots (kratce.html, owner-approved look V8 Časopis v3, plan 2026-12-02 kratka-verze rulings 1–20):
-everything the short page shows, read from the full report's page model only.
+"""The short page's slots (kratce.html, approved design Kombi2, contract: plan 2026-12-03, spec-ui §2).
 
-build(model, obrazky) -> dict; `model` is prehled.build's page model of the same plan (hosted: already unlinked), so the
-short page never reads the plan again (CR-5). The renderer (kratce_html.py) only lays the slots out. Invariants:
-- every number comes from the plan text or the calculator: the steady amount is penize()'s `stala`, the money in the
-  pocket per month is the chart's own (graf.popis), so the list, the chart and the cover say 1 thing; a slot without
-  its data is None plus 1 warning, never a guess;
-- no calendar date anywhere: months only as „N. měsíc“ (ruling 7), 1 roadmap of 5 fixed steps (rulings 7, 9).
+build(model, obrazky, md=None) -> dict; `model` is prehled.build's page model of the same plan (hosted: already unlinked)
+and every shown text comes from it. `md` (report.py) only answers what the model cannot: the plan's language and whether
+an ad's number is in the plan; without it the model's own texts answer. The renderer only lays the slots out. Invariants:
+- every number comes from the plan, the calculator or kratce_cisla/kratce_fakta, which the number trace runs again; a
+  slot without its data is None, a lost main block adds 1 warning, never a guess;
+- an old card's „Popis“ is never the line for the buyer, its old benefits are never the new ones (kratce_text);
+- no calendar date anywhere, also from an old plan (kratce_text, ruling 7); 1 roadmap in 1 voice: the plan's own „Kroky“
+  (Rychlý, ARCH-10), else the same 5 fixed steps (rulings 7, 9);
+- `obory[].reklamy` are the ads of every obor, all run by znacka.inzerent (never an offer name); a way's picture is
+  matched by its `n`;
+- each picture file of an offer sits in 1 slot by its manifest role (`sloty`), never by order: `produkt` on the card,
+  `reklama` in „Příklady reklam“; no product picture → the card has none, never an ad; no `reklama` of the recommended
+  offer → 1 warning, its product never counts as an ad.
 """
-import re
-
-from . import graf, pole
-from .dlazdice import v_mesici, veta_cile
-from .html import esc, pictures
+from . import kratce_fakta
+from .html import pictures
+from .fotky import manifest, role
+from .kratce_cisla import spocti, zpusoby_modelu
+from .kratce_text import SLOVA, cesta, cisto, kroky, kroky_sk, osloveni, prinosy, texty
+from .kratce_vstup_reklam import reklamy
 from .verze import kontrola
 
 kontrola()
-from penize import f  # noqa: E402  the calculator's one number formatter
-from pocet import MESICNE  # noqa: E402  who pays every month, the calculator list
+from karta_a import bez_formatu  # noqa: E402
+import rychly_zaver  # noqa: E402  the 1 source of the 5 steps (ARCH-7)
+import obrazky_druh  # noqa: E402  the 1 source of a deliverable's kind
+import znacka  # noqa: E402  the 1 advertiser door (inzerent)
 
-GALERIE = 5  # the pictures of „Příklady reklam“ (V8 v3: 1 large + 4)
-KROKY = ("Přidáš se do komunity AI Tvůrci.", "Naučíš se pracovat s Claudem.", "Vytvoříš s Claudem první ukázku pro klienty.",
-         "Oslovíš prvního klienta pomocí AI.", "Začneš vydělávat.")
-KAPSA = re.compile(r"Po (\d+)\. měsíci (?:jsi (.+?) v mínusu|máš v kapse (.+?)|jsi na nule)\.")
+KROKY = kroky(rychly_zaver.KROKY)
+MISTA_MOST = ("Chceš se naučit, jak na těchto místech najít kontakty a s AI oslovit ideální zákazníky s touhle nabídkou? "
+              "Přidej se do komunity AI Tvůrci.")
 
 
 def _forma(n, tvary):
     return tvary[0 if n == 1 else 1 if 2 <= n <= 4 else 2]
 
 
-def _budou(n):
-    """„Bude ti platit 1 klient / 5 klientů“, „Budou ti platit 3 klienti“: the verb follows the Czech count."""
-    return _forma(n, ("Bude", "Budou", "Bude"))
-
-
-def _plati(n, tvary, mesicne):
-    """„Budou ti platit 3 klienti.“ for monthly payers, „Budeš mít 2 zakázky.“ for the rest: a plan, never a fact yet."""
-    if mesicne:
-        return "%s ti platit %d %s." % (_budou(n), n, _forma(n, tvary))
-    return "Budeš mít %d %s." % (n, _forma(n, tvary))
-
-
-def _block(model, kind):
-    return next((b for b in model.get("penize") or [] if b["kind"] == kind), None)
-
-
-def penize(b):
-    """(money slots or None, warnings) from the model's money block (vydelek.bloky): cover result, month list, costs."""
-    if b is None:
-        return None, ["kratce: plán nemá spočitatelný blok „Z čeho počítám“, takže krátká verze nemá „Kolik a kdy“"]
-    d = b["d"]
-    g = graf.graf(d)
-    if g is None:
-        return None, ["kratce: kalkulačka nedala žádný měsíc, takže krátká verze nemá „Kolik a kdy“"]
-    mena, tvary, goal = d["mena"], d["kus_tvary"], d["mesic_cile"]
-    monthly = d["druh"]["za_co"] in MESICNE
-    pocket = {}
-    for m in KAPSA.finditer(g.popis):  # the chart's own sentences: 1 number per month for the list and the chart
-        pocket.setdefault(int(m[1]), (m[2], m[3]))
-    mesice, minus = [], False
-    for r in d["mesice"]:
-        dn, up = pocket.get(r["n"], (None, None))
-        text = _plati(r["aktivni"], tvary, monthly) if r["aktivni"] else "Ještě ti nikdo nebude platit."
-        text += " Jsi %s v mínusu." % dn if dn else " V kapse máš %s." % up if up else " Jsi na nule."
-        text += " Peníze se ti vrátí." if minus and not dn else ""
-        hit = bool(goal) and r["n"] == goal["n"]
-        mesice.append({"n": r["n"], "text": text + (" Tím splníš svůj cíl." if hit else ""), "hit": hit, "dn": bool(dn)})
-        minus = bool(dn)
-    s = d["stala"]
-    row = next((r for r in d["mesice"] if s and r["n"] == s["n"]), None)
-    vydaje = d["vstupy"].get("Výdaje měsíčně") or 0
-    fee = row["aktivni"] - (row["novi"] if monthly and d["vstupy"].get("Nastavení") else 0) if row else None  # F1: a new client pays setup first
-    warn = [] if vydaje else ["kratce: plán má měsíční výdaje 0, ale Claude Pro stojí každý měsíc (ruling 4), "
-                              "takže krátká verze výdaje neukáže"]
-    return {"kdy": v_mesici(s["n"]) if s else None, "stala": f(s["castka"]) if s else None, "mena": mena,
-            "kolik": fee, "kus": _forma(fee, tvary) if row else None,
-            "mesicne": monthly, "cil": veta_cile(d) or None, "mesice": mesice,
-            "prvni": v_mesici(d["prvni_penize"]["n"]) if d["prvni_penize"] else None,
-            "vydaje": "%s %s" % (f(vydaje), mena) if vydaje else None, "claude": "Claude Pro" in b["kapsa"],
-            "g5": b["veta"], "kapsa": b["kapsa"], "graf": g}, warn
-
-
-def _start(z, offer, money, d, ai):
-    """The recommended start: the main way, the recommended offer, its criteria, what AI makes, hours, costs, AI time."""
-    rows = {r["n"]: r for r in (z or {}).get("radky") or []}
-    way = rows.get((z or {}).get("hlavni"))
-    sk = (way or {}).get("skupina")
-    crit = pole.kriteria(way, (money or {}).get("prvni")) if way else []
-    if offer and offer.get("price"):  # the offer's own price wins over the way's example price
-        crit = [("Cena", esc(offer["price"]))] + [c for c in crit if c[0] != "Cena"]
-    makes = [(k, (way or {}).get(x)) for k, x in (("Hotová věc pro klienta", "hotova_vec"), ("Co udělá AI", "ai"),
-                                                  ("Čím to uděláš", "cim"))]
-    hodiny = d["hodiny_tydne"] if d else None
-    usetri = "Za měsíc ti AI ušetří asi %s h." % f(ai["usetri"]) if ai and ai.get("usetri") else None
-    return {"n": way["n"] if way else None, "nazev": way["nazev"] if way else None, "proc": (way or {}).get("proc"),
-            "pole": pole.NAME.get(sk), "hned": sk == "zacni", "offer": offer, "crit": crit,
-            "makes": [(k, v) for k, v in makes if v], "cas": "%s h týdně" % f(hodiny) if hodiny else None,
-            "vydaje": (money or {}).get("vydaje"), "claude": (money or {}).get("claude"), "usetri": usetri}
-
-
-def titulka(money, hlavni):
-    """The cover's result box {when, big, goal}: the steady monthly amount and when; None without one."""
-    if not money or not money["stala"]:
-        return None
-    start = "Když začneš možností %d" % hlavni if hlavni else "Když začneš doporučenou nabídkou"
-    n = money["kolik"]
-    plati = "Tehdy ti %s každý měsíc platit %d %s." % (_budou(n).lower(), n, money["kus"]) if money["mesicne"] and n else ""
-    cil = money["cil"] or ""  # dlazdice's own sentence, so the private-data check knows it as code-written (CR-1)
-    return {"when": "%s, můžeš mít %s" % (start, money["kdy"]), "big": "%s %s" % (money["stala"], money["mena"]),
-            "goal": " ".join(x for x in (plati, cil) if x)}
-
-
-def souhrn(z):
+def souhrn(z, lang="cs"):
     """The cover sentence (V8 v3 :593, owner ruling 1): how many ways and their order, never the plan's dated sentence."""
     n = sum(len(v or []) for v in z["pole"].values())
-    return "Máš %d %s, jak s AI vydělávat, %s od toho, s čím začneš hned, po větší výdělek později." % (
-        n, _forma(n, ("možnost", "možnosti", "možností")), _forma(n, ("seřazenou", "seřazené", "seřazených")))
+    w = SLOVA[lang]
+    return w["souhrn"] % (n, _forma(n, w["moznost"]), _forma(n, w["razena"]))
 
 
-def build(model, obrazky):
-    """The short page's slots of 1 plan, plus `varovani` (1 line per slot left out)."""
+def _radky(z, cisla, obrazky, lang):
+    """The ways with the computed slots, the card texts in the new form and the picture of their own number."""
+    w, pics = SLOVA[lang], {p["n"]: p for p in pictures(obrazky, "m") if p.get("n")} if obrazky else {}
+    out = []
+    for r in z["radky"]:
+        vec, obr = bez_formatu(r.get("hotova_vec")), pics.get(r["n"])
+        kind = r.get("kind") or obrazky_druh.druh(r["nazev"], r.get("hotova_vec") or "")
+        druh = "nejlip" if r["n"] == z.get("hlavni") and r.get("skupina") == "zacni" else "volba"  # a group reason of a later way is its weakness
+        texts = (r.get("pro_koho"), vec, r.get("ai"), r.get("ty"))  # „plati“ is on the card's face
+        out.append({**r, **cisla[r["n"]], "hotova_vec": vec, "osloveni": osloveni(r.get("osloveni")), "kind": kind,
+                    "proc_druh": druh,
+                    "proc": z.get("volba") or r.get("proc") if druh == "volba" and r["n"] == z.get("hlavni") else r.get("proc"),
+                    "prinos": prinosy(r.get("prinos")),
+                    "obr": {**obr, "caption": obr["caption"] or w["obr"] % r["nazev"]} if obr else None,
+                    "kdo": [{"typ": t, "nazev": n, "text": x}
+                            for t, n, x in zip(("pro", "ukazka", "ai", "ty"), w["kdo"], texts) if x]})
+    return {**z, "radky": out}
+
+
+def sloty(obrazky, letter):
+    """{file: role} of 1 offer folder: every picture file in exactly 1 slot (fotky.role)."""
+    ims = manifest(obrazky, letter).get("images") if obrazky else None
+    return {str(x.get("file")): role(x) for x in ims if isinstance(x, dict)} if isinstance(ims, list) else {}
+
+
+def _v_slotu(obrazky, letter, want):
+    """The pictures of 1 offer folder whose slot is `want`, in manifest order."""
+    slot = sloty(obrazky, letter)
+    return [p for p in (pictures(obrazky, letter) if obrazky else []) if slot.get(_soubor(p)) == want]
+
+
+def _soubor(p):
+    return p["file"].replace("\\", "/").rsplit("/", 1)[-1]
+
+
+def _obory(model, obrazky, cisla, md, lang, warn):
+    out, kdo = [], znacka.inzerent(obrazky, lang)  # 1 advertiser for every ad: the person's firm, never an offer
+    for o in model.get("cenik") or []:
+        L = o["letter"].lower()
+        slot = sloty(obrazky, L)
+        ads, w = reklamy(obrazky, L, o["name"], md, lang, kdo)
+        warn += w
+        out.append({**o, "pics": _v_slotu(obrazky, L, "produkt")[:1], **cisla[o["letter"]],
+                    "reklamy": [r for r in ads if slot.get(_soubor(r["pic"])) == "reklama"]})
+    return out
+
+
+def build(model, obrazky, md=None):
+    """The short page's slots of 1 plan, plus `varovani` (1 line per main block left out)."""
     warn = []
+    md = md if md is not None else texty(model)
+    lang = kratce_fakta.jazyk(md)
+    cisla = spocti(model, lang)
     offers = model["hero"].get("offers") or []
     rec = next((o for o in offers if o["rec"]), offers[0] if offers else None)
     letter = (model.get("rec") or (rec or {}).get("letter") or "").lower()
-    pics = pictures(obrazky, letter) if obrazky and letter else []
-    if not pics:
-        warn.append("kratce: doporučená nabídka nemá obrázky, takže krátká verze nemá „Příklady reklam“")
-    vb = _block(model, "vydelek")
-    money, w = penize(vb)
-    warn += w
-    card = next((s for s in model["sections"] if s["id"] == "zpusoby"), {})
-    z = next((b["z"] for b in card.get("body") or [] if b["kind"] == "pole"), None)
-    if not z or not z.get("radky"):
+    if not (letter and _v_slotu(obrazky, letter, "reklama")):  # the drawn product is never an ad
+        warn.append("kratce: doporučená nabídka nemá obrázky reklam, takže krátká verze nemá „Příklady reklam“")
+    z = zpusoby_modelu(model)
+    if not z:
         warn.append("kratce: plán nemá způsoby K01-P07, takže krátká verze nemá 10 možností, mapu ani větu na titulce")
-        z = None
-    others = []
-    for o in offers:
-        if o is not rec:
-            p = pictures(obrazky, o["letter"].lower()) if obrazky else []
-            others.append({**o, "pic": p[0] if p else None})
-    cover = model["hero"].get("pic") or (pics[0] if pics else None)  # the full report's own cover picture first
-    start = _start(z, rec, money, vb and vb["d"], _block(model, "ai"))
-    start["plati"] = next((r["text"] for b in card.get("body") or [] if b["kind"] == "rows" for r in b["rows"]
-                           if r["label"] == "Jak mi budou platit"), None)  # ARCH-14: how the money comes
-    if not start["cas"]:
-        warn.append("kratce: plán nemá hodiny týdně, takže „Tvůj start“ nemá čas na byznys")
-    band = next((s for s in model["sections"] if s.get("kind") == "band"), None)
-    if band is None:
-        warn.append("kratce: plán nemá text komunity, takže pás komunity ukáže jen tlačítka")
-    most = _block(model, "most")
-    return {"souhrn": souhrn(z) if z else None, "hlavni": (z or {}).get("hlavni"),
-            "titulka": titulka(money, (z or {}).get("hlavni")), "cover": cover,
-            "galerie": [x for x in pics if not cover or x["file"] != cover["file"]][:GALERIE], "penize": money, "start": start,
-            "zpusoby": z, "obory": others, "kroky": list(KROKY), "ukazka": dict(start["makes"]).get("Hotová věc pro klienta"),
-            "most": {"text": most["text"], "cta": most["cta"]} if most else None,
-            "komunita": {"title_md": band["title_md"], "cta": band["cta"]} if band else None, "varovani": warn}
+    else:
+        z = _radky(z, cisla["zpusoby"], obrazky, lang)
+    hlavni = (z or {}).get("hlavni")
+    way = next((r for r in (z or {}).get("radky") or [] if r["n"] == hlavni), {})
+    obory = _obory(model, obrazky, cisla["nabidky"], md, lang, warn)
+    cover = next((o["pics"][0] for o in obory if o.get("rec") and o["pics"]), None)  # the recommended offer's product
+    if not obory:
+        warn.append("kratce: plán nemá nabídky s cenou, takže krátká verze nemá „Nabídka a ceník“")
+    mista = [o for o in (model.get("mista") or {}).get("obory") or [] if o["mista"]]
+    if not mista:
+        warn.append("kratce: plán nemá místa, kde najdeš zákazníky, takže krátká verze nemá „Kde najdeš své zákazníky“")
+    most = SLOVA[lang].get("mista", MISTA_MOST) if mista else next((b["text"] for b in model.get("penize") or [] if b["kind"] == "most"), None)
+    steps = list(kroky(model["kroky"]) if model.get("kroky") else KROKY)
+    steps = kroky_sk(steps) if lang == "sk" else steps
+    return cisto({"jazyk": lang, "souhrn": souhrn(z, lang) if z else None,
+                  "mapa": {"pole": z["pole"], "hlavni": hlavni} if z else None, "cover": cover,
+                  "zpusoby": z, "obory": obory, "cesta": cesta(steps, way),
+                  "nastroje": kratce_fakta.nastroje(model, lang, way),
+                  "dotazy": kratce_fakta.faq(model, lang, way), "zaver": kratce_fakta.zaver(lang),
+                  "mista": mista, "most": {"text": most} if most else None, "varovani": warn})

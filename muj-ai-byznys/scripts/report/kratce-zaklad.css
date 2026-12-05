@@ -1,0 +1,102 @@
+/* Short page: tokens + shared classes (approved look Kombi2). Other kratce-*.css files build on these and redefine none.
+Without script everything is open; kratce-mapa.part sets html.js, the folds close under .js only.
+.wrap · section · h2 · .lead · .b1 filled / .b2 outline button (on a.pill) · span.si Skool icon (kratce_ikony.skool) · .ln text + button row
+.tgl = button with span.t0 (closed words) + span.t1 (open words) + svg.chev; the card with class .open shows its .fold > div
+.track = side-scrolled row · .arr = its 2 round buttons + span.pbar > span · .zoom = picture button (ramec.Pics) · .note AI label */
+@font-face{font-family:Baloo;src:url(data:font/woff2;base64,@BALOO2@) format("woff2");font-weight:700 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Baloo;src:url(data:font/woff2;base64,@BALOO@) format("woff2");font-weight:700 800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Rubik;src:url(data:font/woff2;base64,@RUBIK2@) format("woff2");font-weight:400 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Rubik;src:url(data:font/woff2;base64,@RUBIK@) format("woff2");font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--ink:#0B2B2E;--mut:#51686B;--go:#00837A;--go2:#00635C;--tint:#F0FAF9;--line:#DCE7E6;--gold:#F0B400;
+--f:Rubik,Arial,sans-serif;--fh:Baloo,Arial,sans-serif;--e:cubic-bezier(.22,1,.36,1);--bd:3px solid var(--ink);--r:28px;--r2:24px;--r3:20px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;color-scheme:light}
+body{margin:0;font:400 18px/1.5 var(--f);color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+a{color:var(--go)}
+button{font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+section{padding:56px 0}
+h1,h2{font-family:var(--fh);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:58px;text-align:center}
+h3,h4{line-height:1.25}
+.lead{font-size:20px;line-height:1.5;color:var(--mut);max-width:787px;margin:12px auto 0;text-align:center;text-wrap:balance}
+.src a{color:inherit}
+
+.nav{position:sticky;top:0;z-index:50;height:69px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 32px;border-bottom:var(--bd);background:#fff}
+.brand{display:flex;align-items:center;min-height:44px;font:800 20px/1.5 var(--fh);color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav-l{display:flex;gap:20px}
+.nav-l a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav-l a:hover{color:var(--go)}
+.nb{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 12px;border-radius:40px;background:var(--go);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .25s}
+.nb:hover{background:var(--go2)}
+@media(max-width:1180px){.nav-l{display:none}}
+
+/* buttons: always on a.pill (the check wants that class on the 2 outside links) */
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:8px 24px;border-radius:40px;font-size:19px;font-weight:700;text-align:center;text-decoration:none;transition:background-color .25s,transform .25s var(--e)}
+.b1{background:var(--go);color:#fff}
+.b1:hover{background:var(--go2)}
+.b2{background:#fff;color:var(--ink);padding:8px 26px;box-shadow:inset 0 0 0 3px var(--ink)}
+.b1:hover,.b2:hover{transform:translateY(-2px)}
+.b1:active,.b2:active,.tgl:active,.arr button:active{transform:scale(.97);transition-duration:.12s}
+.b1 svg,.b2 svg{width:22px;height:22px;flex:none}
+.si{width:28px;height:28px;border-radius:7px;background:#fff url(data:image/png;base64,@SKOOL@) center/100%;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ln{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;margin-top:20px;padding:18px 0 22px;text-align:center}
+.ln p{font-size:20px;font-weight:700}
+.tgl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:var(--bd);border-radius:var(--r2);background:#fff;font-weight:700}
+.tgl:hover{border-color:var(--go)}
+.tgl .t1,.open .tgl .t0{display:none}
+.open .tgl .t1{display:inline}
+.chev{width:20px;height:20px;color:var(--go);transition:transform .45s var(--e)}
+.open .tgl .chev{transform:rotate(180deg)}
+html:not(.js) :is(.tgl,.arr){display:none}
+
+/* --g = the grid gap of the card the fold sits in, so a closed fold leaves no double gap */
+.fold{display:grid;grid-template-rows:1fr}
+.fold>div{min-height:0;overflow:hidden}
+.js .fold{transition:grid-template-rows .55s var(--e),margin .55s var(--e),opacity .35s ease,visibility .55s}
+.js :not(.open)>.fold{grid-template-rows:0fr;opacity:0;visibility:hidden;margin-bottom:calc(var(--g,0px)*-1)}
+
+.track{display:flex;align-items:flex-start;gap:26px;margin-top:20px;padding:8px 0 18px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:none;scroll-snap-align:start}
+.track.go{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.arr{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.arr button{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--go);color:#fff;transition:background-color .25s,transform .25s var(--e)}
+.arr button:hover{background:var(--go2)}
+.arr svg{width:24px;height:24px}
+.pbar{position:relative;width:200px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.pbar>span{position:absolute;left:0;top:0;width:30%;height:8px;border-radius:8px;background:var(--go)}
+
+.zoom{display:block;position:relative;width:100%}
+.zoom img{width:100%;height:auto}
+.zoom-i{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--go);box-shadow:0 2px 8px rgba(11,43,46,.2)}
+.zoom-i svg{width:16px;height:16px}
+.zoom-on .zoom{cursor:zoom-in}
+html:not(.zoom-on) .zoom-i{display:none}
+html:not(.zoom-on) .zoom{cursor:default}
+.note{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--mut)}
+
+@media(max-width:760px){
+.nav{height:65px;padding:8px 14px;gap:10px}
+.nb{font-size:14.5px;gap:8px}
+.nb .si{width:24px;height:24px}
+html{scroll-padding-top:76px}
+body{font-size:17px}
+.wrap{padding:0 18px}
+section{padding:32px 0}
+h2{font-size:40px}
+.lead{font-size:17px}
+.b1,.b2{font-size:18px;width:100%}
+.b1{padding:8px 12px}
+.ln{gap:28px}
+.ln .b1{flex:1 1 100%}
+.track{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -23,7 +23,7 @@ from obrazky_prompty import shots  # noqa: E402
 from obrazky_obrazovka import split_areas  # noqa: E402
 from kresleni import balicek, chat, dokument, mrizka, reklama, video, zarizeni  # noqa: E402
 from kresleni.platno import SIZES, Platno, paleta  # noqa: E402
-from obrazky_pokryti import missing, offer_folder  # noqa: E402
+from obrazky_pokryti import jen_reklamy, missing, offer_folder, rezim  # noqa: E402
 from kresleni.ui import strings  # noqa: E402
 
 DRAWERS = {"reklama": reklama.draw, "zarizeni": zarizeni.draw, "balicek": balicek.draw, "mrizka": mrizka.draw,
@@ -81,7 +81,7 @@ def soubor(b, a):
 
 def picture(b, a):
     """(svg text, problem lines) for one asset; each line starts with the picture's file name."""
-    c = Platno(a["ratio"], paleta(b, a.get("viewer", "kupujici")))
+    c = Platno(a["ratio"], paleta(b, a.get("viewer", "kupujici"), tma_ok=family(a) == "reklama"))  # ads write in text roles
     over, screen = split_areas(b, a)
     DRAWERS[family(a)](c, b, a, over, screen)
     name = soubor(b, a)
@@ -138,15 +138,16 @@ def _folder(target, out):
     return found
 
 
-def kresli(path, out, only=None, dry=False):
+def kresli(path, out, only=None, dry=False, rychly=False):
     """Check, draw and write galerie.html + manifest.json for one brief -> (gallery path, drawn files, slugs);
-    `dry` checks and lays out only -> (None, [], slugs)."""
+    `dry` checks and lays out only -> (None, [], slugs); `rychly` checks and draws only the ads (jen_reklamy)."""
     try:
         b = json.loads(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise Nelze("Soubor s briefem %s neexistuje." % path)
     except ValueError as e:
         raise Nelze("Brief není platný JSON: %s" % e)
+    b = jen_reklamy(b) if rychly else b
     base, out = Path(path).resolve().parent, Path(out).resolve()
     err = (problems(b) if isinstance(b, dict) else []) + validate(b, base)
     if not err and any(b.get(k) for k in ("web", "logos", "plan")) and out != base:
@@ -170,7 +171,9 @@ def main(argv=None):
     ap.add_argument("--out", default="muj-ai-byznys-obrazky")
     ap.add_argument("--only", action="append")
     ap.add_argument("--dry-run", action="store_true", help="jen kontrola briefu, nic nenakreslí")
+    ap.add_argument("--rychly", action="store_true", help="Rychlý režim: jen 3 reklamy na nabídku")
     a = ap.parse_args(argv)
+    a.rychly = rezim(a.brief, a.out, a.rychly)  # a Rychlý plan is always Rychlý
     only = {s.strip() for o in a.only or [] for s in o.split(",") if s.strip()} or None
     bad, seen = 0, set()
     try:
@@ -180,7 +183,7 @@ def main(argv=None):
         return 1
     for path, out in jobs:
         try:
-            gallery, done, slugs = kresli(path, out, only, a.dry_run)
+            gallery, done, slugs = kresli(path, out, None if a.rychly else only, a.dry_run, a.rychly)
             seen.update(slugs)
             if a.dry_run:
                 print("%s: brief prošel kontrolou, všechny obrázky se vejdou. Nic nevzniklo, zdarma." % path)

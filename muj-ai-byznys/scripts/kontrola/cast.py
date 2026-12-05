@@ -4,11 +4,12 @@ the step flow and every printed sentence in krok.py. A chunk runs from `<!-- cas
 
 python3 cast.py krok PLAN CAST [--stranka HTML]: the step is always <plan dir>/muj-ai-byznys-krok.md; exit 2 before
     any write, saves, checks, prints ONE next action. python3 cast.py dalsi PLAN [--odeslano CAST]: resume, line 1 =
-    chunk id | report | hotovo, read-only without --odeslano. Exit 0 ok · 1 fix · 2 wrong command · 3 checker crash.
-State muj-ai-byznys-stav.json: {cast: {zkontrolovano, cizi?, odeslano, zastarala?, hotova, zbyva}, "_ceka": [ids
-printed for chat; the next krok call for another id marks them sent], "_konec": {od, kolo, vynechana?}}.
+    chunk id | report | hotovo, read-only without --odeslano. python3 cast.py rezim PLAN rychly|uplny: makes the plan
+    folder, saves the mode. vystupy, otevri: the end (vystupy.py).
+    Exit 0 ok · 1 fix · 2 wrong command · 3 checker crash.
+State file and mode: stav_planu.py (the next krok call for another id marks the `_ceka` ids sent).
 """
-import argparse, json, os, re, sys, tempfile
+import argparse, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -16,11 +17,12 @@ from karty import tucne  # noqa: E402
 import cesty  # noqa: E402
 from cesty import SKILL, STRANKA, ZDROJE, cerstve, stranka_starsi, tabulka, zdroje  # noqa: E402,F401
 from nacti import Prikaz, nacti  # noqa: E402
+from stav_planu import (CEKA, KONEC, PLAN_MD, REZIM, REZIMY, STAV, _zapis, ceka, doc, nastav_fotky, nastav_rezim,  # noqa: E402,F401
+                        rezim, stav, zapis_stav)
 
 MARKER_RE = re.compile(r"^<!-- cast: (\S+) -->[ \t]*$")
-STAV, CEKA, KONEC = "muj-ai-byznys-stav.json", "_ceka", "_konec"
 PREHLED, REPORT = "prehled", "report"
-PLAN_MD, KROK_MD = "muj-ai-byznys-plan.md", "muj-ai-byznys-krok.md"
+KROK_MD = "muj-ai-byznys-krok.md"
 MAX_KOL = 2  # page-fix rounds after prehled (konec-planu.md, krok 1)
 
 
@@ -72,56 +74,27 @@ def mista(found, lines, cast_id, src, n_body, lead):
     return out
 
 
-def retez():
-    """Chunk ids in chain order, from the generated check file."""
-    return [c["id"] for c in nacti()["chunks"]]
+def data(plan_path=None):
+    """The check data in the plan's mode (nacti.py)."""
+    return nacti(rezim(plan_path))
 
 
-def over(cast_id):
-    ids = retez()
+def retez(plan_path=None):
+    """Chunk ids in chain order, in the plan's mode (no plan: Úplný, the generated check file)."""
+    return [c["id"] for c in data(plan_path)["chunks"]]
+
+
+def over(cast_id, plan_path=None):
+    ids = retez(plan_path)
     if cast_id not in ids:
         raise Prikaz("neznámá část %r, platné: %s" % (cast_id, ", ".join(ids)))
     return cast_id
 
 
-def _zapis(path, text):
-    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix="." + path.name, suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(text)
-        os.replace(tmp, path)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
-
-
-def doc(plan_path):
-    """The whole state file ({} when missing or broken; a broken entry is dropped, never a crash after a save)."""
-    try:
-        d = json.loads(Path(plan_path).with_name(STAV).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return {k: v for k, v in d.items() if isinstance(v, dict) or k == CEKA} if isinstance(d, dict) else {}
-
-
-def zapis_stav(plan_path, d):
-    _zapis(Path(plan_path).with_name(STAV), json.dumps(d, ensure_ascii=False, indent=1) + "\n")
-
-
-def stav(plan_path):
-    """Chunk entries only, in first-save order."""
-    return {k: v for k, v in doc(plan_path).items() if isinstance(v, dict) and not k.startswith("_")}
-
-
-def ceka(d):
-    c = d.get(CEKA) or []
-    return [c] if isinstance(c, str) else list(c)
-
-
-def telo(cast_id, text):
+def telo(cast_id, text, plan_path=None):
     """(body lines as saved, 1 when the text starts with its own marker); a wrong command raises before any write."""
-    over(cast_id)
-    body, own = tucne(text.strip("\n").splitlines(), nacti()), 0
+    over(cast_id, plan_path)
+    body, own = tucne(text.strip("\n").splitlines(), data(plan_path)), 0
     if body and MARKER_RE.match(body[0]) and MARKER_RE.match(body[0]).group(1) == cast_id:
         body, own = body[1:], 1
     if any(MARKER_RE.match(l) for l in body):
@@ -138,7 +111,7 @@ def uloz_plan(path, cast_id, body):
     found = useky(lines)
     hit = next(((a, b) for cid, a, b in found if cid == cast_id), None)
     if hit is None:
-        chain = retez()
+        chain = retez(path)
         later = [a for cid, a, _ in found if cid in chain and chain.index(cid) > chain.index(cast_id)]
         at = min(later) if later else len(lines)
         if at == len(lines) and lines and lines[-1].strip():
@@ -182,15 +155,16 @@ def pred_ulozenim(path, cast_id, stranka=None):
 
 def uloz(plan_path, cast_id, text):
     """Save `text` as chunk `cast_id` with no check (the web runner's save)."""
-    body = telo(cast_id, text)[0]
+    body = telo(cast_id, text, plan_path)[0]
     had = uloz_plan(plan_path, cast_id, body)
     zapis_stav(plan_path, po_ulozeni(doc(plan_path), cast_id, had))
 
 
-def zkontroluj_cast(plan_text, cast_id, **kw):
-    """Findings for one chunk, line numbers of the whole plan file; kw = dukazy, zdroje as in plan_kontrola."""
+def zkontroluj_cast(plan_text, cast_id, plan_path=None, **kw):
+    """Findings for one chunk, line numbers of the whole plan file, in the mode of `plan_path`; kw = dukazy, zdroje as
+    in plan_kontrola."""
     import plan_kontrola  # here, so plan_kontrola can import this module's region helpers
-    return plan_kontrola.zkontroluj(plan_text, cast=over(cast_id), **kw)
+    return plan_kontrola.zkontroluj(plan_text, cast=over(cast_id, plan_path), rezim=rezim(plan_path), **kw)
 
 
 def okno(d, plan_path, stranka=None):
@@ -207,7 +181,7 @@ def pristi(plan_path, stranka=None, d=None):
     gave it up (MAX_KOL page-fix rounds, or a PDF written without it)."""
     d, p = doc(plan_path) if d is None else d, Path(plan_path)
     saved = {cid for cid, _, _ in useky(p.read_text(encoding="utf-8").splitlines())} if p.is_file() else set()
-    for c in nacti()["chunks"]:
+    for c in data(p)["chunks"]:
         st = d.get(c["id"]) if isinstance(d.get(c["id"]), dict) else {}
         if c.get("when") or st.get("odeslano"):
             continue
@@ -237,7 +211,7 @@ def dalsi(plan_path, odeslano=None, stranka=None):
     """pristi()'s chunk id; `odeslano` first marks that chunk sent (harness and resume only)."""
     if odeslano:
         d = doc(plan_path)
-        d[over(odeslano)] = {"zkontrolovano": 0, "odeslano": False, **d.get(odeslano, {}), "odeslano": True}
+        d[over(odeslano, plan_path)] = {"zkontrolovano": 0, "odeslano": False, **d.get(odeslano, {}), "odeslano": True}
         rest = [c for c in ceka(d) if c != odeslano]
         d.pop(CEKA, None)
         d.update({CEKA: rest} if rest else {})
@@ -252,6 +226,9 @@ class _Ap(argparse.ArgumentParser):
 
 def main(argv=None):
     import krok  # the CLI dispatch is the only import of krok.py here
+    import vystupy
+    if hasattr(sys.stdout, "reconfigure"):  # a Windows console in cp1250 has no „➜“
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = _Ap(prog="cast.py")
     sub = ap.add_subparsers(dest="cmd", required=True, parser_class=_Ap)
     k = sub.add_parser("krok")
@@ -263,8 +240,19 @@ def main(argv=None):
     d.add_argument("plan")
     d.add_argument("--odeslano")
     d.add_argument("--stranka")
+    for cmd in ("rezim", "fotky"):
+        r = sub.add_parser(cmd)
+        r.add_argument("plan")
+        r.add_argument("hodnota")
+    vystupy.prikazy(sub)
     try:
         a = ap.parse_args(argv)
+        if a.cmd in ("rezim", "fotky"):
+            print((nastav_rezim if a.cmd == "rezim" else nastav_fotky)(a.plan, a.hodnota))
+            return 0
+        if a.cmd in vystupy.PRIKAZY:
+            print(vystupy.cli(a))
+            return 0
         return {"krok": krok.cli_krok, "dalsi": krok.cli_dalsi}[a.cmd](a)
     except Prikaz as e:
         print(krok.spatny_prikaz(e))

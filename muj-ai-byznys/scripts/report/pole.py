@@ -3,11 +3,11 @@
 below 900 px, pole.css). No SVG chart and no inline style: the CSP and the number trace read every chip as page text.
 
 `z` is kontrola/zpusoby.py's dict (`cti`): {pole: {zacni|velky|maly|odlozit: [n]}, hlavni: n|None, radky: [{n, nazev, skupina, ai,
-hotova_vec, priklad, kdy, …}], stara, varovani}. „tvoje volba“ marks `hlavni`, never position 1. Coverage reads the
+hotova_vec, priklad, cena, kdy, …}], stara, varovani}. „tvoje volba“ marks `hlavni`, never position 1. Coverage reads the
 plan's Přehled itself (pokryti.pole) through the markup classes below: a field is `.pf.k-<key>`, a way is `.pc` (chart)
 or `.zp-r` (table) holding `.zn` (number) and `.zt` (name); the main way adds `pc-on` / `zp-on`.
 Fields and rows go in reading order (POLE, owner 2026-12-02): start now first, what can wait last; pole.css places the
-fields 2×2 on a wide screen (harder fields on top, as the approved design) and stacks them on a phone, each field header saying what its place on the axes means.
+fields 2×2 between 2 axes with arrows (harder fields on top), on a phone too, each field header saying what its place on the axes means.
 """
 from .html import esc, inl
 
@@ -33,6 +33,15 @@ def cti(text):
     import zpusoby  # noqa: E402
     from cteni import _Plan  # noqa: E402
     return zpusoby.zpusoby(_Plan(text.splitlines()))
+
+
+def mista(text):
+    """Where the buyers are per obor (kontrola/mista.py, the Rychlý check's reader too), or None."""
+    from .verze import kontrola
+    kontrola()
+    import mista as m  # noqa: E402
+    from cteni import _Plan  # noqa: E402
+    return m.mista(_Plan(text.splitlines()))
 
 
 def _rows(z):
@@ -64,7 +73,7 @@ def graf(z):
         inner = '<ol class="pc-l">%s</ol>' % chips if chips else '<p class="pf-e">Sem nepatří žádný způsob.</p>'
         fields.append('<div class="pf k-%s"><p class="pf-h">%s</p><p class="pf-d">%s</p>%s</div>' % (key, name, desc, inner))
     return ('%s<div class="pole" role="group" aria-label="Kde je tvých %d způsobů">'
-            '<p class="pole-ax pole-y1">Musíš se víc učit</p><p class="pole-ax pole-y2">Zvládneš hned</p>%s'
+            '<p class="pole-ax pole-y1"><span>Musíš se víc učit</span></p><p class="pole-ax pole-y2"><span>Zvládneš hned</span></p>%s'
             '<p class="pole-ax pole-x1">Vyděláš méně</p><p class="pole-ax pole-x2">Vyděláš víc</p></div>'
             % (uvod(z), len(by), "".join(fields)))
 
@@ -75,12 +84,21 @@ def _meter(on, word):
     return '<span class="zp-v"><span class="zp-mm" aria-hidden="true">%s</span><span class="zp-x">%s</span></span>' % (marks, word)
 
 
-def _cena(p):
-    if not p or p.get("cena") in (None, ""):
+def _cena(c):
+    """The door's price (cena_zpusobu.py) as the page shows it: the same text, a range or an open „od“ price without
+    „asi“, its goal count; without a buyer-market number the labelled foreign price „jen pro srovnání“, else
+    that the plan has none. A Slovak buyer (door `trh`) reads Slovak words."""
+    if not c:
         return ""
-    out = "asi %s %s" % (_cislo(p["cena"]), esc(p.get("mena") or ""))
-    if p.get("n") and p.get("jednotka"):
-        out += '<span class="zp-s">na cíl asi %s %s</span>' % (_cislo(p["n"]), esc(p["jednotka"]))
+    from .kratce_text import SLOVA, po_slovensku
+    lang = "sk" if c.get("trh") == "Slovensko" else "cs"
+    w = SLOVA[lang]
+    if not c.get("text"):
+        return esc(w["srovnani"] % po_slovensku(c["srovnani"], lang)) if c.get("srovnani") else esc(w["bez_ceny"])
+    out = esc(c["text"]) if " až " in c["text"] or c.get("otevrena") else "asi %s" % esc(c["text"])
+    out += " (%s)" % w["odhad"] if c.get("odhad") else ""
+    if c.get("n") and c.get("jednotka"):
+        out += '<span class="zp-s">%s</span>' % esc(w["na_cil"] % "%s%s %s" % (w["asi"], _cislo(c["n"]), po_slovensku(c["jednotka"], lang)))
     return out
 
 
@@ -97,7 +115,7 @@ def kriteria(r, kdy=None):
     and Potenciál as True for the hard / bigger end of their axis. A criterion without data is left out (ARCH-9);
     `kdy` (the calculator's first-money month) wins over the way's written band."""
     out = []
-    cena = _cena(r.get("priklad"))
+    cena = _cena(r.get("cena"))
     when = kdy or (r.get("kdy") or {}).get("pasmo")
     out += [("Cena", cena)] if cena else []
     out += [("První peníze", inl(when))] if when else []
@@ -115,11 +133,14 @@ def poradi(z):
 def tabulka(z, kdy=None):
     """The ways as a table in reading order (field as in POLE, then number), each with what AI makes and its criteria
     (`kriteria`); a column no way fills (an older plan) is left out, a cell without data stays empty."""
+    from .verze import kontrola
+    kontrola()
+    from karta_a import bez_formatu  # noqa: E402
     main = z.get("hlavni")
     cells = []
     for r in poradi(z):
         c = dict(kriteria(r, kdy if r["n"] == main else None))
-        c["Co AI udělá"] = inl(r.get("ai") or r.get("hotova_vec") or "")
+        c["Co AI udělá"] = inl(r.get("ai") or bez_formatu(r.get("hotova_vec")) or "")
         c["Cena"] = ICON_CENA + c["Cena"] if c.get("Cena") else ""
         c["První peníze"] = ICON_KDY + c["První peníze"] if c.get("První peníze") else ""
         for k in SLOVA:

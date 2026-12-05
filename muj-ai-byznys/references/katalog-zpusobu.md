@@ -1,16 +1,17 @@
 # Katalog způsobů výdělku s AI
 
-Seznam nápadů pro výběr způsobu. Co se prodává teď, doloží blok V1 ve `vyzkum.md`.
+Co se prodává teď, doloží blok V1 ve `vyzkum.md`.
 
 ## Jak s katalogem pracovat
 
-1. Vyber skupiny, které se hodí k faktům o člověku, a z nich způsoby. Nejdřív použij sloupec „Filtr“.
-2. Prázdný filtr znamená: bez ukazování obličeje, trochu mluvení, první peníze za pár týdnů. Sloupec píše jen to, co je jinak.
-3. **rychle** = první peníze brzy, **měsíce** = až po měsících. **mluví hodně** = časté hovory nebo schůzky, vyřaď pro toho, kdo mluvit nechce. **skoro nemluví** = práce v klidu. **obličej** = musí se ukazovat, **obličej ?** = může, ale nemusí.
-4. Kdo nechce shánět klienty, začni u práce pro agentury. Kdo zná hodně lidí, u zprostředkování.
-5. Každou službu jde prodat i jako hotový balíček za pevnou cenu pro 1 obor. Má pak méně schůzek a opakuje stejnou práci.
-6. Častá cesta růstu: služba, potom balíček pro 1 obor, potom produkt, nakonec aplikace. Bez peněz a publika začni na prvních 2.
-7. Řádek „Potom“ říká, co může stejný klient koupit dál. Když nic, napiš to jako nevýhodu, protože každý měsíc bude potřeba nový klient.
+1. Vyber skupiny podle faktů o člověku a z nich způsoby, nejdřív přes sloupec „Filtr“.
+2. Filtr píše jen odchylku od: bez obličeje, trochu mluvení, první peníze za pár týdnů. **rychle** = peníze brzy, **měsíce** = až po měsících, **mluví hodně** = časté hovory a schůzky (kdo mluvit nechce, vyřaď), **skoro nemluví** = práce v klidu, **obličej** = musí se ukazovat, **obličej ?** = může.
+3. Každou službu jde prodat i jako balíček za pevnou cenu pro 1 obor: méně schůzek, stejná práce. Cesta růstu: služba ➜ balíček ➜ produkt ➜ aplikace, bez peněz a publika začni na prvních 2.
+4. „Potom“ = co stejný klient koupí dál. Bez něj to napiš jako nevýhodu: každý měsíc bude potřeba nový klient.
+5. „Ukázka hotové věci“ je `<druh> · <věc>`, podle něj se kreslí obrázky i stránka. Druh = co kupec vidí hned: video, reklama, posts, kurz, komunita, ebook, tabulka, planovac, tisk, email, chat, hlas, agent, web, report, balicek, mapy, schuzky nebo obraz.
+6. „Jak ti zaplatí“ má každá z 10 karet: 1 věta `<co prodáš> · <kde to lidi uvidí> · <jak to koupí>`, ať je vidět cesta k penězům.
+7. **Úroveň určuje způsoby i cenu, ne to, jak vysvětluješ.** Pokročilý má techniku 4 až 5 (`otazky.md`), nebo už prodává práci z katalogu, sám nebo ve své firmě (otázky 2, 7 a 9). Jemu dej hlavně dražší práci (zakázky na míru, agenty, měsíční správu) a z ceníku řádek pro větší kupce nebo agenturu. Levnou cenu za kus nebo hodinu mu dej nejvýš u 2 karet. Málo hodin = méně klientů za vyšší cenu, ne levnější práce. Začátečníkovi nech rychlé způsoby.
+8. **Známí na každé kartě.** Důvod v „První peníze“ vysvětlí dobu přes 1. klienta: kdo z lidí, které člověk sám jmenoval (otázky 5 a 7), tady pomůže a jak. Když nikdo, napiš, odkud 1. klient přijde: tržiště, veřejné poptávky nebo jeho obsah.
 
 ## Weby, aplikace a data pro firmy
 
@@ -20,20 +21,20 @@ Potom: správa a úpravy, problém, který odkryl 1. výsledek.
 
 Způsob | Co předáš | Filtr
 ---|---|---
-Web pro firmu | Vytvoříš firmě nový web, nebo předěláš ten starý. | rychle
-Rezervační web | Vytvoříš firmě web, kde si zákazníci sami zarezervují termín. |
+Web pro firmu | Vytvoříš firmě nový web nebo předěláš starý. | rychle
+Rezervační web | Web, kde si zákazníci sami rezervují termín. |
 Prodejní stránka | Vytvoříš 1 stránku, která z návštěvníka udělá zájemce. |
 E-shop pro firmu | Vytvoříš obchodu e-shop. |
-Logo a web pro novou firmu | Nové firmě vymyslíš jméno a logo a uděláš web, který budeš spravovat. |
-Web pro online kurzy | Vytvoříš lektorovi web, na kterém prodává svoje online kurzy. |
+Logo a web pro novou firmu | Nové firmě vymyslíš jméno, logo a web, který budeš spravovat. |
+Web pro online kurzy | Web, na kterém lektor prodává online kurzy. |
 Aplikace na míru | Vytvoříš firmě 1 aplikaci místo několika programů. | měsíce
 Vlastní nástroj místo drahého předplatného | Vytvoříš firmě vlastní program, aby nic nepředplácela. |
-Přehled zákazníků | Vytvoříš firmě přehled zákazníků propojený s webem a kalendářem. | měsíce
-Přehled čísel | Vytvoříš majiteli 1 obrazovku se všemi důležitými čísly. |
-Finanční přehledy s AI | Nastavíš firmě systém, který sám chystá finanční přehledy. |
-Balíček web, CRM a reklamy | Uděláš firmě najednou web, přehled zákazníků i reklamy. |
-Správa hotového webu nebo aplikace | Každý měsíc spravuješ a vylepšuješ firmě web nebo aplikaci. |
-Příprava dat pro AI | Uklidíš firmě dokumenty a data, aby s nimi AI uměla pracovat. |
+Přehled zákazníků | Přehled zákazníků propojený s webem a kalendářem. | měsíce
+Přehled čísel | 1 obrazovka se všemi důležitými čísly pro majitele. |
+Finanční přehledy s AI | Systém, který sám chystá finanční přehledy. |
+Balíček web, CRM a reklamy | Web, přehled zákazníků i reklamy najednou. |
+Správa hotového webu nebo aplikace | Každý měsíc spravuješ a vylepšuješ web nebo aplikaci. |
+Příprava dat pro AI | Uklidíš dokumenty a data, aby s nimi AI uměla pracovat. |
 
 ## Obsah, fotky a videa pro firmy
 
@@ -45,15 +46,15 @@ Způsob | Co předáš | Filtr
 ---|---|---
 AI fotky pro firmy | Uděláš nebo vylepšíš fotky, které firma potřebuje. | rychle
 Fotky a texty pro e-shopy | Uděláš e-shopu fotky a texty ke zboží. | rychle
-Reklamní videa s AI postavou | Uděláš firmě krátká reklamní videa, ve kterých mluví AI postava. | rychle
-Videa a obrázky pro firmy | Uděláš firmě reklamní video s AI hlasem a obrázky k němu. |
+Reklamní videa s AI postavou | Krátká reklamní videa, ve kterých mluví AI postava. | rychle
+Videa a obrázky pro firmy | Reklamní video s AI hlasem a obrázky k němu. |
 Krátká videa | Z dlouhých videí tvůrce uděláš krátká videa na sítě. | rychle
-Střih a AI hlas | Stříháš tvůrcům a firmám videa a dáváš do nich AI hlas. |
-Texty s AI | Píšeš firmě texty na web, do reklam a e-mailů. |
-Automatické články na web | Nastavíš firmě web, který sám vydává články. | rychle, skoro nemluví
-Systém na pravidelné příspěvky | Nastavíš firmě systém, který sám chystá příspěvky na sítě. | skoro nemluví
-Sociální sítě pro firmu | Každý měsíc chystáš firmě příspěvky na sociální sítě. | rychle
-Správa Instagramu | Spravuješ firmě Instagram, aby se o ni zajímalo víc lidí. |
+Střih a AI hlas | Stříháš videa tvůrcům a firmám a dáváš do nich AI hlas. |
+Texty s AI | Texty na web, do reklam a e-mailů. |
+Automatické články na web | Web, který sám vydává články. | rychle, skoro nemluví
+Systém na pravidelné příspěvky | Systém, který sám chystá příspěvky na sítě. | skoro nemluví
+Sociální sítě pro firmu | Každý měsíc chystáš příspěvky na sociální sítě. | rychle
+Správa Instagramu | Spravuješ Instagram, aby se o firmu zajímalo víc lidí. |
 Pravidelné e-maily zákazníkům | Za firmu píšeš a posíláš e-maily zákazníkům. | skoro nemluví
 
 ## Noví zákazníci pro firmy
@@ -64,15 +65,15 @@ Potom: víc oborů a míst, měsíční práce.
 
 Způsob | Co předáš | Filtr
 ---|---|---
-Reklamy na Facebooku a Instagramu | Připravíš firmě reklamy na obou sítích a každý měsíc je spravuješ. | rychle
-Reklamy na Googlu a TikToku | Připravíš firmě reklamy na Googlu nebo TikToku a spravuješ je. |
-Noví zákazníci | Hledáš firmě nové zájemce o její služby a předáváš jí je. | rychle
+Reklamy na Facebooku a Instagramu | Reklamy na obou sítích a jejich správa každý měsíc. | rychle
+Reklamy na Googlu a TikToku | Připravíš a spravuješ reklamy na Googlu nebo TikToku. |
+Noví zákazníci | Hledáš firmě nové zájemce a předáváš jí je. | rychle
 Platba za každou poptávku | Přivádíš firmě poptávky a firma ti zaplatí za každou z nich. |
 Oslovování za firmu | Vedeš za firmu e-mailové kampaně na nové zákazníky. |
 Návrat starých zákazníků | Napíšeš starým zákazníkům firmy, aby se k ní vrátili. |
-Návod zdarma výměnou za e-mail | Uděláš firmě návod nebo kvíz, za který lidé nechají e-mail. |
-Měření, odkud přišel zákazník | Nastavíš firmě měření, které ukáže, která reklama přináší zákazníky. |
-Agent na hledání firem | Nastavíš firmě agenta, který hledá firmy vhodné k oslovení. | skoro nemluví
+Návod zdarma výměnou za e-mail | Návod nebo kvíz, za který lidé nechají e-mail. |
+Měření, odkud přišel zákazník | Měření, která reklama přináší zákazníky. |
+Agent na hledání firem | Agent, který hledá firmy vhodné k oslovení. | skoro nemluví
 
 ## Automatizace a agenti
 
@@ -82,24 +83,24 @@ Potom: audit započtený do zavedení, potom správa a další úpravy.
 
 Způsob | Co předáš | Filtr
 ---|---|---
-AI automatizace | Nastavíš firmě, aby se nudná ruční práce dělala sama. | rychle
-Rychlé odpovědi na poptávky | Nastavíš firmě, aby AI hned odpověděla na poptávku. |
-Přepis faktur | Nastavíš firmě, aby se údaje z faktur samy zapsaly do účetnictví. |
-Upomínky neplatičům | Nastavíš firmě, aby upomínka neplatičům odešla sama. |
-Rozdělování poptávek | Nastavíš firmě, aby každá poptávka sama došla ke správnému člověku. |
-Připomínky termínů | Nastavíš podniku, aby zákazníci den předem dostali připomínku termínu. |
-Uvítací zprávy | Nastavíš fitku nebo škole uvítací zprávy, aby noví členové neodcházeli. |
-Žádosti o recenze | Nastavíš podniku, aby skuteční zákazníci dostali prosbu o recenzi. |
-Papírování stavebních firem | Nastavíš stavební firmě, aby se papíry samy zapsaly a roztřídily. |
-Výpočet mezd | Nastavíš malé firmě agenta, který počítá mzdy. |
-Upozornění, když dochází zboží | Nastavíš obchodu upozornění, když mu ve skladu dochází zboží. |
+AI automatizace | Nudnou ruční práci za firmu dělá AI. | rychle
+Odpovědi na poptávky s AI | AI hned odpoví na poptávku. |
+Přepis faktur | AI zapíše údaje z faktur do účetnictví. |
+Upomínky neplatičům | AI posílá upomínky neplatičům. |
+Rozdělování poptávek | AI pošle každou poptávku správnému člověku. |
+Připomínky termínů | Zákazníci den předem dostanou připomínku termínu. |
+Uvítací zprávy | Uvítací zprávy pro fitko nebo školu, aby noví členové neodcházeli. |
+Žádosti o recenze | Skuteční zákazníci dostanou prosbu o recenzi. |
+Třídění dokladů stavebním firmám | AI zapíše a roztřídí doklady stavební firmy. |
+Výpočet mezd | Agent, který malé firmě počítá mzdy. |
+Upozornění, když dochází zboží | Obchod dostane upozornění na docházející zboží. |
 Převod papírů do počítače | Převedeš úřadu nebo kanceláři papíry do počítače. |
-Agent na kancelářskou práci | Nastavíš firmě agenta, který udělá práci v kanceláři za lidi. | měsíce
-Agent na nabídky | Nastavíš firmě agenta, který sám připraví cenové nabídky. | měsíce
-AI, která sama spojí data z víc aplikací | Nastavíš firmě agenta, který propojí její data. | měsíce
-Víc agentů na jednom místě | Nastavíš větší firmě několik agentů, každý má svou práci. | měsíce
-Agent za člověka, který odešel | Nastavíš malé firmě agenta na práci po člověku, který odešel. | měsíce
-Velká zakázka: AI pro celou firmu | Nastavíš AI na víc místech firmy najednou. | měsíce, mluví hodně
+Agent na kancelářskou práci | Agent udělá práci v kanceláři za lidi. | měsíce
+Agent na cenové nabídky | Agent připraví cenové nabídky. | měsíce
+AI, která sama spojí data z víc aplikací | Agent propojí data firmy. | měsíce
+Víc agentů na jednom místě | Větší firma dostane několik agentů, každý má svou práci. | měsíce
+Agent za člověka, který odešel | Agent dělá práci po člověku, který odešel. | měsíce
+Velká zakázka: AI pro celou firmu | AI na víc místech firmy najednou. | měsíce, mluví hodně
 
 ## Chatboti a asistenti
 
@@ -109,12 +110,12 @@ Potom: správa, další místo nasazení.
 
 Způsob | Co předáš | Filtr
 ---|---|---
-Chatbot na web firmy | Nastavíš firmě chatbota, který odpovídá i v noci. |
-Hlasový asistent na telefon | Nastavíš firmě asistenta, který zvedne telefon, když nikdo nemůže. |
-Odpovědi zákazníkům mimo pracovní dobu | Nastavíš firmě AI, která odpoví večer a o víkendu. |
-Asistent na zprávy na Instagramu a Facebooku | Nastavíš koučovi nebo firmě AI, která odpovídá na zprávy. |
-Asistent, který zná dokumenty firmy | Nastavíš firmě AI asistenta, který zaměstnancům odpovídá z jejích dokumentů. |
-AI asistent podle metody kouče | Nastavíš koučovi AI asistenta, který lidem radí podle jeho metody. |
+Chatbot na web firmy | Chatbot, který odpovídá i v noci. |
+Hlasový asistent na telefon | Asistent zvedne telefon, když nikdo nemůže. |
+Odpovědi zákazníkům mimo pracovní dobu | AI odpoví večer a o víkendu. |
+Asistent na zprávy na Instagramu a Facebooku | AI odpovídá koučovi nebo firmě na zprávy. |
+Asistent, který zná dokumenty firmy | AI odpovídá zaměstnancům z dokumentů firmy. |
+AI asistent podle metody kouče | AI asistent radí lidem podle metody kouče. |
 
 ## Práce pro agentury a portály
 
@@ -124,10 +125,10 @@ Potom: víc zakázek měsíčně od stejné agentury.
 
 Způsob | Co předáš | Filtr
 ---|---|---
-Práce pro agentury pod jejich značkou | Pro agenturu vytváříš zakázky, které prodá pod svým jménem. |
+Práce pro agentury pod jejich značkou | Děláš zakázky, které agentura prodá pod svým jménem. |
 Reklamy pro agentury | Spravuješ reklamy na Facebooku a Instagramu pro klienty agentury. |
 Seznamy firem pro agentury | Připravíš agentuře seznamy firem, které může oslovit. | skoro nemluví
-Zakázky z webů pro freelancery | Na webech pro freelancery se hlásíš na zakázky firem. |
+Zakázky z webů pro freelancery | Hlásíš se tam na zakázky firem. |
 
 ## Poradenství a školení
 
@@ -153,8 +154,8 @@ Způsob | Co předáš | Filtr
 ---|---|---
 Domlouvání schůzek | Zavoláš zájemcům, kteří se firmě sami ozvali, a domluvíš jim schůzku. | mluví hodně, obličej ?
 Prodej za jinou firmu | Vedeš za firmu prodejní hovory a dostáváš provizi z obchodů. | mluví hodně, obličej
-Zakázku prodáš ty, udělá ji někdo jiný | Prodáš firmě zakázku, udělá ji freelancer s AI a rozdíl v ceně je tvůj. | rychle, mluví hodně, obličej ?
-Doporučení | Doporučíš klienta jiné firmě a dostaneš provizi z jeho plateb. | mluví hodně, obličej ?
+Zakázku prodáš ty, udělá ji někdo jiný | Prodáš zakázku, udělá ji freelancer s AI a rozdíl v ceně je tvůj. | rychle, mluví hodně, obličej ?
+Doporučení | Doporučíš klienta jiné firmě a máš provizi z jeho plateb. | mluví hodně, obličej ?
 Předání zakázky, kterou neumíš | Zakázku, kterou neumíš, předáš specialistovi za provizi. | mluví hodně, obličej ?
 Propojíš klienta s dodavateli | Propojíš klienta s dodavatelem, který ti za něj zaplatí odměnu. | mluví hodně, obličej ?
 Přeprodej aplikace | Koupíš hotovou aplikaci a prodáš ji klientovi dráž pod svým jménem. | mluví hodně
@@ -173,7 +174,7 @@ Jednoduchá hra | Vytvoříš hru a vyděláš na prodeji nebo nákupech v ní. 
 Fyzický produkt | Necháš vyrobit 1 věc a prodáváš ji přes vlastní e-shop. | měsíce, skoro nemluví
 Aplikace na předplatné | Vytvoříš aplikaci, za kterou ti lidé platí předplatné. | měsíce, skoro nemluví
 Aplikace pro jeden obor | 1 aplikaci prodáváš mnoha firmám nebo obcím ze stejného oboru. |
-Pronájem tvé aplikace jiným firmám | Pronajímáš firmám svůj hotový systém pod jejich jménem a logem. | měsíce
+Pronájem tvé aplikace jiným firmám | Firmám pronajímáš svůj systém pod jejich jménem a logem. | měsíce
 Aplikace pro agentury | Prodáváš agenturám nástroj, který nabízejí svým klientům pod svým jménem. | měsíce
 
 ## Obsah a publikum
@@ -185,7 +186,7 @@ Potom: vlastní nebo cizí produkt za provizi, u komunity osobní pomoc.
 Způsob | Co předáš | Filtr
 ---|---|---
 Vlastní kanál | Budeš točit naučná videa a divákům prodávat služby nebo produkty. | měsíce, mluví hodně, obličej
-YouTube bez obličeje | Vedeš YouTube kanál s AI obrazem a AI hlasem a divákům prodáváš vlastní produkt. | měsíce, skoro nemluví
+YouTube bez obličeje | Vedeš kanál s AI obrazem i hlasem a divákům prodáváš vlastní produkt. | měsíce, skoro nemluví
 AI influencer | Vytvoříš postavu na sítě a značky ti zaplatí za reklamu. | měsíce, skoro nemluví
 Profil bez obličeje | Vedeš profil na 1 téma a sledujícím prodáváš digitální produkt. | měsíce, skoro nemluví
 Placená komunita | Budeš vést skupinu a lidé ti budou každý měsíc platit za členství. | měsíce, obličej

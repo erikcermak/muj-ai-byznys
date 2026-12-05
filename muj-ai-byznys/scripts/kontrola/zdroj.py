@@ -1,6 +1,7 @@
 """Source rows for V1 (lekce-kontrola.json row `zdroj`): a lesson row that must stand on opened pages holds at least
 `min` different full links in its block, the row plus the lines indented under it (`prvni.min` on the first
-`prvni.karty` cards of its section, `odhad` when the block says odhad, `nebo` rows' links count too). D1 proves each
+`prvni.karty` cards of its section, `odhad` when the block says odhad, `nebo` rows' links count too; Rychlý `jinak`:
+past the first cards that text in the row's block stands in for the links). D1 proves each
 link; this only counts. „Doplníš:“ stands in from the step's 2nd check on (the model was told to search), or on the
 1st while najdi has recorded no network (najdi.BEZ_SITE)."""
 import re
@@ -8,12 +9,18 @@ from pathlib import Path
 
 from adresy import klic, odkazy
 from najdi import BEZ_SITE
-from radky import bez_vs
+from radky import ODHAD_PROC, bez_vs
 
 DOPLNIS = "Doplníš:"
 NAPOVEDA = ("V řádku „**%s:**“ je odkazů na různé otevřené stránky %d, potřeba je aspoň %d. Vyhledej a otevři stránku "
             "toho, kdo to prodává, dělá nebo píše (`vyzkum.md`, Náhradní cesty 1–4), najdi na ní větu přes "
             "`stranka.py --najdi` a její odkaz dej do řádku. „Doplníš:“ napiš, jen když ani to nevyšlo.")
+RYCHLE = ("V řádku „**%s:**“ je odkazů na otevřené stránky %d, potřeba je aspoň %d. Máš-li větu s cenou v uložených stránkách, dej "
+          "její odkaz. Jinak nech „odhad, protože …“ beze změny a nic dalšího nehledej.")
+def napoveda(r):
+    return RYCHLE if r["zdroj"].get("jinak") else NAPOVEDA
+
+
 _ODHAD = re.compile(r"\bodhad", re.I)
 
 
@@ -52,9 +59,12 @@ def slabe(plan, hits, radek, zdroje=None, pokus=1):
             at, own = _blok(body, radek(r))
             block = own + [l for lab in z.get("nebo", ()) for l in _blok(body, radek({"emoji": "", "prefix": lab}))[1]]
             urls = {klic(u) for l in block for u in odkazy(l)}
-            need = z["prvni"]["min"] if "prvni" in z and pos < z["prvni"]["karty"] else z["min"]
+            first = "prvni" in z and pos < z["prvni"]["karty"]
+            need = z["prvni"]["min"] if first else z["min"]
             if "odhad" in z and any(_ODHAD.search(l) for l in own):
                 need = max(need, z["odhad"])
+            if z.get("jinak") and (not first or pokus > 1) and any(ODHAD_PROC.search(l) for l in own):
+                continue
             if len(urls) < need and not (down and any(DOPLNIS in l for l in own)):
                 out.append((i + 1 + at, r, len(urls), need))
     return out

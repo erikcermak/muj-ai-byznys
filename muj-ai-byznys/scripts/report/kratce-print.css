@@ -1,127 +1,141 @@
-@page{size:A4;margin:12mm}
+/* Paper of the short page: A4, <= 8 pages. Laptop columns at paper size (the paper is narrower than the phone breakpoint).
+Left out: menu, slider, arrows, zoom, the folds of the way cards and of the ads. Offer folds and questions are printed open. */
+@page{size:A4;margin:10mm}
 @media print{
-  body{font-size:9.6pt;line-height:1.5}
-  .zoom-i,.band-acts{display:none!important}
-  .band .url{display:block;flex-basis:100%;margin:0;font-size:9pt;color:var(--blue-ink)}
-  .band .url span{display:block}
-  .k-wrap{padding:0}
-  .k-wrap main{max-width:none}
-  .sheet{padding:0;break-after:page}
-  .sheet.keep,#priklady,#start,#jak{break-after:auto}
-  #mapa{break-inside:avoid}
-  #priklady+#start{break-before:page}
-  #kolik{margin-top:4mm}
-  #kolik .folio,#start .folio{display:none}
-  #kolik .most{break-before:page;margin-top:0}
-  #start{margin-top:7mm}
-  .folio{padding:0 0 2.2mm;margin-bottom:5mm;font-size:8pt}
-  .folio b{font-size:9pt}
-  :where(.sheet) h2{font-size:26pt}
-  .stand{font-size:10.5pt;margin-top:2.5mm}
-  .k-wrap .zoom{background:none}
-  .g,.months li,.stats li,.band,.c-result,.other,.graf,.months,.crit,.makes li,.road li,.pole,.cat tr{break-inside:avoid}
-  .c-photo .note,.g .note,.other .note{font-size:7.2pt;margin-top:1mm}
-  /* the cover fills 1 A4 page: text left, picture right (Chrome lays every page out at the first page's width,
-     so the cover keeps the 12mm margin instead of bleeding) */
-  .cover{height:272mm;grid-template-columns:78mm minmax(0,1fr);column-gap:8mm;padding:0;overflow:hidden}
-  .cover:not(:has(.c-photo)){grid-template-columns:minmax(0,1fr);max-width:none}
-  .c-result{margin-top:6mm;padding:5mm 5.5mm}
-  .c-lines{align-self:end;margin:0}
-  .c-photo{height:272mm;display:flex;flex-direction:column;margin:0}
-  .c-photo>div{display:flex;flex-direction:column;height:100%}
-  .c-photo .zoom{flex:1;min-height:0}
-  .c-photo .zoom img{width:100%;height:100%;object-fit:cover}
-  .c-photo .note{margin:0;padding-top:2mm}
-  .c-txt h1{font-size:40pt;padding-top:6mm}
-  .c-sub{font-size:14pt;margin-top:3mm}
-  .c-sum{font-size:11pt;margin-top:5mm}
-  .c-result .when{font-size:10pt}
-  .c-result .big{font-size:34pt;margin:1.5mm 0 2mm}
-  .c-result .big span{font-size:12pt}
-  .c-result .goal{font-size:9.6pt}
-  .c-result .g5{font-size:8.6pt;margin-top:2.5mm;padding-top:2.5mm}
-  .c-lines a{padding:2.2mm 0;min-height:0}
-  .c-lines .t{font-size:11.5pt}
-  /* pictures + money */
-  #priklady h2{font-size:28pt}
-  #priklady>.stand{font-size:11pt}
-  .gal{gap:3.5mm 4mm;margin-top:4mm;width:150mm}
-  .cap{font-size:10pt;margin-top:1.4mm}
-  .g0 .cap{font-size:12.5pt}
-  #kolik-h{font-size:22pt;border-top:.3mm solid var(--ink);padding-top:4mm}
-  #kolik>.stand{font-size:10pt;margin-top:1.5mm}
-  .money{grid-template-columns:86mm 1fr;gap:7mm;margin-top:2mm}
-  .months li{font-size:9pt;padding:1.8mm 0;grid-template-columns:17mm 1fr;gap:3mm}
-  .months b{font-size:9.6pt}
-  .m-ne{font-size:8pt;margin-top:1.5mm}
-  .sheet .band,#komunita{margin-top:5mm;padding:5mm 6mm;border-radius:2mm}
-  .band :is(h2,.most-h){font-size:14pt}
-  .band-logo{width:9mm;height:9mm;border-radius:2mm}
-  /* start */
-  .lede{font-size:19pt;max-width:none}
-  .f-grid{gap:9mm;margin-top:6mm;grid-template-columns:82mm 1fr}
-  .f-label{font-size:8.6pt}
-  .pull{font-size:15pt}
-  .f-offer .price{margin-top:3.5mm;padding-top:2.5mm}
-  .price .big{font-size:24pt}
-  .price .per{font-size:10pt}
-  .f-ai{font-size:9.4pt;margin-top:2.5mm}
-  .ico{width:4.5mm;height:4.5mm}
-  .f-pay{font-size:9.4pt;margin-top:2mm}
-  .crit{margin-top:3.5mm}
-  .crit li{padding:1.8mm 0 2mm}
-  .ck{font-size:7.6pt}
-  .cv{font-size:10.5pt}
-  .f-h{font-size:13pt}
-  .makes{margin-top:1mm}
-  .makes li{padding:2mm 0}
-  .makes b{font-size:10.5pt}
-  .makes span{font-size:8.8pt}
-  .stats{margin-top:3.5mm;gap:3mm}
-  .stats li{padding:3mm 3.5mm}
-  .sk{font-size:8.2pt}
-  .stats b{font-size:15pt;margin-top:.6mm}
-  .ss{font-size:7.6pt}
-  /* ways + map */
-  #moznosti h2{font-size:21pt}
-  #moznosti .stand{font-size:9.4pt;margin-top:1.5mm}
-  #moznosti .cat{margin-top:2.5mm;font-size:7.6pt;line-height:1.25}
-  #moznosti .cat thead th{padding:0 1.4mm 1mm;font-size:7pt}
-  #moznosti .cat th.w,#moznosti .cat td{padding:.9mm 1.4mm}
-  .w-t .nm{font-size:8.6pt}
-  .cat .cv{font-size:8pt}
-  .cat .d{width:5mm;height:5mm;font-size:7.5pt}
-  .mine{margin-top:.6mm;padding:0 2mm;font-size:6.5pt}
-  .bar{width:1mm;height:1.4mm}.bar+.bar{height:2.2mm}.bar+.bar+.bar{height:3mm}
-  .map-s{margin-top:3mm}
-  .map-s .map-h{font-size:16pt}
-  .map-s .pole{margin-top:2mm}
-  .map-h{break-after:avoid}
-  #moznosti .zp-s{font-size:7pt}
-  #moznosti .pole{gap:2mm}
-  #moznosti .pf{padding:1.6mm 2.2mm}
-  #moznosti .pc-l{gap:1mm}
-  #moznosti .pf-h{font-size:9.5pt}
-  #moznosti .pc{font-size:7.6pt;padding:.8mm 2mm}
-  #moznosti .pole-ax,#moznosti .pf-d{font-size:7.2pt}
-  /* other offers, roadmap, last band */
-  .obory-h{font-size:18pt}
-  .others{gap:6mm;margin-top:3mm;grid-template-columns:1fr 1fr}
-  .other{gap:3.5mm;grid-template-columns:1fr 1fr}
-  .other .who{font-size:8.2pt}
-  .other .nm{font-size:11pt}
-  .other .pr{font-size:9.2pt;margin-top:1mm}
-  #jak{margin-top:9mm}
-  #jak h2{font-size:28pt}
-  #jak>.stand{font-size:12pt;margin-top:2.5mm}
-  .road{margin-top:8mm;grid-template-columns:repeat(5,1fr)}
-  .road li{padding:0 5mm 0 0}
-  .road li::before{left:12mm;top:5.5mm;height:1mm}
-  .road .k{width:12mm;height:12mm;font-size:15pt}
-  .road p{font-size:11.5pt;line-height:1.28;margin-top:4mm}
-  .road .road-d{font-size:8.6pt;margin-top:1.5mm}
-  #komunita{margin-top:10mm;padding:9mm 10mm 10mm}
-  #komunita h2{font-size:24pt}
-  #komunita .band-logo{width:15mm;height:15mm;border-radius:3mm}
-  #komunita .url{margin-top:2mm;font-size:12pt;color:#fff}
+*,:before,:after{transition:none!important;animation:none!important}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:8.5pt;line-height:1.4;overflow:visible}
+.nav,.lst,.calc,.pn,.pnav,.tgl,.arr,.tip,.zoom-i,.zoom-d,.bub,.coins span,.hint,.big .ln,.big .fold,.atx .fold,.nav-l{display:none!important}
+.wrap{max-width:none;padding:0 .5mm}
+section,.hero{padding:0 0 4mm}
+h2{padding-top:1.5mm;font-size:20pt;break-after:avoid}
+.lead{max-width:none;font-size:9.5pt;margin-top:1mm;break-inside:avoid;break-after:avoid}
+h3{break-after:avoid}
+.o3,.mis,.cta,.kend,.big,.duo{border-width:1.5pt;border-radius:4mm}
+.o3.me{border-width:2.5pt}
+.b1,.b2{width:auto;min-height:0;padding:1.5mm 5mm;font-size:9pt}
+.si{width:5mm;height:5mm}
+.ln,.hero .ln{gap:6mm;margin:2mm 0 0;padding:1mm 0}
+.ln .b1{flex:none}
+.ln p{font-size:10pt}
+.hero .ln{flex-wrap:nowrap;gap:4mm}
+.hero .ln p{font-size:9pt}
+.note{font-size:6.5pt;margin:0}
+
+.hero h1{font-size:26pt;white-space:normal}
+.hero .lead{order:0;font-size:9.5pt;margin:1mm auto 3mm;max-width:none}
+.map{margin-right:15px;break-inside:avoid}
+
+.pl4 .qd{display:block}
+.pl4 .qh,.pl4 .qh+p{display:block;white-space:normal;overflow:visible}
+.pl4 .qh{padding:0;font-size:12pt;text-align:left}
+.pl4 .qh+p{margin:0 0 2.5mm;font-size:7.5pt;line-height:1.3}
+.pl4 .pin{padding:1.5mm 2mm;font-size:8pt;line-height:1.3}
+
+.md{display:block;margin-top:3mm}
+.js .trk,.trk{display:block;height:auto!important;margin:0;padding:0;overflow:visible}
+.big,.js .big{display:block;margin:0 0 2mm;padding:2mm 2.5mm;break-inside:avoid}
+.top{display:grid;grid-template-columns:21mm minmax(0,1fr);gap:4mm}
+.pic .zoom img{aspect-ratio:1}
+.tx{gap:.3mm}
+.big h3{font-size:13pt;gap:2mm}
+.no{width:6mm;height:6mm;font-size:10pt}
+.facts{grid-template-columns:repeat(4,auto);gap:0 4mm;font-size:8pt}
+.facts dt,.facts .sm{font-size:7pt}
+.pay,.pod .pay{font-size:11pt}
+.duo{grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-top:1mm}
+.duo h4{margin:0 0 .5mm;font-size:8pt}
+.duo .ico{width:3.5mm;height:3.5mm}
+.d1,.d2,.d1+.d2{padding:1mm 3mm}
+.d1+.d2:before{display:none}
+.duo blockquote{font-size:8pt;line-height:1.35}
+
+.o3w{grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;margin:3mm 0}
+.o3-1{grid-template-columns:minmax(0,1fr)}
+.o3{padding:3mm}
+.o3i{margin-bottom:2mm}
+.o3i .zoom{border-width:1pt;border-radius:2mm}
+.o3i img{height:42mm;object-fit:cover;object-position:top}
+.o3b,.o3s,.o3 h3{min-height:0}
+.jak,.o3f dd{font-size:7.8pt;line-height:1.35}
+.kd .ico{width:3mm;height:3mm}.facts.o3f{grid-template-columns:minmax(0,1fr);margin:1mm 0}
+.o3 h3{font-size:12pt;margin:.5mm 0}
+.o3v{font-size:7pt;padding:.5mm 2mm}
+.o3b,.o3s,.pol li,.o3h,.o3t,.o3u,.o3n,.o3g p+p{font-size:7.8pt;line-height:1.35}
+.o3h{margin-top:1.5mm}
+.pol li{padding:1mm 0;gap:2mm}
+.o3o{font-size:6.8pt}
+.o3t{padding:1mm 0;gap:0 2mm}
+.plus .pay{font-size:15pt}.plus .pu,.plus .sm{font-size:7.8pt}
+.js .o3 .fold{display:block;opacity:1;visibility:visible;margin:0}
+.o3g{gap:1.5mm;padding:2mm 0 0}
+/* an offer breaks only under its price */
+.o3i,.pol,.pol li,.plus,.o3g>div{break-inside:avoid}
+.o3>:not(.fold,.o3u,.pol,.facts){break-after:avoid}
+
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm;margin-top:2mm;padding:0;overflow:visible}
+.ad{width:auto;break-inside:avoid}
+.ad figcaption{gap:1mm;padding-bottom:1mm;font-size:6.5pt}
+.ad figcaption img{width:3mm;height:3mm}
+.mta{font-size:6.2pt;line-height:1.3;border-radius:2mm}
+.mh{gap:1mm;padding:1.2mm}
+.mh svg,.ia svg{width:3mm;height:3mm}
+.av{width:5mm;height:5mm;font-size:7pt}
+.sp,.fbb div span{font-size:5.5pt}
+.atx{padding:0 1.2mm 1mm}
+.atx p{margin:0 0 .5mm}
+.fbb,.igc{gap:1mm;padding:1.2mm}
+.acta{padding:.8mm 1.2mm;border-radius:1mm;font-size:5.8pt}
+.act{padding:1mm 1.2mm;font-size:5pt}
+.act svg{display:none}
+.sbt{bottom:2mm}
+.sbt span{padding:1mm 3mm;box-shadow:none}
+
+.miw{display:grid;grid-template-columns:repeat(auto-fit,minmax(50mm,1fr));gap:4mm;margin:3mm 0 0;padding:0;overflow:visible}
+.mis{padding:2.5mm 3mm;break-inside:avoid}
+.mis h3{font-size:10.5pt;gap:2mm;padding:0}
+.pis{width:6mm;height:6mm}
+.mis li{gap:2mm;margin-top:1.5mm}
+.mik{width:5mm;height:5mm}
+.mik svg{width:4mm;height:4mm}
+.mna,.mna~p{font-size:8pt;line-height:1.35}
+.cta{margin-top:3mm;padding:3mm 5mm;gap:4mm;flex-wrap:nowrap;break-inside:avoid}
+.cta>div:first-child{flex:1 1 0}
+.cta>div>p{margin-top:1mm;font-size:10pt}
+.bt{width:auto;gap:1mm}
+.sk2 .si{width:6mm;height:6mm}
+.mlc,.kend .mlc{margin-top:1mm;font-size:7.5pt}
+
+.aps{gap:2mm 3mm;margin-top:2mm}
+.aps li{width:calc(25% - 2.5mm);padding:1mm;break-inside:avoid}
+.apl{width:10mm;height:10mm;margin-bottom:1mm}
+.apl img{width:9mm;height:9mm}
+.aps h3{font-size:9.5pt}
+.aps p,.aps .akd{margin:0;font-size:7.8pt}
+
+.road{margin:2mm 0 3mm;padding-top:9mm;break-inside:avoid}
+.way{display:block;top:9mm;height:38mm}
+.way path{stroke-width:10}
+.cesta{display:grid}
+.cesta li,.cesta li:nth-child(even),.cesta .cil,.cesta .cil:nth-child(even){--bx:-50%;display:block;padding:0 2mm;text-align:center}
+.cesta li:nth-child(even),.cesta .cil:nth-child(even){padding-top:21mm}
+.sg{display:none}
+.cesta li>div,.cesta .cil>div{padding:0}
+.uz,.cil .uz{width:13mm;height:13mm;margin:2mm auto 1mm;border-width:1mm;font-size:14pt}
+.cesta h3{font-size:9pt}
+.cesta p{margin:0;font-size:7.8pt}
+.coins,li:nth-child(even)>.coins{left:50%;top:0}
+
+#dotazy{break-inside:avoid}
+.faq{max-width:none;margin-top:2mm;columns:2;column-gap:8mm}
+.faq details{break-inside:avoid;padding:1mm 0}
+summary{padding:0;font-size:9.5pt}
+summary .chev{display:none}
+.faq p{padding:0;font-size:8pt}
+.faq details::details-content{block-size:auto!important;opacity:1!important;content-visibility:visible!important}
+.kend{padding:2mm 4mm;break-inside:avoid}
+.kend h2{margin:0 auto 2mm;padding:0;font-size:13pt}
+.kbt{gap:4mm}
+.kgar{margin-top:1mm;max-width:none}
+.kgar b{font-size:10pt}
 }

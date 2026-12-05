@@ -11,6 +11,7 @@ Platí pro každý krátký text, který kupující uvidí: nadpisy na obrázcí
 - Bez rodu: „Pomůžu vám“, ne „Rád vám pomůžu“. „Nestíháte telefon?“, ne „Jste přetížený?“. „Mám hotovo“, ne „Udělal jsem“.
 - Nepředpokládej, co kupující má nebo dělá. Popiš situaci, kterou zná. U firmy je to situace jejích zákazníků.
 - Nikdy SMS, WhatsApp, vrácení peněz, hvězdičky, hodnocení, „spokojení zákazníci“, počty klientů, jména lidí ani značky. Žádné chvály s „nej“: „nejlepší“, „nejrychlejší“, „nejlevnější“, „nejmodernější“. Potvrzení chodí e-mailem.
+- Jediná výjimka: na obrázku možnosti (část 5) smí být 5 hvězdiček ★ bez čísla a počtu a recenze z přínosů plánu, recenzent jen iniciála („M.“). Hlídá to `obrazky_texty`, režim `plocha`.
 - Žádné pomlčky. Číslice, uvozovky „…“, 9 900 Kč, 5 %, 19. 7. Vykřičník nejvýš 1 na celou reklamu.
 - „spravovat“ a „správa“, nikdy „hlídat“.
 
@@ -32,7 +33,7 @@ Platí pro každý krátký text, který kupující uvidí: nadpisy na obrázcí
 1. Háček: otevřená otázka na chvíli, kterou kupující zná z práce nebo ze svého dne. Začni třeba „Znáte ten pocit, když…?“, „Kolikrát se vám stalo, že…?“ nebo „Co kdyby…?“. Popiš problém číslo 1 jeho slovy a konkrétní chvíli, ne obecně „neefektivní komunikaci“.
 2. 1 řádek, co ho to stojí, a 1 řádek, co se změní. Slib jen to, co nabídka dělá.
 3. Co dostane: 2 až 4 odrážky s ✅, v nich části a bonusy z nabídky doslova.
-4. 💰 cena, 🛡️ garance a ⏳ omezení, každé jako vlastní blok. Garance začne „🛡️ Garance:“ (SK „🛡️ Garancia:“) a nese slib, čísla a podmínku z karty nabídky („Platí, když …“), zkráceně smí, každá podmínka v ní zůstane. Oslovuje kupujícího jako celá sada; totéž je v `offer.guarantee`. Na obrázek reklamy dej radši cenu, garance s podmínkou se tam nevejde. Emoji je jen na 1. řádku bloku, další řádky bloku jsou bez něj.
+4. 💰 cena, 🛡️ garance a ⏳ omezení, každé jako vlastní blok. Garance začne „🛡️ Garance:“ (SK „🛡️ Garancia:“) a nese slib, čísla a podmínku z karty nabídky („Platí, když …“), zkráceně smí, každá podmínka v ní zůstane. Oslovuje kupujícího jako celá sada; totéž je v `offer.guarantee`. Na obrázek reklamy dej radši cenu, garance s podmínkou se tam nevejde. Cena ze 2 částí jmenuje obě: „N Kč jednorázově za nastavení a M Kč měsíčně za údržbu“. Emoji je jen na 1. řádku bloku, další řádky bloku jsou bez něj.
 Každá reklama a příspěvek jedné nabídky má jiný háček: jiná chvíle, jiná otázka. Příspěvek `promo` má místo odrážek 1 tip, který kupující může udělat ještě dnes.
 Špatně: „Zákazníci se objednají sami.“ nebo „Ztrácíte rezervace kvůli neefektivní komunikaci?“ ➜ Dobře:
 ```
@@ -106,3 +107,14 @@ Než napíšeš brief, projdi při přemýšlení každý text zvlášť, jako b
 - „dáva zmysel“ ➜ „má zmysel“, „na dennej báze“ ➜ „denne“. „Povedzme si to na rovinu“ vynech.
 - Číslice a slovo spoj spojovníkem: „3-krát“. Rozsah piš s „až“: „7 až 14 dní“.
 - „Nielen…, ale aj“ je normální slovenština, nech ji.
+
+## 5. Obrázky možností: kde výsledek žije
+Fotka možnosti ukáže HOTOVÝ výsledek služby tak, jak ho klient opravdu vidí. `python3 "<složka skillu>/scripts/obrazky_moznosti.py" "<plán>" --texty` zapíše `muj-ai-byznys-obrazky/m/obrazovky.json`: u každé možnosti fakta v `z_planu` a místa ✍ DOPLŇ. Vyplň všech 10, s klíčem i bez: podle záznamu se kreslí i fotí. Každá možnost je služba s AI. Proto nejdřív `uvaha`, pak teprve obrázek:
+- `uvaha`, 4 krátké odpovědi z `z_planu`, každá nejvýš 25 slov. `co_delas`: co člověk dělá a s jakým AI nástrojem. `vysledek`: co klient dostane. `kde`: kde to klient vidí nebo používá. `obrazek`: jaký obrázek to tedy ukáže. Úvaha se nekreslí, jen vede výběr. „AI fotky bytů“ = fotky upravené AI v inzerátu na portálu, nikdy fotograf s foťákem. „Školení AI“ = lektor u plátna s AI chatem.
+- Vyber nejvěrohodnější obrázek: skutečnou obrazovku, nebo chvíli ze života. Obrazovka není výchozí volba.
+- `platforma`: skutečná platforma, kde výsledek žije (Airbnb, Sreality, Booking.com, Facebook, Instagram, Google Maps, TikTok…), nebo prázdné. Obrázek pak ukáže její skutečný vzhled i logo. Je jen místo, nikdy prodejce ani partner. Výrobce zařízení (Apple…) nikdy.
+- `plocha`: místo nebo chvíle, nejvýš 12 slov („detail inzerátu bytu na Sreality“, „workshop v zasedačce firmy“). Značku smíš jen tu z `platforma`.
+- `vzor`: `zivot` = skutečná scéna s lidmi (školení, předání, výsledek v ruce), lidé vymyšlení, nikdy známá osoba. Hotový vzhled obrazovky, když sedí (`fb-prispevek`, `google-profil`, `posta-schranka`, `tabulka-aplikace`…): hlasový asistent `telefon-hovor`, AI agent `agent-tok`, chatbot na webu klienta `chat-web-klient`. U obrazovky smí `plocha` zůstat prázdná. Prázdné = volná obrazovka, ta s `platforma` kreslí tu platformu.
+- `scena`: 1 až 2 věty, co je na obrázku, nejvýš 45 slov. Musí ukázat výsledek z `uvaha.vysledek`, ne obecnou ruční práci.
+- `texty`: slova na obrázku, každé s `kde` (např. „nadpis inzerátu“, „flipchart“, „přepis volající“, „předmět e-mailu“, „pole trasa“, „tlačítko“; kresba je dá na to místo) a `text` nejvýš 14 slov, celkem nejvýš 40. Bez značek, i bez té z `platforma` (logo nakreslí sama). Fakta jen ze `z_planu`, čísla jen z plánu, místa jako v plánu („v Plzni“), lidé jen jako druh firmy nebo iniciála, jiné firmy nikdy.
+Pak `--texty` znovu: chybu oprav, prázdná ✍ nechá kreslit podle druhu možnosti. Obrázek se koupí znovu, jen když se záznam změní.

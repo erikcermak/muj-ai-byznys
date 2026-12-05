@@ -8,6 +8,7 @@ the same stack, compact, below it.
 """
 from obrazky_nabidka import SCENES
 from obrazky_obrazovka import previews, split_areas
+from obrazky_texty import MONEY, norm
 
 from kresleni import scena, zarizeni
 from kresleni.platno import WHITE, last_word, mix, width
@@ -53,7 +54,11 @@ def _stack(c, x, y, w, areas, k, compact):
         elif role == "price":
             size = s(.13 if not compact else .1)
             cy += size * .12
-            cy = c.text(x + w / 2, cy, w, t, size, 700, anchor="middle", lines=2, lh=1.0) + size * .12
+            m = MONEY.match(norm(t))
+            big, label = (m.group(0), norm(t)[m.end():].strip()) if m else (t, "")  # „jednorázově za nastavení“ small under it
+            cy = c.text(x + w / 2, cy, w, big, size, 700, anchor="middle", lines=2, lh=1.0) + size * .12
+            if label:
+                cy = c.text(x + w / 2, cy, w, label, s(.032), 700, c.p["accent_text"], anchor="middle", lines=2) + s(.032) * .35
         elif role in ("price_monthly", "first_year"):
             size = s(.032)
             cy = c.text(x + w / 2, cy, w, t, size, 400, c.p["muted"], anchor="middle", lines=2) + size * .35

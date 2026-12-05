@@ -15,6 +15,7 @@ Platí v krocích `K01-P21` a `papiry`. Vyber 1 cestu a 1 nástroj podle toho, c
 - **Firmám se fakturuje.** Firma chce fakturu kvůli účetnictví, a tak u služeb firmám začni fakturou a převodem. U měsíční správy vyber jen 1: opakovanou fakturu, nebo Stripe předplatné s automatickou platbou kartou.
 - **Lidem se prodává kartou.** Člověk z ulice fakturu nechce, chce zaplatit 2 kliknutími.
 - **DPH u digitálních produktů do EU** je složitá, protože se platí podle země kupujícího. Proto začátečníkovi doporuč prodejce, který DPH řeší za něj (anglicky „merchant of record“), a řekni to 1 větou.
+- **Cena na 90.** Vlastní cena končí na 90 (490, 1 290) nebo je to celý tisíc. Cizí cenu, cíl a výpočet nech přesně.
 - **Peníze až po podpisu.** U zakázky nad 10 000 Kč vždy písemná objednávka nebo smlouva a záloha předem.
 - **Oddělený účet.** Živnostníkovi stačí i osobní účet, ale kvůli přehledu o penězích doporuč zvláštní účet na podnikání. S.r.o. musí mít účet firmy.
 - Pro Slovensko platí totéž, jen fakturu vystav podle slovenských pravidel ze `zalozeni-cz-sk.md`.

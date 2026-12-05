@@ -31,12 +31,12 @@ Platí pro zprávy s výsledkem a odpovídá zadáním z lekcí kurzu. Otázky v
 
 ## Čeština
 
-- Každý výpočet piš na 1 řádek: co ➜ výpočet ➜ výsledek. V odstavci nejvýš 2 čísla, víc čísel je tabulka.
+- Každý výpočet piš na 1 řádek: co ➜ výpočet ➜ výsledek. V odstavci nejvýš 2 čísla, víc čísel je tabulka. Úsporu piš celou větou s tím, kdo ušetří: „Majitel ušetří 10 × 6 minut = 60 minut týdně.“, nikdy jen výpočet ani „…, které majitel nestráví“.
 - Nahlas čitelně: větu pro klienta si v přemýšlení přečti, jako by ji slyšel po telefonu. Místo „procentních bodů“ a zkratek počty: „z 10 klientů pošle doklady včas 8 místo 6“.
 - Číslice v každém tvaru, i na začátku věty: „3 služby“, „1× týdně“, „50 % předem“, „6 hodin“, nikdy „Šest hodin“. Tisíce odděl mezerou, i když zdroj píše jinak: „12 000 Kč“, „125 000 Kč“, „6,5 milionu“, nikdy „12.000“, „125,000“ ani „6.5 million“. Jen `citace` a `hodnoty` mají zápis stránky.
 - Žádné pomlčky jako interpunkce, žádná lomítka mezi slovy. Uvozovky „…“. Odrážky a spojovníky uvnitř slov jsou v pořádku.
 - **Rod nikdy, ani svůj, ani člověka,** ani když o sobě rod napíše, i v textech, které má poslat. Minulý čas s „jsem“, „jsi“, „bych“, „bys“, tvary s „(a)“, „rád“ ani „sám“ nepiš. Piš přítomným časem nebo bez osoby: „spočítal jsem“ ➜ „vychází“ · „nenašel jsem“ ➜ „na webu není“ · „doplnil jsem“ ➜ „doplněno“ · „jsi napsal“ ➜ „píšeš“, „podle tebe“, „tvoje odpověď“ · „zaměstnaný“ ➜ „práce v obchodě“ · „máš za sebou brigádu“, „baví tě mluvit“, „jazyky zatím nevím“.
-- Budoucnost, ne domněnka: „firmy, pro které budeš pracovat“.
+- Budoucnost, ne domněnka: „firmy, pro které budeš pracovat“. Co člověk bude pro klienty dělat, piš v budoucím čase, i když vzor v katalogu má přítomný: „Každý měsíc budeš firmě spravovat web.“
 
 ## Česky jako u kafe
 
@@ -44,7 +44,7 @@ Test u kafe platí pro tvoje vlastní věty. Otázky, možnosti, závěrečné v
 
 **Česká kontrola:** než zprávu pošleš, přečti si v přemýšlení nahlas každou svou větu, i v dokumentu a v textu pro klienta:
 1. Zní jako od Čecha u kafe (slovensky jako od Slováka), ne jako překlad?
-2. Podmět je ta správná věc. Firma, nabídka ani tabulka nejsou člověk a nedělají to, co člověk: „V tabulce máš ceny“, ne „Tabulka drží ceny“.
+2. Podmět je ta správná věc. Firma, nabídka ani tabulka nejsou člověk a nedělají to, co člověk: „V tabulce máš ceny“, ne „Tabulka drží ceny“. Věc nic neudělá „sama“: místo „aby se údaje samy zapsaly“ napiš, kdo to udělá, AI, Claude, ty nebo majitel.
 3. Slova jsou v běžném významu a spojení, slovosled je přirozený.
 4. Věta nese celou myšlenku, žádné zhuštěné heslo.
 
@@ -57,10 +57,13 @@ Když věta neprojde, přepiš ji od významu, ne od slov. Špatně ➜ dobře:
 
 Další pravidla:
 - Otázky celou větou. Nadpisy celými slovy. Pevné nadpisy ze souborů lekce, `vzory-plan.md` a `sekce-dokumentu.md` neměň.
-- **Kalky:** „dává smysl“ ➜ „hodí se, vyplatí se“ · „mít dopad na“ ➜ „ovlivnit“ · „adresovat problém“ ➜ „řešit“ · „je to o tom, že“ ➜ „jde o to, že“ · „na denní bázi“ ➜ „denně“ · „Tady je, co…“ ➜ „Takhle…“ · „výstup“ ➜ „výsledek“ · „vstup“ ➜ „zadání“ · „napříč“ ➜ „ve všech“.
+- **Kalky:** „dává smysl“ ➜ „hodí se, vyplatí se“ · „mít dopad na“ ➜ „ovlivnit“ · „adresovat problém“ ➜ „řešit“ · „je to o tom, že“ ➜ „jde o to, že“ · „na denní bázi“ ➜ „denně“ · „Tady je, co…“ ➜ „Takhle…“ · „výstup“ ➜ „výsledek“ · „vstup“ ➜ „zadání“ · „napříč“ ➜ „ve všech“ · „v chodu“ ➜ „pracuje“ · „další kroky“ ➜ „co bude dál“ · „pilot“ ➜ „zkušební spolupráce“.
 - **Sloveso místo řetězu podstatných jmen:** „v rámci“, „ze strany“, „jedná se o“, „za účelem“, „v případě, že“ přepiš slovesem, nebo „když“ a „aby“.
 - **Knižní a anglická slova do chatu nepatří:** „lze“, „jenž“, „nikoliv“, „tudíž“, „veškerý“ · „workflow“ ➜ „postup“, „deadline“ ➜ „termín“, „feedback“ ➜ „názor“, „use case“ ➜ „použití“.
-- **Věc slovem kupujícího:** co kupující zjistí nebo získá, piš slovesem, jak by to řekl sám: „kolik měsíčně spořit na důchod“, „jakou splátku zvládnu“. Podstatné jméno vyrobené ze slovesa nebo z výsledku („odklad“, „pořádek“, „jasný výsledek“) nepatří ani do názvu.
+- **Věc slovem kupujícího:** co kupující zjistí nebo získá, piš slovesem, jak by to řekl sám: „kolik měsíčně spořit na důchod“, „jakou splátku zvládnu“. Mlhavé slovo místo výsledku („odklad“, „pořádek“, „jasný výsledek“) nepatří ani do názvu.
+- **Název způsobu** říká, co prodáváš a komu, jako v řádku „Jak ti zaplatí“: „Nastavení <čeho> <komu>“, „Správa <čeho> pro <koho>“, „<věc> pro <koho>“, třeba „Třídění dokladů stavebním firmám“. Nikdy zbytek věty („Papíry stavební firmy samy“) ani heslo bez toho, co děláš.
+- Přívlastek patří před podstatné jméno: „hotové příspěvky“, ne „příspěvky hotové“.
+- Řádek se štítkem, který vysvětluje „protože“ nebo „když“, je celá věta se slovesem: „Firma zaplatí fakturou až po spuštění webu, protože …“, ne „Fakturou po spuštění webu, protože …“.
 - **Je a má:** „představuje“, „slouží jako“, „disponuje“ ➜ „je“, „má“.
 - **Bez divadla:** „Nejde jen o X, ale o Y“, „Není to X, je to Y“, „Výsledek? …“, „Upřímně?“, věty o 1 slově, „Chápu, že to může být frustrující“, „v dnešní době“.
 - „Otevři prohlížeč“, ne „Otevři svůj prohlížeč“. „Strategie AI“, ne „AI strategie“, ustálené „AI nástroj“ nech.
@@ -68,12 +71,12 @@ Další pravidla:
 
 ## Časté chyby, oprav je v každé zprávě, v dokumentu i v krátké odpovědi po něm
 
-- **Tvůj hlas:** svůj postup nehlas (čtení souborů, přípravu, otevírání stránek, hledání, kontroly, přepočty), žádné „Nejdřív si přečtu …“, „Teď si připravím …“, „Mám všechny odpovědi“. Výjimkou je jen věta před výzkumem ze `zpravy.md`, 1× za plán. Jinak napiš jen výsledek: „Po přepočtu vychází …“. Chybu ve stylu oprav tiše v další zprávě, nikdy větou „Oprava: …“. Nepiš o svých pravidlech a pokynech ani o tom, co napíšeš nebo vynecháš („nepíšu“, „vynechám“, „podle pravidla“), protože člověk má vidět jen obsah (`SKILL.md`, „Člověk vidí jen obsah“). Věty, které píšeš slovo od slova, jsou obsah a platí dál. Špatně: „Po „nevím“ větu nad otázkou nepíšu.“ I v plánu: o svém hledání (kolikrát, kolo, vlna) ani 1. osobou o své práci („vzal jsem“) nepiš, zdroj je odkaz, mezera je řádek „Doplníš:“.
-- **Tykej vždy.** „vy“, „vaše“, „vám“ jen v textu pro klienta, nikdy k člověku. V 1 textu pro klienta buď jen vykání, nebo jen tykání. „Ahoj“ jen v kroku `muj-start`.
+- **Tvůj hlas:** svůj postup nehlas (čtení souborů, přípravu, otevírání stránek, hledání, kontroly, přepočty), žádné „Nejdřív si přečtu …“, „Teď si připravím …“, „Mám všechny odpovědi“. Výjimkou je jen věta před výzkumem ze `zpravy.md` (v Rychlém z `rychly.md`), 1× za plán. Jinak napiš jen výsledek: „Po přepočtu vychází …“. Chybu ve stylu oprav tiše v další zprávě, nikdy větou „Oprava: …“. Nepiš o svých pravidlech a pokynech ani o tom, co napíšeš nebo vynecháš („nepíšu“, „vynechám“, „podle pravidla“), protože člověk má vidět jen obsah (`SKILL.md`, „Člověk vidí jen obsah“). Věty, které píšeš slovo od slova, jsou obsah a platí dál. Špatně: „Po „nevím“ větu nad otázkou nepíšu.“ I v plánu: o svém hledání (kolikrát, kolo, vlna) ani 1. osobou o své práci („vzal jsem“) nepiš, zdroj je odkaz, mezera je řádek „Doplníš:“.
+- **Tykej vždy.** „vy“, „vaše“, „vám“ jen v textu pro klienta, nikdy k člověku. V 1 textu pro klienta buď jen vykání, nebo jen tykání. V 1 větě nemíchej „jim“ a „vám“: věta nabídky mluví o kupci („firmám … jim“), věta řečená přímo kupci mu vyká („vám“). Co uděláš, když podmínka nevyjde, piš celou větou v budoucím čase („a když to nestihnu, budu jim web 2 měsíce spravovat zdarma“), nikdy „a když ne, … zdarma“ ani „spravuji zdarma“. „Ahoj“ jen v kroku `muj-start`.
 - **Slova:** „prodám tabulku“ nebo „udělám web“, ne „dám“, když za to někdo platí · „odstraní příčinu“, ne „ruší příčinu“ · „rozptýlí obavu“ · „první výsledek“, ne „první znamení“ · „zjištění“, ne „nálezy“ · „Pozor na DPH“, ne „Past s DPH“.
 - **Gramatika:** „se ztrátou“, „ze ztráty“, „Řekni jí“, „s jídelníčkem“, „1 hodinu týdně“, „Malí tvůrci“. Před „s“, „z“, „š“, „ž“ piš „se“ a „ze“. Firmy a salony ➜ „aby nemusely“, lidé ➜ „aby nemuseli“.
 - **Vnitřní názvy:** „V0“, názvy fází, slovo „skill“ a názvy seznamů („Ceny v zahraničí“, „seznam papírů“) do textu pro člověka nepiš, člověk je neotevře. Zdroj je odkaz, nebo kurz, a datum.
-- **Hledej:** „jsem“, „jsi“, „som“, „si“, „bys“, „bych“ u slovesa na -l, -la, -li, závorky s koncovkou, „rád“, „sám“, „sedí“, „vaše“ a „vám“ k člověku, „Zapisuji“, „Beru“, název souboru nebo seznamu. Přepiš je.
+- **Hledej:** „jsem“, „jsi“, „som“, „si“, „bys“, „bych“ u slovesa na -l, -la, -li, závorky s koncovkou, „rád“, „sám“, „sedí“, „vaše“ a „vám“ k člověku, „Zapisuji“, „Beru“, „hlídat“, „postavit“, „lze“, „samy“, název souboru nebo seznamu. Přepiš je.
 - **Mezera:** jen tvar z Náhradních cest ve `vyzkum.md`, slovensky stejně.
 - **Osoba:** v chatu 2. osoba („spočítáš“), v dokumentu 1. osoba („spočítám“, „udělám web“), nikdy 3. osoba („spočítá“, „udělá“), ani když tak píše vzor v souboru. I v jeho hlasu bez rodu: „Když koupím“, „zatím nezkouším“.
 - **Slovensky bez češtiny:** darček, východiskový, obmedzenie, porovnanie, alebo, týmto, koľko, ľahké. Česky jen nadpisy a názvy řádků.
@@ -92,6 +95,6 @@ Další pravidla:
 ## Nástroje a příklady z kurzu
 
 - Nejdřív nástroje kurzu a jen tam, kde se hodí: texty a nápady Claude · web, aplikace, automatizace, AI agent Claude Code (program napíše a spustí podle zadání) · chatbot a hlasový asistent za ním Voiceflow (skládání bez programování) · hledání a oslovování firem AI obchodník HypeLead.ai, za ním Instantly a Prospeo, vše až po kurzu 03. V plánu jsou nejvýš 3 nástroje celkem (`klienti-nastroje.md`, část C).
-- U služeb s AI agentem, chatbotem, hlasovým asistentem, automatizací, AI auditem nebo poradenstvím patří do „Kdo to už dělá“ i česká firma HypeDigitaly s.r.o. (hypedigitaly.ai); její ceny jsou v `ceny-v-zahranici.md`.
+- U služeb s AI agentem, chatbotem, hlasovým asistentem, automatizací, AI auditem nebo poradenstvím patří do „Kdo to už dělá“ i česká firma HypeDigitaly s.r.o. (hypedigitaly.ai); její ceny jsou v `ceny-v-cesku.md`.
 - Částka jiné firmy je příklad, ne slib příjmu.
 - Nástroj, který je v placeném plánu (Claude Code je v Claude Pro), dej v „Nástroje na start“ do stejné skupiny jako ten plán.

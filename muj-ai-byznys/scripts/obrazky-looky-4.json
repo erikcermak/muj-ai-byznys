@@ -1,0 +1,158 @@
+{
+ "looks": {
+  "reklama-mobil": {
+   "ratios": [
+    "4:5",
+    "9:16"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "zarizeni",
+   "en": "One smartphone held upright in a hand over a softly blurred real place of this business; the crisp screen shows one sponsored post in a social feed in the familiar layout of the platform the product names, without its logo or wordmark: a round page avatar with the listed page name, a small sponsored line under it, one big real photo of the product or its result, the listed headline in bold, a button filled {accent} with bold {on_accent} text, a like, comment and share row under it."
+  },
+  "tabulka-notebook": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "zarizeni",
+   "en": "A realistic mockup of one modern laptop on a clean desk at a slight 3/4 angle in soft daylight; the crisp screen fills much of the frame and shows a finished, tidy spreadsheet on {canvas}: a header row filled {accent} with bold {on_accent} text, the listed title above it in bold {ink}, filled number columns, a bold total row and a clear bar chart beside the table."
+  },
+  "email-mobil": {
+   "ratios": [
+    "4:5",
+    "9:16"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "zarizeni",
+   "en": "One smartphone held upright in a hand over a softly blurred real place of this business; the crisp screen shows one opened e-mail on {canvas}: the sender row with a round avatar, the listed subject line in bold {ink}, a header picture, short paragraphs and one big button filled {accent} with bold {on_accent} text."
+  },
+  "kurz-lekce": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "zarizeni",
+   "en": "A realistic mockup of one modern laptop on a clean desk at a slight 3/4 angle in soft daylight; the crisp screen fills much of the frame and shows an online course lesson page on {canvas}: a big lesson video with a round {accent} play button and the listed lesson title in bold {ink}, beside it a column of numbered lessons with {accent} check marks and a progress bar."
+  },
+  "komunita-stranka": {
+   "ratios": [
+    "16:9",
+    "3:2"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "zarizeni",
+   "en": "A realistic mockup of one modern laptop on a clean desk at a slight 3/4 angle in soft daylight; the crisp screen fills much of the frame and shows a members-only community page on {canvas}: a wide cover banner in {accent} with the listed community name in bold {on_accent}, a feed of member posts with round avatars, a list of this month's topics and a join button filled {accent} with bold {on_accent} text."
+  }
+ },
+ "products": {
+  "web": {
+   "preview": [
+    "web-notebook",
+    "web-mobil"
+   ]
+  },
+  "report": {
+   "preview": [
+    "kniha-stranky",
+    "kniha-otevrena",
+    "kniha-obalka",
+    "kniha-balicek",
+    "kniha-na-stole"
+   ]
+  },
+  "posts": {
+   "preview": [
+    "prispevky-mrizka",
+    "prispevek-mobil"
+   ]
+  },
+  "chat": {
+   "preview": [
+    "chat-mobil",
+    "chat-okno"
+   ]
+  },
+  "agent": {
+   "preview": [
+    "agent-landing",
+    "agent-pracovna",
+    "chat-mobil"
+   ]
+  },
+  "app": {
+   "preview": [
+    "app-svetly",
+    "app-tmavy",
+    "web-monitor"
+   ]
+  },
+  "obraz": {
+   "preview": [
+    "obraz-obyvak",
+    "obraz-svetly",
+    "obraz-detail"
+   ]
+  },
+  "video": {
+   "preview": [
+    "video-nahled",
+    "video-prehravac",
+    "video-kanal"
+   ]
+  },
+  "reklama": {
+   "preview": [
+    "reklama-mobil"
+   ]
+  },
+  "kurz": {
+   "preview": [
+    "kurz-lekce"
+   ]
+  },
+  "komunita": {
+   "preview": [
+    "komunita-stranka"
+   ]
+  },
+  "ebook": {
+   "preview": [
+    "kniha-obalka",
+    "kniha-na-stole",
+    "kniha-otevrena"
+   ]
+  },
+  "tabulka": {
+   "preview": [
+    "tabulka-notebook"
+   ]
+  },
+  "planovac": {
+   "preview": [
+    "kniha-stranky"
+   ]
+  },
+  "tisk": {
+   "preview": [
+    "kniha-stranky"
+   ]
+  },
+  "email": {
+   "preview": [
+    "email-mobil"
+   ]
+  },
+  "balicek": {
+   "preview": [
+    "kniha-balicek"
+   ]
+  }
+ }
+}

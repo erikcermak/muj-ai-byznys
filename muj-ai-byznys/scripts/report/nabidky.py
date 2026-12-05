@@ -1,38 +1,39 @@
-"""The offers of the page model: the plan's offer letters, the offer grid word for word through LABELS (rozhrani §4)
-and the price card. A mixin of prehled._Page; which version of a letter wins lives in verze.py."""
+"""The offers of the page model: offer letters, the grid word for word through LABELS (rozhrani §4) and the price card.
+A mixin of prehled._Page; version choice: verze.py; the short page's „Nabídka a ceník“: cenik.py."""
 import re
 
 from .markdown import Row, clean, sentences
+from .cenik import cena_sloupce, popis
 from .obsah import NO_PRICE
-from .verze import OFFER_HEAD, OFFERS, garance, netyka, verze
+from .verze import OFFER_HEAD, OFFERS, garance, kontrola, netyka, verze
 from .zaklad import Chyba, Chybi, digits, listed, need
 
 STAR = "⭐"
 COST = re.compile(r"^Kolik .* problém stojí$")
-# Label stems, never a fixed buyer noun: „Věta na prodejní stránku“ (people) and „Věta na hovor“ (firms) both match.
+# Label stems, never a buyer noun („Věta na prodejní stránku“, „Věta na hovor“).
 PRICE_ROWS = (("Tvoje cena", "^Tvoje cena$"), ("Místo slevy", "^Místo slevy$"), ("Pořadí nabídek", "^Pořadí nabídek$"),
               ("Věta na …", "^Věta na "))
-# The value stack is the client's view, never struck: a beginner read „~~55 200 Kč~~“ as own money (audit #8).
+# The client's view, never struck (audit #8).
 VALUE = "Hodnota, kterou ukážeš klientovi"
 QUOTED = re.compile(r"„([^“]+)“")
 # rozhrani §4: grid label -> P21 table row (⭐ column) or P20 row of the letter's offer block.
 LABELS = (("Komu", "table", "Pro koho"), ("Slib", "p20", "Nabídka"), ("Bonus", "bonus", "Bonus zdarma"),
           ("Garance", "guarantee", ("Když to nevyjde", "Podmínka")), ("Omezení", "p21", "Omezení"),
           (VALUE, "table", "Hodnota celkem"), ("Dostane víc", "save", "Ušetříš"), ("Cena", "price", None))
-# A letter re-saved after K01-P20 (K01-P24, lekce-K01-P24.md:73-104) has no P20 block rows: Slib, Podmínka and Garance
-# come from its „Nabídka a garance“ row by sentence shape, in any order (lekce-K01-P20.md:130 puts Garance 2nd, a P24
-# rewrite may put it last), Bonus from its „Služba“ row.
+# A letter re-saved by K01-P24 has no P20 rows: Slib, Podmínka, Garance from „Nabídka a garance“ by sentence shape, Bonus from „Služba“.
 REVISED = ("Nabídka a garance", "Služba")
 BONUS = "Bonus zdarma „"
 PODMINKA = re.compile(r"^(?:Počítá se|Počítají se|Platí, když|Počíta sa|Počítajú sa|Platí, keď)")
 NOT_SLIB = re.compile(r"^„(?:Přicházíte|Prichádzate) o ")
 PRICE_LABELS = ("Cena za kus", "Nastavení jednorázově")
 MONTHLY = "Měsíčně"
+kontrola()
+from rychly_cena import SLOVA  # noqa: E402  the price door: the page says „Měsíčně za údržbu“, the plan „Měsíčně“
 
 
 def offers_of(plan):
     """[{letter, name, names, part, versions}] of the plan's offers, letters in order; a later version of a letter wins."""
-    obory = {}  # letter -> obor names it is known by; an unquoted K01-P24 head strips one of them (names hold „: “)
+    obory = {}  # letter -> its obor names (they may hold „: “)
     for p in plan.parts("K01-P15", "Moji klienti"):
         for m in (re.match(r"^(\w): (.+)$", sp.title) for sp in p.parts()):
             if m:
@@ -130,7 +131,8 @@ class Nabidky:
         def cell(label, what=None):
             return need(t.row(label), what or "řádek „%s“ v tabulce balíčků %s" % (label, L))[star]
         price_lab = next((lab for lab in PRICE_LABELS if t.row(lab) is not None), None)
-        out = {"price": cell(need(price_lab, "řádek „Cena za kus“ nebo „Nastavení jednorázově“ v tabulce balíčků %s" % L))}
+        out = {"price": cell(need(price_lab, "řádek „Cena za kus“ nebo „Nastavení jednorázově“ v tabulce balíčků %s" % L)),
+               "kus": price_lab == "Cena za kus"}
         for _, kind, src in LABELS:
             if kind in ("table", "save"):
                 out[src] = cell(src)
@@ -142,24 +144,21 @@ class Nabidky:
 
     def offer_grid(self, offers, rec):
         cols, cells = [], {lab: [] for lab, _, _ in LABELS}
-        monthly = []
         for o in offers:
             L = o["letter"]
-            terms = self.terms(o)  # the K01-P20 block first: a P20 save is checked before its prices exist
+            terms = self.terms(o)  # P20 first
             sh = self.sheet(L)
             pics = self.pictures(self.obrazky, L.lower())
             cols.append({"badge": "%s · DOPORUČUJI" % L if L == rec else L, "name": o["name"], "pic": pics[0] if pics else None})
-            monthly.append(sh["monthly"])
+            cena = popis(cena_sloupce(sh))  # 1 row, both parts labelled by the door (owner 2026-12-04)
             for lab, kind, src in LABELS:
-                c = {"md": terms[kind] if kind in terms else sh[src] if src in sh else sh["price"]}
-                if kind == "save":  # without the monthly fee the bar shows a saving the cell text denies (QA-3)
-                    c["bar"] = (digits(sh["price"]) + 12 * digits(monthly[-1]), digits(sh["Hodnota celkem"]))
+                c = {"md": terms[kind] if kind in terms else sh[src] if src in sh else cena or sh["price"]}
+                if kind == "save":  # QA-3
+                    c["bar"] = (digits(sh["price"]) + 12 * digits(sh["monthly"]), digits(sh["Hodnota celkem"]))
                 if lab == VALUE:
                     c["md"] = c["md"].replace("~~", "")
                 cells[lab].append(c)
         rows = [dict(label=lab, cells=cells[lab], **({"cls": "val"} if lab == VALUE else {})) for lab, _, _ in LABELS]
-        if any(monthly):  # an offer without a monthly price says so in its cell
-            rows.append({"label": MONTHLY, "cells": [{"md": x or NO_PRICE[0]} for x in monthly]})
         hl = next(i for i, o in enumerate(offers) if o["letter"] == rec)
         return {"kind": "grid", "caption": "Srovnání %d nabídek" % len(offers), "cols": cols, "rows": rows,
                 "hl": hl, "price": "Cena"}
@@ -179,8 +178,9 @@ class Nabidky:
             if all(c.strip() in NO_PRICE for c in cells) or cells in seen:
                 continue
             seen.append(cells)
-            v = clean(lab) == LABELS[5][2]  # the value stack as in the offer grid: the client's view, unstruck
-            keep.append((VALUE if v else clean(lab), [c.replace("~~", "") for c in cells] if v else cells))
+            v, lab = clean(lab) == LABELS[5][2], clean(lab)  # the value stack as in the offer grid: the client's view, unstruck
+            lab = SLOVA["cs"]["udrzba"].capitalize() if lab == MONTHLY and price_lab == PRICE_LABELS[1] else lab
+            keep.append((VALUE if v else lab, [c.replace("~~", "") for c in cells] if v else cells))
         keep = [k for k in keep if k[0] != price_lab] + [k for k in keep if k[0] == price_lab]
         return {"kind": "grid", "caption": "Balíčky pro obor %s" % L, "cols": [{"name": h} for h in t.head],
                 "rows": [dict(label=lab, cells=[{"md": c} for c in cells], **({"cls": "val"} if lab == VALUE else {}))

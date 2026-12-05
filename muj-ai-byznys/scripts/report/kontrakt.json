@@ -2,13 +2,18 @@
   "doc": "The page contract of prehled.html (design A, owner-approved 2026-12-01). stranka.py builds to it, over.py checks against it. Change a hash only together with report.css / report-media.css / zoom.css / hero.css / pole.css / script.part and a re-pin (W2).",
   "file": "prehled.html",
   "script_sha256": "uQQ6DlWlIMe7o1b3rfdXaljOmRA8RY+cSSi6QCgCLDk=",
-  "style_sha256": "npOy5t6lkQm097tOGye2jv9tSVhsXySB7AQJGXT3WMk=",
+  "style_sha256": "thWCYaf/Yy5bLiUlR7O1Ung7fNP/F7tc/CrwqXLNx8o=",
   "hash_rule": "base64(sha256(\"\\n\" + tag body)); the style body is report.css + report-media.css + zoom.css + hero.css + pole.css + graf.css + vydelek.css (stranka.CSS) with @FONT@ = base64(inter-latin-ext.woff2)",
   "csp": "default-src 'none'; script-src 'sha256-{script}'; style-src 'sha256-{style}'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'",
   "head": {
     "lang": "cs",
     "title": "Čím budeš vydělávat s AI | Můj AI byznys",
-    "meta": {"viewport": "width=device-width, initial-scale=1", "color-scheme": "light", "robots": "noindex, nofollow", "referrer": "no-referrer"}
+    "meta": {
+      "viewport": "width=device-width, initial-scale=1",
+      "color-scheme": "light",
+      "robots": "noindex, nofollow",
+      "referrer": "no-referrer"
+    }
   },
   "join": "https://www.skool.com/aitvurci",
   "call": "https://cal.com/hypedigitaly-pavelcermak/ai-tvurci-uvodni-hovor-zdarma",
@@ -29,73 +34,298 @@
     "source": "the manifest of each offer letter; files outside the pictures folder or with wrong magic bytes are skipped (SEC-3)"
   },
   "tags": {
-    "a": ["class", "data-toc", "href", "rel", "target"],
-    "aside": ["aria-label", "class", "id"],
-    "b": [], "body": [], "caption": ["class"], "h1": [], "head": [], "s": [], "script": [], "strong": [], "style": [],
-    "summary": [], "tbody": [], "thead": [], "title": [],
-    "button": ["aria-controls", "aria-expanded", "aria-label", "class", "data-all", "data-close", "data-print", "hidden", "id", "type"],
-    "details": ["class", "data-card", "id"],
-    "div": ["aria-hidden", "aria-label", "class", "data-close", "role", "tabindex"],
-    "h2": ["class", "id"],
-    "header": ["class"],
-    "html": ["lang"],
-    "img": ["alt", "class", "height", "src", "width"],
-    "li": ["class"],
-    "main": ["id"],
-    "meta": ["charset", "content", "http-equiv", "name"],
-    "nav": ["aria-label", "class"],
-    "ol": ["class", "id"],
-    "p": ["class"],
-    "path": ["class", "d"],
-    "rect": ["fill", "height", "rx", "width"],
-    "section": ["aria-labelledby", "class", "id"],
-    "span": ["aria-hidden", "class"],
-    "svg": ["aria-hidden", "class", "fill", "preserveaspectratio", "stroke", "stroke-linecap", "stroke-linejoin", "stroke-width", "viewbox"],
-    "table": ["class"], "td": ["class"], "text": ["class", "x", "y"], "th": ["class", "scope"], "tr": ["class"],
-    "ul": ["aria-label", "class"]
+    "a": [
+      "class",
+      "data-toc",
+      "href",
+      "rel",
+      "target"
+    ],
+    "aside": [
+      "aria-label",
+      "class",
+      "id"
+    ],
+    "b": [],
+    "body": [],
+    "caption": [
+      "class"
+    ],
+    "h1": [],
+    "head": [],
+    "s": [],
+    "script": [],
+    "strong": [],
+    "style": [],
+    "summary": [],
+    "tbody": [],
+    "thead": [],
+    "title": [],
+    "button": [
+      "aria-controls",
+      "aria-expanded",
+      "aria-label",
+      "class",
+      "data-all",
+      "data-close",
+      "data-print",
+      "hidden",
+      "id",
+      "type"
+    ],
+    "details": [
+      "class",
+      "data-card",
+      "id"
+    ],
+    "div": [
+      "aria-hidden",
+      "aria-label",
+      "class",
+      "data-close",
+      "role",
+      "tabindex"
+    ],
+    "h2": [
+      "class",
+      "id"
+    ],
+    "header": [
+      "class"
+    ],
+    "html": [
+      "lang"
+    ],
+    "img": [
+      "alt",
+      "class",
+      "height",
+      "src",
+      "width"
+    ],
+    "li": [
+      "class"
+    ],
+    "main": [
+      "id"
+    ],
+    "meta": [
+      "charset",
+      "content",
+      "http-equiv",
+      "name"
+    ],
+    "nav": [
+      "aria-label",
+      "class"
+    ],
+    "ol": [
+      "class",
+      "id"
+    ],
+    "p": [
+      "class"
+    ],
+    "path": [
+      "class",
+      "d"
+    ],
+    "rect": [
+      "fill",
+      "height",
+      "rx",
+      "width"
+    ],
+    "section": [
+      "aria-labelledby",
+      "class",
+      "id"
+    ],
+    "span": [
+      "aria-hidden",
+      "class"
+    ],
+    "svg": [
+      "aria-hidden",
+      "class",
+      "fill",
+      "preserveaspectratio",
+      "stroke",
+      "stroke-linecap",
+      "stroke-linejoin",
+      "stroke-width",
+      "viewbox"
+    ],
+    "table": [
+      "class"
+    ],
+    "td": [
+      "class"
+    ],
+    "text": [
+      "class",
+      "x",
+      "y"
+    ],
+    "th": [
+      "class",
+      "scope"
+    ],
+    "tr": [
+      "class"
+    ],
+    "ul": [
+      "aria-label",
+      "class"
+    ]
   },
-  "tag_values": {"fill": "#[0-9a-fA-F]{3,8}|none|currentColor", "stroke": "#[0-9a-fA-F]{3,8}|none|currentColor"},
-  "chrome_classes": ["num", "n", "lbl", "tile-k", "sum-l", "badge", "sr", "kicker", "toc-t", "brand-t", "mark", "pill", "tg", "rate"],
+  "tag_values": {
+    "fill": "#[0-9a-fA-F]{3,8}|none|currentColor",
+    "stroke": "#[0-9a-fA-F]{3,8}|none|currentColor"
+  },
+  "chrome_classes": [
+    "num",
+    "n",
+    "lbl",
+    "tile-k",
+    "sum-l",
+    "badge",
+    "sr",
+    "kicker",
+    "toc-t",
+    "brand-t",
+    "mark",
+    "pill",
+    "tg",
+    "rate"
+  ],
   "chrome_note": "Text inside these classes (and the header, menu and buttons) is page chrome, not plan text; the number and link trace skips it.",
-  "sections": ["ai-a-prace", "zpusoby", "kde-zacit", "obory", "nabidky", "cena", "klienti", "reklamy", "nastroje", "cisla", "prvnich-30-dni", "papiry", "dodani", "komunita"],
+  "sections": [
+    "ai-a-prace",
+    "zpusoby",
+    "kde-zacit",
+    "obory",
+    "nabidky",
+    "cena",
+    "klienti",
+    "reklamy",
+    "nastroje",
+    "cisla",
+    "prvnich-30-dni",
+    "papiry",
+    "dodani",
+    "komunita"
+  ],
   "kratce": {
-    "doc": "The short version kratce.html (V8 Časopis v3, plan 2026-12-02 kratka-verze, ruling 19). kratce_html.py builds to it with the shared shell (ramec.py), script and CSP. Its style bundles report.css, report-media.css, zoom.css, pole.css and graf.css too: a change of any of them needs a re-pin here as well.",
+    "doc": "The short version kratce.html (approved look Kombi2, plan 2026-12-03). kratce_html.py builds to it on the shared shell (ramec.py) with its own style and its own script: base64(sha256(\"\\n\" + the files joined)), the style with each `fonts` marker replaced by base64 of its file. A change of any listed file needs a re-pin here. `tags` are allowed on this page only, on top of the shared tags; `langs` are the page's languages.",
     "file": "kratce.html",
     "title": "Čím budeš vydělávat s AI, krátce | Můj AI byznys",
-    "style_sha256": "GZE8IBLO6MUntxPNdMIj6F21q4F0lKg73iIkKvznYU4=",
+    "title_sk": "Čím budeš zarábať s AI, stručne | Môj AI biznis",
+    "langs": [
+      "cs",
+      "sk"
+    ],
+    "style_sha256": "1LeSPYiLPTrJJIv1qq2oqp3u1YgD7ENWQCKIEe7eXpo=",
+    "script_sha256": "/3WnObPM97qozx2FB9zCa5gGzzLIpZJVXXhDA8LrbaM=",
     "css": [
-      "report.css",
-      "report-media.css",
-      "zoom.css",
-      "pole.css",
-      "graf.css",
-      "kratce.css",
-      "kratce-skin.css",
+      "kratce-zaklad.css",
+      "kratce-mapa.css",
+      "kratce-karty.css",
+      "kratce-sekce.css",
       "kratce-print.css"
     ],
+    "script": [
+      "kratce-mapa.part",
+      "kratce-karty.part",
+      "kratce-okna.part"
+    ],
     "fonts": {
-      "@FONT@": "inter-latin-ext.woff2",
-      "@SERIF@": "fonts/kratce-fraunces-latin.woff2",
-      "@SERIF2@": "fonts/kratce-fraunces-latin-ext.woff2"
+      "@BALOO@": "fonts/baloo2-latin.woff2",
+      "@BALOO2@": "fonts/baloo2-latin-ext.woff2",
+      "@RUBIK@": "fonts/rubik-latin.woff2",
+      "@RUBIK2@": "fonts/rubik-latin-ext.woff2",
+      "@SKOOL@": "img/logo-skool.png"
+    },
+    "tags": {
+      "article": [
+        "class",
+        "id",
+        "tabindex"
+      ],
+      "blockquote": [
+        "class"
+      ],
+      "dd": [
+        "class"
+      ],
+      "div": [
+        "hidden",
+        "id"
+      ],
+      "dl": [
+        "class"
+      ],
+      "dt": [],
+      "figcaption": [
+        "class"
+      ],
+      "figure": [
+        "class"
+      ],
+      "h3": [
+        "class",
+        "id"
+      ],
+      "h4": [
+        "class"
+      ],
+      "input": [
+        "class",
+        "id",
+        "max",
+        "min",
+        "type",
+        "value"
+      ],
+      "label": [
+        "class",
+        "for"
+      ],
+      "li": [
+        "id"
+      ],
+      "p": [
+        "id"
+      ],
+      "ul": [
+        "hidden",
+        "id"
+      ],
+      "a": [
+        "aria-label"
+      ]
     },
     "sections": [
       "titulka",
-      "priklady",
-      "kolik",
-      "start",
       "moznosti",
-      "obory",
-      "jak",
+      "nabidky",
+      "reklamy",
+      "zakaznici",
+      "nastroje",
+      "start",
+      "dotazy",
       "komunita"
     ],
     "optional": [
-      "priklady",
-      "kolik",
       "moznosti",
-      "obory",
-      "komunita"
+      "nabidky",
+      "reklamy",
+      "zakaznici",
+      "nastroje",
+      "start",
+      "dotazy"
     ],
-    "print_pages_max": 5
+    "print_pages_max": 8
   },
   "history": "page.js never calls history.pushState/replaceState (SEC-8)"
 }

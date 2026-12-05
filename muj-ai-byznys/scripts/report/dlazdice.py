@@ -5,7 +5,9 @@ pokryti.trace lets through exactly the numbers `spocitane` lists, so a computed 
 Kolik is the calculator's steady monthly amount `stala` (fix round 2026-12-02 CR-2/CR-15): never a month with a
 one-off setup fee in it, never 1 sale of a 1× way, never „0“ while the chart shows money later.
 """
+import math
 import re
+from fractions import Fraction
 
 from .obsah import NO_PRICE
 from .verze import kontrola
@@ -20,6 +22,7 @@ MESICE = tuple(zip(_p.MESICE, _p.MESICE_2))
 TILES = ("Kolik", "Kdy", "Hodiny", "Náklady")
 # „ve“ before the spoken ordinals starting with 2 consonants: druhém, třetím, čtvrtém, dvanáctém … čtrnáctém, dvacátém …
 VE = {2, 3, 4, 12, 13, 14} | set(range(20, 50))
+PAD4 = {"klient": "klienta", "klienti": "klienty", "člen": "člena", "členové": "členy", "zakázka": "zakázku"}
 # ARCH-8: an older plan's written „K cíli“ tile keeps only its count; this line tells how to get the computed tiles.
 STARA_RADA = "Napiš ve skillu „oprav: přepočítej Čísla mého byznysu“ a Claude ti spočítá, kolik a kdy vyděláš."
 
@@ -53,9 +56,26 @@ def mesicne(d):
     return (s["castka"], s["n"]) if s else (0, HORIZONT)
 
 
+def do_cile(d):
+    """„14 klientů“, „3 klienty“, „39 prodejů měsíčně“ (4th case: „na cíl …“): the payments the goal needs at the offer's
+    price; "" without both."""
+    cena = d["vstupy"].get("cena")
+    if not d["cil"] or not cena:
+        return ""
+    n = math.ceil(Fraction(str(d["cil"])) / Fraction(str(cena)))
+    tvar = d["kus_tvary"][0 if n == 1 else 1 if n < 5 else 2]
+    return "%s %s%s" % (f(n), PAD4.get(tvar, tvar),
+                        "" if d["druh"]["za_co"] in MESICNE else " měsíčně")
+
+
 def veta_cile(d):
-    """The short page's goal sentence „Tím splníš svůj cíl 10 000 Kč měsíčně.“; "" when the goal is not met."""
-    return "Tím splníš svůj cíl %s %s měsíčně." % (f(d["cil"]), d["mena"]) if d["cil"] and d["mesic_cile"] else ""
+    """The short page's 1 goal sentence: met, or honestly not yet with the count it needs; "" without a goal."""
+    if not d["cil"]:
+        return ""
+    cil, kolik = "%s %s měsíčně" % (f(d["cil"]), d["mena"]), do_cile(d)
+    if d["mesic_cile"]:
+        return "Tím splníš svůj cíl %s." % cil
+    return "Cíl %s zatím nevyjde%s." % (cil, ", potřebuješ na něj " + kolik if kolik else "")
 
 
 def stara(value):
@@ -98,7 +118,7 @@ def spocitane(text):
     if d is None:
         return ""
     m, g = money(text, d), graf.graf(d)
-    return " ".join([x for t in m["tiles"] for x in t] + [m["veta"] or "", veta_cile(d)] + ([g.html, g.veta] if g else []))
+    return " ".join([x for t in m["tiles"] for x in t] + [m["veta"] or "", veta_cile(d), do_cile(d)] + ([g.html, g.veta] if g else []))
 
 
 def _rozpory(text, d):

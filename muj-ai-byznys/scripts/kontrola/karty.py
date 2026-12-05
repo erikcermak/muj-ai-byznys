@@ -6,7 +6,7 @@ import re
 from radky import QUOTE_RE, bez_vs, nadpis
 from starsi import tvar
 from tvary import KARTA
-from zdroj import NAPOVEDA, slabe
+from zdroj import napoveda, slabe
 _SLOVO = r"[^\W\d_]+"
 HLAVNI = "Hlavní věta · "  # prehled row per saved part (casti.md „📋 Můj plán na 1 pohled“)
 # Row name -> (lesson word, what may stand there, what the V1 hint shows there): the payer instead of
@@ -181,7 +181,7 @@ def radky_karet(plan, hits, nalez, zdroje=None, pokus=1):
         out += [nalez("V1", "chyba", i + 1, plan.lines[i].strip(),
                       "Do karty doplň řádek „**%s:**“ podle vzoru lekce." % _napoveda(r)) for r in miss]
     rx = lambda r: _radek_re(r["emoji"], r["prefix"])  # noqa: E731
-    out += [nalez("V1", "chyba", n + 1, plan.lines[n].strip(), NAPOVEDA % (_napoveda(r), have, need))
+    out += [nalez("V1", "chyba", n + 1, plan.lines[n].strip(), napoveda(r) % (_napoveda(r), have, need))
             for n, r, have, need in slabe(plan, hits, rx, zdroje, pokus)]
     for s, obory in per_obor.values():
         want = s["cards"].get("perObor")

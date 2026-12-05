@@ -35,7 +35,7 @@ Každé slovo a číslo je z plánu, nebo běžný údaj ze všedního dne: čas
 | cena | 💰 Tvoje cena |
 | výzva a dárek | 🧲 Dárek k prvnímu oslovení |
 | rozhovor zákazníka s produktem | problém číslo 1 z „Moji klienti“ a to, co dělají části |
-| název | v plánu název 🏆 nabídky, po „ano“ název firmy z otázky 0, jinak doporučený |
+| název | v plánu název 🏆 nabídky, po plánu název firmy z otázky 0, jinak doporučený |
 
 - Částky opiš přesně tak, jak stojí v ceníku, i s mezerami a měnou. Jinou částku, slevu, „od“ ani rozpětí nepiš, protože kupující by pak čekal jinou cenu, než uslyší.
 - Když plán garanci nemá, řádek s garancí vynech.
@@ -84,12 +84,12 @@ Stejná na claude.ai i v Claude Code: na claude.ai ji nakreslíš pro 🏆 nabí
 | Ukázka | Kolik | Kde |
 |---|---|---|
 | chvíle produktu pro zákazníka | 1, animovaná, když produkt mluví nebo jedná | v plánu pod 📱 |
-| balíček | 1 | nakreslený v plánu pod 💳 Platba, nikdy až po „ano“ |
-| ukázka hotové věci z plánu (video, web, report, chat…), část 2 | 2 | po „ano“, looky podle `styly-obrazku.md`, část 2 |
-| příspěvek s celou nabídkou a cenou | 2 | po „ano“, looky `balicek-karta` a `balicek-foto` |
-| promo příspěvek (s řádkem „Dárek“ ukazuje dárek) | 1 | po „ano“, look `karusel-slide` |
-| reklama do příspěvků 4 : 5 | 2 různé varianty | po „ano“ |
-| reklama do příběhů 9 : 16 | 1 | po „ano“ |
+| balíček | 1 | nakreslený v plánu pod 💳 Platba, nikdy až po plánu |
+| ukázka hotové věci z plánu (video, web, report, chat…), část 2 | 2 | po plánu, looky podle `styly-obrazku.md`, část 2 |
+| příspěvek s celou nabídkou a cenou | 2 | po plánu, looky `balicek-karta` a `balicek-foto` |
+| promo příspěvek (s řádkem „Dárek“ ukazuje dárek) | 1 | po plánu, look `karusel-slide` |
+| reklama do příspěvků 4 : 5 | 2 různé varianty | po plánu |
+| reklama do příběhů 9 : 16 | 1 | po plánu |
 | GIF | 1 na nabídku, zoom na balíček | jen v Claude Code, z obrázků generátoru (`obrazky-claude-code.md`) |
 
 V Claude Code udělá generátor pro každou ze 3 nabídek (obory A, B, C) 8 obrázků: 2 ukázky jejího produktu, 3 příspěvky s nabídkou, 2 reklamy do příspěvků a 1 do příběhů. Každý obrázek je 1 věc v klidné kompozici, nikdy koláž ani víc obrazovek. Galerie ukáže reklamy v rámečku Facebooku, Instagramu, Story a Reels a příspěvky na Facebooku a Instagramu.

@@ -35,27 +35,39 @@ def is_image(f):
     return ok and (f.suffix.lower() != ".webp" or b[8:12] == b"WEBP")
 
 
-def pictures(obrazky, letter, root=None):
-    """Every picture of 1 offer in manifest order, the cover first. A file outside `root`, a missing file or a
-    non-image is skipped (SEC-3). Returns [{file, caption, letter}]."""
-    d = Path(obrazky) / letter.lower() if obrazky else None
-    mf = d / "manifest.json" if d else None
-    if not mf or not mf.is_file():
-        return []
+def role(im):
+    """THE slot of 1 manifest entry: its `role`, else its slug's kind (produkt, produkt-1 → produkt; reklama-2, pribeh →
+    reklama); the paid gallery writes no role, so `produkt-1.jpg` is a product by its slug alone."""
+    slug = str(im.get("slug") or "")
+    return str(im.get("role") or "") or ("produkt" if slug.startswith("produkt") else
+                                          "reklama" if slug.startswith("reklama") or slug == "pribeh" else slug)
+
+
+def manifest(obrazky, letter):
+    """The picture manifest of 1 folder as a dict, {} when it is missing or broken."""
+    mf = Path(obrazky) / letter.lower() / "manifest.json" if obrazky else None
     try:
-        m = json.loads(mf.read_text(encoding="utf-8"))
-    except ValueError:
+        m = json.loads(mf.read_text(encoding="utf-8")) if mf and mf.is_file() else {}
+    except (OSError, ValueError):
+        return {}
+    return m if isinstance(m, dict) else {}
+
+
+def pictures(obrazky, letter, root=None):
+    """Every picture of 1 offer in manifest order, the cover first; folder „m“ holds the ways' pictures, each with its
+    way number `n`. A file outside `root`, a missing file or a non-image is skipped (SEC-3).
+    Returns [{file, caption, letter}] plus n where the manifest has it."""
+    found = manifest(obrazky, letter).get("images")
+    if not isinstance(found, list):
         return []
-    if not isinstance(m, dict):
-        return []
-    base = Path(root or obrazky).resolve()
-    out = []
-    for im in m.get("images") or []:
+    d, base, out = Path(obrazky) / letter.lower(), Path(root or obrazky).resolve(), []
+    for im in found:
         name = str(im.get("file") or "") if isinstance(im, dict) else ""
         f = (d / name).resolve()
         if not name or not f.is_relative_to(base) or not f.is_file() or f.suffix.lower() not in MIME or not is_image(f):
             continue
-        out.append({"file": str(f), "caption": str(im.get("caption") or ""), "letter": letter.lower()})
+        n = {"n": im["n"]} if type(im.get("n")) is int else {}
+        out.append({"file": str(f), "caption": str(im.get("caption") or ""), "letter": letter.lower(), **n})
     return out
 
 

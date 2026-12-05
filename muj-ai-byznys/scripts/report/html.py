@@ -2,10 +2,15 @@
 
 Every plan string reaches the page through `inl` (no stars or scores, escaped, bold, struck, links) and every picture
 through `Pics` (fotky.py, re-exported here). Links: https only, ASCII host, no IP (WHATWG numeric host), port, userinfo or
-punycode; a link shows its own site (P4 SEC-2); an unsafe link stays plain text.
+punycode, and no Skool group but ours; a link shows its own site (P4 SEC-2); an unsafe link stays plain text.
 """
 import html, re
+import sys
+from pathlib import Path
 from urllib.parse import urlsplit
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "kontrola"))
+from adresy import host as cisty_host, komunity  # noqa: E402  1 URL reader with the plan check (SEC-1)
 
 BIDI = re.compile("[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 NBSP = "\u00a0"
@@ -48,6 +53,8 @@ def safe_url(url):
         return False
     host = u.hostname or ""
     if u.scheme != "https" or port is not None or u.username or u.password or not host or "." not in host:
+        return False
+    if host != cisty_host(url) or any(komunity(url)):
         return False
     if not host.isascii() or "xn--" in host or BIDI.search(url) or re.search(r"[\s\"'<>\\]", url):
         return False
@@ -123,7 +130,7 @@ def typeset(body):
         t = m.group(1)
         t = re.sub(r"(?<![\w])([ksvzouaiKSVZOUAI]) ", r"\1" + NBSP, t)
         t = re.sub(r"(\d) (?=\d{3}(?!\d))", r"\1" + NBSP, t)
-        t = re.sub(r"\b(\d+) (?=[^\W\d_]|[%$×÷=])", r"\1" + NBSP, t)
+        t = re.sub(r"\b(\d+) (?=[^\W\d_]|[%$€£×÷=])", r"\1" + NBSP, t)
         t = re.sub(r"(?<![^\s(„])(\d+(?:,\d+)?)%(?!\w)", r"\1" + NBSP + "%", t)
         # Lowercase only: „asi 14. Pak“ ends a sentence and „24. 12.“ is a date.
         return ">" + re.sub(r"\b(\d+)\. (?=[a-záäčďéěíĺľňóôřŕšťúůýž])", r"\1." + NBSP, t) + "<"

@@ -4,7 +4,21 @@
  "screen_layout": "On the device screen, crisp and legible, top to bottom:",
  "screen_layout_on": {"video": "On the video frame, crisp and legible, top to bottom:",
   "print": "On the printed cover and pages, crisp and legible, top to bottom:"},
- "rules": "Rules: invent no brands; no real company logos, no Apple or other manufacturer marks on devices; no recognisable real people, faces only out of focus or not at all; no watermarks; no names of people or of other businesses anywhere, a booking shows only the listed lines; no star ratings or reviews. {text_rule}",
+ "rules": "Rules: invent no brands; no real company logos, no platform logos or wordmarks, no Apple or other manufacturer marks on devices; no recognisable real people, faces only out of focus or not at all; no watermarks; no names of people or of other businesses anywhere, a booking shows only the listed lines; no star ratings or reviews. {text_rule}",
+ "platform": {
+  "rule": ["invent no brands; no real company logos, no platform logos or wordmarks", "the one real brand is {platform}, only as the place where this result is seen: its real logo or wordmark only in its own app header, never as the seller, advertiser, partner or endorser of this business; no other real brands, logos or wordmarks, no other businesses"],
+  "look": [
+   ["with no logo, no wordmark and no real brand name", "with the real logo or wordmark of {platform} in its own header"],
+   ["in the familiar generic layout of that kind of app or website", "in the real current interface of {platform}: its own layout, icons, colours and type"],
+   ["with no logo and no wordmark", "with the real logo or wordmark of {platform} in its own header"],
+   ["without its logo or wordmark", "with its real logo or wordmark in its own header"],
+   ["the platform the product names", "{platform}"],
+   ["a popular web mail app", "{platform}"],
+   ["a popular web calendar app", "{platform}"],
+   ["a popular web spreadsheet app", "{platform}"]
+  ]
+ },
+ "colour_rule": "These colours are for text, buttons, badges and surfaces; photos inside keep their natural colours.",
  "device_rule": "If a device is shown, it fills at least 60% of the frame, tilted under 10 degrees.",
  "screen_rule": {
   "device": "The device screen is crisp and readable and shows a real, detailed interface in its finished, filled-in state: every listed screen line is legible on it, every field, card, cell and row holds a listed line, a chart shape, a bar, a slider, a toggle, a check mark or a photo, never a grey placeholder bar or fake text, thumbnails nested inside cards show only photos and shapes, and its only digits are those of its listed screen lines, a clock or calendar days.",
@@ -48,7 +62,8 @@
    }
   }
  },
- "prices_usd": {
+ "model": "openai/gpt-image-2.6-sunburst",
+  "prices_usd": {"openai/gpt-image-2.6-sunburst": ["0.05", "0.22"], 
   "openai/gpt-image-2": [
    "0.13",
    "0.22"

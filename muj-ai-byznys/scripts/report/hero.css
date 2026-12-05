@@ -11,7 +11,7 @@
 .hero .hero-sub{font-size:18px;line-height:1.5;color:var(--grey)}
 .hero-pic{min-width:0}
 .hero-pic>div{display:flex;flex-direction:column;gap:8px}
-.hero-pic img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.hero-pic img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
 .hero-pic .note{font-size:14px;line-height:1.2}
 
 .hero-offers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}

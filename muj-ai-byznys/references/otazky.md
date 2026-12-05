@@ -1,8 +1,8 @@
 # Otázky rozhovoru
 
 ## Kolik otázek
-Polož otázky 0 až 12 v tomto pořadí, 1 za zprávu, a vynech zodpovězené, i mimochodem nebo ve vloženém textu. Otázka 0 je vždy první, když na ni odpověď nepadla. Po dokumentu s „pokračuj“ se neptej vůbec, ani na otázku 0. Fakt, který člověk nenapsal (město, peníze, AI nástroj, známý s firmou), nedomýšlej, zeptej se na něj; výchozí hodnotu z „Nevím“ ber v chatu jen po „nevím“ nebo „vyber za mě“, protože vymyšlený fakt pokazí celý plán.
-Odpověď, které chybí údaj, doptej nejvýš 1× podle `rozhovor.md`, Doptání. Před otázkami na webu nehledej, jen vlastní web z otázky 0 (`znacka-z-webu.md`).
+Po otázce R ze `zacatek.md` polož otázky 0 až 12 v tomto pořadí, 1 za zprávu, a vynech zodpovězené, i mimochodem nebo ve vloženém textu. Otázka 0 je vždy první, když na ni odpověď nepadla. Po dokumentu s „pokračuj“ se neptej vůbec, ani na otázku 0. Fakt, který člověk nenapsal (město, peníze, AI nástroj, známý s firmou), nedomýšlej, zeptej se na něj; výchozí hodnotu z „Nevím“ ber v chatu jen po „nevím“ nebo „vyber za mě“, protože vymyšlený fakt pokazí celý plán.
+Odpověď, které chybí údaj, doptej podle `zacatek.md`, „Doptání“. Před otázkami na webu nehledej, jen vlastní web z otázky 0 (`znacka-z-webu.md`).
 
 ## Tvar zprávy s otázkou
 Pod nadpisem otázky je řádek česky a řádek SK slovensky: věty proč · **otázka** · výchozí možnosti. Zpráva je bez nadpisu i čísla. Mezi řádky je prázdný řádek, ať se v tom oko vyzná za 2 vteřiny. Emoji jen `❓` u otázky:
@@ -30,7 +30,7 @@ Podle toho ti napíšu návody tak podrobně, jak potřebuješ.
 ## 0. Firma a web
 Když už máš web, vezmu z něj název, barvy, logo a tón textů, ať všechno vypadá jako od tebe. · **Máš už název firmy nebo vlastní web?** · 1. Mám web, posílám odkaz. · 2. Mám jen název. · 3. Zatím nemám nic.
 - **SK:** Keď už máš web, vezmem z neho názov, farby, logo a tón textov, nech všetko vyzerá ako od teba. · **Máš už názov firmy alebo vlastný web?** · 1. Mám web, posielam odkaz. · 2. Mám len názov. · 3. Zatiaľ nemám nič.
-- Odkaz nebo název v textu je odpověď (`znacka-z-webu.md`). **Nevím:** bez webu i názvu.
+- Odkaz nebo název v textu je odpověď. Hned ji ulož (`znacka-z-webu.md`). **Nevím:** = 3.
 
 ## 1. Cíl
 Z cíle spočítám, kolik klientů budeš potřebovat a kolik ti každý zaplatí. Když máš v hlavě částku, připiš ji k číslu, třeba „2, 10 000 Kč měsíčně“. · **Čeho chceš s AI dosáhnout a kolik chceš vydělávat?** · 1. Vydělat s AI první peníze. · 2. Mít každý měsíc 5 000 až 20 000 Kč navíc. · 3. Vydělávat tolik jako v práci, 30 000 Kč měsíčně a víc. · 4. Hlavně se to naučit a vyzkoušet.

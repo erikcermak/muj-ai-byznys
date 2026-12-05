@@ -1,10 +1,11 @@
 """Family `video`: a video as the viewer meets it. `video-nahled` = the thumbnail alone (a still of the topic, the
 title on a light panel, a play button, a progress bar); `video-prehravac` = a player page on a laptop or phone;
-`video-kanal` = a channel page on a phone with a column of thumbnails.
+`video-kanal` = a channel page on a phone with a column of thumbnails. Play, duration badge and progress line are the
+platform's own signs (kresleni.znaky): red, never the brand colour.
 
 `box()` is also the visual of an ad that shows a video, so a video offer never turns into a web page.
 """
-from kresleni import scena, ui, zarizeni
+from kresleni import scena, ui, zarizeni, znaky
 from kresleni.platno import MIN, WHITE, last_word
 
 SCALES = (1.9, 1.7, 1.52, 1.38, 1.25, 1.14, 1.04, .95, .86, .78, .7, .62, .55, .48, .42)
@@ -17,15 +18,11 @@ def _split(rows):
     return (head[1] if head else None), [it for it in items if it is not head]
 
 
-def _play(c, cx, cy, r):
-    c.circle(cx, cy, r, c.p["fill"])
-    c.path("M%.1f %.1fL%.1f %.1fL%.1f %.1fZ" % (cx - r * .3, cy - r * .42, cx + r * .48, cy, cx - r * .3, cy + r * .42), fill=WHITE)
+_play = znaky.play  # the platform's red round play, never the brand colour
 
 
 def _bar(c, x, y, w, h):
-    c.rect(x, y, w, h, c.p["line"], r=h / 2)
-    c.rect(x, y, w * .36, h, c.p["fill"], r=h / 2)
-    c.circle(x + w * .36, y + h / 2, h * 1.3, c.p["fill"])
+    znaky.postup(c, x, y, w, .36, h)
 
 
 def _lines(c, x, y, w, items, s):
@@ -58,6 +55,7 @@ def _thumb(c, x, y, w, h, title, rest, words, k, floor):
         cy = c.text(x + p, cy, pw - 1.6 * p, title, size, 700, lines=4, lh=1.06, block=last_word(title)) + size * .35
     cy = _lines(c, x + p, cy, pw - 1.6 * p, rest, max(MIN, size * .42))
     _play(c, x + pw + (w - pw) / 2, y + h / 2, min(w - pw, h) * .2)
+    znaky.doba(c, x + w - p * .6, min(y + h, floor) - bar * 4, min(w, h) / 700)
     _bar(c, x + p * .6, min(y + h, floor) - bar * 2.2, w - p * 1.2, bar)
     return cy <= bottom
 

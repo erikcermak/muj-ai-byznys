@@ -12,7 +12,7 @@ cross-part facts (fakta.py) that chunk owns; cast=None is the whole-plan pass wi
 first-save order (fakta.py). With `cast`, V-STRANKA runs the renderer's card readers on that chunk (report/ulozeni.py);
 P-ZAPIS fails a number in English or German form (tvary.zapis). Line rules and card rows come from data (nacti.py);
 code tables remain until the manifest has a slot marker and source-row keys: karty.VOLNE and the part, row and tile
-labels behind fakta.py (ARCH-5).
+labels behind fakta.py (ARCH-5). Mode rows (D2, P-KOMUNITA, Rychlý): rychly_kontrola.py; Rychlý has no V-STRANKA.
 """
 import argparse, json, sys
 from collections import namedtuple
@@ -20,11 +20,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cast import rozsah, useky, znacka  # noqa: E402
-from castky import r12  # noqa: E402
 from dukazy import Stranky, nacti_dukazy, zkontroluj_dukazy  # noqa: E402,F401  (nacti_dukazy: runner import)
 from fakta import nalezy as fakta  # noqa: E402
 from karty import delky, pocty, prirad, radky_karet  # noqa: E402
-from nacti import ChybiData, Prikaz, nacti  # noqa: E402,F401
+from nacti import UPLNY, ChybiData, Prikaz, nacti  # noqa: E402,F401
+import rychly_kontrola  # noqa: E402
 from pravidla import trh, zkontroluj_pravidla  # noqa: E402
 from radky import Plan  # noqa: E402
 from tvary import zapis  # noqa: E402
@@ -93,8 +93,8 @@ def _nalezy(text, data, chunk, dukazy, zdroje, pokus):
     out = zkontroluj_pravidla(plan, data["rules"], lessons, Nalez, trh(plan.lines, labels) if labels else {})
     out += _karty(plan.lines, data, chunk, zdroje, pokus)
     out += delky(plan, data["limits"], Nalez)
-    out += [Nalez("D2", "chyba", n, raw, "U částky dej odkaz a rok, nebo napiš „odhad“ a hned pod něj "
-                  "2 podobné nabídky s odkazy na 2 různé stránky.") for n, raw in _r12(plan, data, lessons)]
+    mode = rychly_kontrola.nalezy(plan.lines, data, lessons)
+    out += [Nalez(kod, "chyba", n, ukazka, oprava) for kod, n, ukazka, oprava in mode]
     out += zkontroluj_dukazy(plan, list(dukazy), Stranky(zdroje), Nalez, trh=labels)
     out += [Nalez("P-ZAPIS", "chyba", n, raw, "Piš číslo česky: „%s“ (tisíce odděluje mezera, desetinná místa čárka, "
                   "slova česky)." % right) for n, line in enumerate(plan.lines, 1) for raw, right in zapis(line)]
@@ -116,29 +116,11 @@ def trh_stitky(data):
     return sorted({lab for labs in (data["r12"].get("rows") or {}).values() for lab in labs}, key=len, reverse=True)
 
 
-def _r12(plan, data, lessons):
-    """R12 for the R12 lessons of this chunk. A lesson with market labels in `r12.rows` is checked only in its
-    market-price text (its own price, price table and cost carry no web price); any other R12 lesson on every line."""
-    les = [l for l in lessons if l in data["r12"]["lessons"]]
-    rows = data["r12"].get("rows") or {}
-    if not les:
-        return []
-    bad = r12(plan.lines)
-    if not all(l in rows for l in les):
-        return bad
-    market = trh(plan.lines, sorted({lab for l in les for lab in rows[l]}, key=len, reverse=True))
-
-    def inside(n, raw):
-        at = plan.lines[n - 1].find(raw)
-        return any(a <= at < b for a, b in market.get(n - 1, ()))
-    return [(n, raw) for n, raw in bad if inside(n, raw)]
-
-
-def zkontroluj(text, *, dukazy=(), zdroje=None, cast=None, poradi=(), pokus=1):
+def zkontroluj(text, *, dukazy=(), zdroje=None, cast=None, poradi=(), pokus=1, rezim=UPLNY):
     """All findings for one chunk (or the whole plan), sorted by line. `dukazy` = evidence rows; `zdroje` = the
-    saved-pages folder; `poradi` = first-save order of the chunks; `pokus` = the step's check number (zdroj.py). An
-    unknown `cast` raises Prikaz."""
-    data = nacti()
+    saved-pages folder; `poradi` = first-save order of the chunks; `pokus` = the step's check number (zdroj.py);
+    `rezim` = cast.rezim. An unknown `cast` raises Prikaz."""
+    data = nacti(rezim)
     chunk = _cast(data, cast)
     lines = text.splitlines()
     a, b, marked = rozsah(lines, cast) if cast else (0, len(lines), True)
@@ -146,8 +128,9 @@ def zkontroluj(text, *, dukazy=(), zdroje=None, cast=None, poradi=(), pokus=1):
                                    "soubor: každou část ukládej přes cast.py krok.")]
     found = _nalezy("\n".join(lines[a:b]), data, chunk, dukazy, zdroje, pokus)
     out += [f._replace(radek=f.radek + a) if f.radek else f for f in found]  # radek 0 = a file-level note (D0)
-    out += fakta(lines, data["chunks"], cast, Nalez, poradi)  # cross-part facts read the whole plan, own line numbers
-    out += _stranka(text, cast) if cast else []
+    uplny = data["rezim"] == UPLNY
+    out += fakta(lines, data["chunks"], cast, Nalez, poradi, rychly=not uplny, dukazy=dukazy)  # whole plan, own lines
+    out += _stranka(text, cast) if cast and uplny else []
     return sorted(set(out), key=lambda f: (f.radek, f.kod, f.ukazka))
 
 

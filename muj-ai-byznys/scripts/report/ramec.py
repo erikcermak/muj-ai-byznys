@@ -34,15 +34,17 @@ ICON_ZOOM = ('<span class="zoom-i" aria-hidden="true"><svg viewBox="0 0 24 24" f
 
 class Pics(html.Pics):
     """The one picture door of the page: every picture is a zoom button (zoom.css, script.part opens it large), and
-    every AI-made one carries the AI label under it; a code-drawn SVG is not AI (obrazky_galerie.py:139)."""
+    every AI-made one carries the AI label under it; a code-drawn SVG is not AI (obrazky_galerie.py:139). `zoom` and
+    `ai_label` are its words, Czech until a page in another language sets its own."""
+    zoom, ai_label = "Zvětšit obrázek", AI_LABEL
 
     def img(self, pic, cls=""):
-        cap = pic["caption"].strip()
+        cap, zoom = pic["caption"].strip(), self.zoom
         tag = '<button class="zoom" type="button" aria-label="%s">%s%s</button>' % (
-            esc("Zvětšit obrázek: " + cap if cap else "Zvětšit obrázek"), super().img(pic, cls), ICON_ZOOM)
+            esc("%s: %s" % (zoom, cap) if cap else zoom), super().img(pic, cls), ICON_ZOOM)
         if Path(pic["file"]).suffix.lower() == ".svg":
             return tag
-        return '<div>%s<span class="note">%s</span></div>' % (tag, esc(AI_LABEL))
+        return '<div>%s<span class="note">%s</span></div>' % (tag, esc(self.ai_label))
 
 
 def _stars():
@@ -56,7 +58,12 @@ def _stars():
 # (html-design/web-hero-S1). Class „rate“ is chrome (kontrakt.json), so its numbers are not plan numbers.
 SKOOL = ('<img class="band-logo" src="data:image/png;base64,%s" alt="Skool" width="44" height="44">'
          % base64.b64encode((HERE / "img" / "logo-skool.png").read_bytes()).decode())
-RATE = '<p class="rate">%s<span class="sr">5 hvězdiček</span></p>' % _stars()
+def rate(label="5 hvězdiček"):
+    """The 5 stars; `label` is what a screen reader says."""
+    return '<p class="rate">%s<span class="sr">%s</span></p>' % (_stars(), esc(label))
+
+
+RATE = rate()
 
 
 def pill(cls, href, label):
@@ -71,14 +78,16 @@ def adresa(url):
     return esc(u.netloc.removeprefix("www.") + u.path.rstrip("/"))
 
 
-def band(sid, title, cta, adresy=False):
+def band(sid, title, cta, adresy=False, volat=True):
     """The community band: Skool icon, 5 stars, the title (markup) and both door pills. `sid` None is the bridge under
-    the money (a region with a plain heading, vydelek.MOST); `adresy` adds both addresses as text for paper."""
+    the money (a region with a plain heading, vydelek.MOST); `adresy` adds the addresses as text for paper; volat=False
+    leaves out the free-call pill and its address (the 1-button band under the places, plan 2026-12-02 F9)."""
     head = '<h2 id="%s-h">%s</h2>' % (sid, title) if sid else '<p class="most-h">%s</p>' % title
-    url = ('<p class="url"><span>Přidej se na %s</span> <span>Konzultaci zdarma si domluvíš na %s</span></p>'
-           % (adresa(JOIN), adresa(CALL)) if adresy else "")
+    call = ' <span>Konzultaci zdarma si domluvíš na %s</span>' % adresa(CALL) if volat else ""
+    url = '<p class="url"><span>Přidej se na %s</span>%s</p>' % (adresa(JOIN), call) if adresy else ""
     inner = ('<div class="band-t"><div class="band-top">%s%s</div>%s</div><div class="band-acts">%s%s</div>%s'
-             % (SKOOL, RATE, head, pill("pill-white", JOIN, esc(cta)), pill("pill-quiet", CALL, CALL_LABEL), url))
+             % (SKOOL, RATE, head, pill("pill-white", JOIN, esc(cta)), pill("pill-quiet", CALL, CALL_LABEL) if volat
+                else "", url))
     if sid:
         return '<section class="band" id="%s" aria-labelledby="%s-h">%s</section>' % (sid, sid, inner)
     return '<div class="band most" role="region" aria-label="Komunita AI Tvůrci">%s</div>' % inner
@@ -88,15 +97,16 @@ def b64sha(s):
     return base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode()
 
 
-def bundle(files, pin, fonts=(("@FONT@", "inter-latin-ext.woff2"),)):
+def bundle(files, pin, fonts=(("@FONT@", "inter-latin-ext.woff2"),), parts=("script.part",), script_pin=None):
     """(style body, script body) exactly as they sit in their tags: the css `files` joined, each font marker replaced
-    by base64 of its font file, and script.part. RuntimeError when either differs from its pinned hash (`pin` = style)."""
+    by base64 of its file, and the script `parts` joined. RuntimeError when either differs from its pinned hash (`pin` =
+    style, `script_pin` = script, default the full report's)."""
     css = "".join((HERE / f).read_text(encoding="utf-8") for f in files)
     for marker, font in fonts:
         css = css.replace(marker, base64.b64encode((HERE / font).read_bytes()).decode())
-    css, js = "\n" + css, "\n" + (HERE / "script.part").read_text(encoding="utf-8")
-    if b64sha(css) != pin or b64sha(js) != KONTRAKT["script_sha256"]:
-        raise RuntimeError("a change of %s or script.part needs a new hash in kontrakt.json" % ", ".join(files))
+    css, js = "\n" + css, "\n" + "".join((HERE / f).read_text(encoding="utf-8") for f in parts)
+    if b64sha(css) != pin or b64sha(js) != (script_pin or KONTRAKT["script_sha256"]):
+        raise RuntimeError("a change of %s or %s needs a new hash in kontrakt.json" % (", ".join(files), ", ".join(parts)))
     return css, js
 
 
@@ -133,9 +143,9 @@ def side(items):
 <div class="backdrop" data-close aria-hidden="true"></div>"""
 
 
-def document(title, css, js, style_pin, body):
-    """The whole document: head and CSP from kontrakt.json (the page's own `title` and style hash), then the body."""
-    csp = KONTRAKT["csp"].format(script=KONTRAKT["script_sha256"], style=style_pin)
+def document(title, css, js, style_pin, body, script_pin=None, lang=None):
+    """The whole document: head and CSP from kontrakt.json (the page's own `title`, hashes and language), then the body."""
+    csp = KONTRAKT["csp"].format(script=script_pin or KONTRAKT["script_sha256"], style=style_pin)
     h = KONTRAKT["head"]
     meta = h["meta"]
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n'
@@ -143,5 +153,5 @@ def document(title, css, js, style_pin, body):
             '<meta name="viewport" content="%s">\n<meta name="color-scheme" content="%s">\n'
             '<meta name="robots" content="%s">\n<meta name="referrer" content="%s">\n'
             "<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n%s<script>%s</script>\n</body>\n</html>\n"
-            % (h["lang"], csp, meta["viewport"], meta["color-scheme"], meta["robots"], meta["referrer"], esc(title),
+            % (lang or h["lang"], csp, meta["viewport"], meta["color-scheme"], meta["robots"], meta["referrer"], esc(title),
                css, body, js))

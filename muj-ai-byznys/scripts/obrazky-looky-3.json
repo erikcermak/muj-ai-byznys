@@ -1,38 +1,38 @@
 {
-  "looks": {
-    "video-nahled": {
-      "ratios": [
-        "16:9"
-      ],
-      "screen": true,
-      "video": true,
-      "en": "One video thumbnail, the frame alone edge to edge like a paused video on a video platform, no app frame around it: one real still of this business's topic fills the frame, the listed title huge and bold in 2 to 3 short lines on a calm side with 1 key word on a solid {accent} highlight block in {on_accent}, any other listed line small under it, a round {accent} play button with a white triangle, a thin progress bar along the bottom edge.",
-      "visual": "one big paused video frame like a video thumbnail: a real still of the topic, the listed screen lines as its bold title, a round {accent} play button and a thin progress bar",
-      "svg": "video"
-    },
-    "video-prehravac": {
-      "ratios": [
-        "16:9",
-        "4:5"
-      ],
-      "screen": true,
-      "device": true,
-      "video": true,
-      "en": "One device, a laptop on a calm desk or a phone held upright, its crisp screen showing a neutral video player page on {canvas}, no platform logo: the paused video large on top with its listed title in bold on the frame, a round {accent} play button and a thin {accent} progress bar; under the video the other listed lines as the video's title, the channel row with a small round avatar and a button filled {accent} with bold {on_accent} text.",
-      "visual": "one phone or laptop showing a paused video in a player: the listed screen lines as the video's bold title on the frame and under it, a round {accent} play button and a thin {accent} progress bar",
-      "svg": "video"
-    },
-    "video-kanal": {
-      "ratios": [
-        "4:5",
-        "9:16"
-      ],
-      "screen": true,
-      "device": true,
-      "video": true,
-      "en": "One smartphone held upright in a hand over a softly blurred real place of this topic; the crisp screen shows a neutral video channel page on {canvas}, no platform logo: a wide banner in {accent}, a round avatar and the listed channel name, a button filled {accent} with bold {on_accent} text, then a column of video thumbnails, each a real still with its listed title in bold and a small play mark.",
-      "visual": "one phone showing a video channel page: a banner, the channel name and a column of video thumbnails, each with one listed screen line as its bold title",
-      "svg": "video"
-    }
+ "looks": {
+  "video-nahled": {
+   "ratios": [
+    "16:9"
+   ],
+   "screen": true,
+   "video": true,
+   "en": "One video thumbnail, the frame alone edge to edge like a paused video in the familiar look of the platform the product names, no app frame around it: one real still of this business's topic fills the frame, the listed title huge and bold in 2 to 3 short lines on a calm side with 1 key word on a solid {accent} highlight block in {on_accent}, any other listed line small under it, a round play button in the platform's own colour, red for YouTube with a white triangle, a thin progress bar along the bottom edge.",
+   "visual": "one big paused video frame like a video thumbnail: a real still of the topic, the listed screen lines as its bold title, a round play button in the platform's own colour, red for YouTube and a thin progress bar",
+   "svg": "video"
+  },
+  "video-prehravac": {
+   "ratios": [
+    "16:9",
+    "4:5"
+   ],
+   "screen": true,
+   "device": true,
+   "video": true,
+   "en": "One device, a laptop on a calm desk or a phone held upright, its crisp screen showing a video player page on {canvas} in the familiar layout of the platform the product names, without its logo or wordmark: the paused video large on top with its listed title in bold on the frame, a round play button and a thin progress bar in the platform's own colour, red for YouTube; under the video the other listed lines as the video's title, the channel row with a small round avatar and a subscribe button in the platform's own colour, red for YouTube.",
+   "visual": "one phone or laptop showing a paused video in a player: the listed screen lines as the video's bold title on the frame and under it, a round play button and a thin progress bar in the platform's own colour, red for YouTube",
+   "svg": "video"
+  },
+  "video-kanal": {
+   "ratios": [
+    "4:5",
+    "9:16"
+   ],
+   "screen": true,
+   "device": true,
+   "video": true,
+   "en": "One smartphone held upright in a hand over a softly blurred real place of this topic; the crisp screen shows a video channel page on {canvas} in the familiar layout of the platform the product names, without its logo or wordmark: a wide banner in {accent}, a round avatar and the listed channel name, a subscribe button in the platform's own colour, red for YouTube, then a column of video thumbnails, each a real still with its listed title in bold and a small play mark in the platform's own colour, red for YouTube.",
+   "visual": "one phone showing a video channel page: a banner, the channel name and a column of video thumbnails, each with one listed screen line as its bold title",
+   "svg": "video"
   }
+ }
 }

@@ -35,7 +35,7 @@ Příklad: 6 zájemců × 1 ze 3 = 2 zákazníci × 20 000 Kč = 40 000 Kč za m
 3. Strop = ztráta za rok ÷ 3. Se ztrátou ze zdroje ho cena za 1. rok (nastavení + 12 × měsíc) nepřekročí, protože firma musí dostat aspoň 3× víc. Odhadnutá ztráta zmenší jen slib, nikdy cenu. Ztrátu vždy spočítej na 1 modelové firmě (napiš její velikost), i u oborů B a C, a každý obor má svou cenu. Cenu z A do B nekopíruj.
    Slib se sám zaplatí: výsledek z garance × co z 1 kusu firmě zůstane ≥ všechno, co firma zaplatí do termínu garance. Když ne, prodluž termín, nebo zmenši rozsah a cenu. Slib bez zdroje nezvětšuj.
 4. Cíl za 1. rok = větší ze 2 čísel: ztráta ÷ 10, nebo hodiny za 1. rok × cena hodiny pro cíl (bod 3). Nejvýš horní číslo rozpětí a strop ze zdroje, nejmíň spodní hranice a dno trhu (nejnižší cena ze srovnání).
-5. Rozdělení: podle srovnání, které má nastavení i měsíc. Jinak podle hodin: nastavení dostane tolik z ceny za 1. rok, kolik hodin z 1. roku zabere. Zaokrouhli: nastavení na stovky $ a €, v Kč na tisíce; měsíc na desítky $ a €, v Kč na stovky; pod 2 000 Kč nebo 100 € na desítky Kč a celá eura. Strop po zaokrouhlení pořád platí.
+5. Rozdělení: podle srovnání, které má nastavení i měsíc. Jinak podle hodin: nastavení dostane tolik z ceny za 1. rok, kolik hodin z 1. roku zabere. Zaokrouhli dolů: v Kč na 90 nebo celé tisíce, $ a € na desítky, pod 100 € na celá eura. Stejně dolů zaokrouhli i spodní hranici a dno trhu. Strop po zaokrouhlení pořád platí.
 6. Cíl je pod rozpětím: dolní číslo. Je-li cíl pod polovinou dolního čísla, řekni to 1 větou a nabídni 2 volby: méně klientů za tržní cenu, nebo vyšší cíl. Cenu nad stropem ze zdroje nikdy nenapíšeš. Když je strop ze zdroje pod dolním číslem, východiska v tomto pořadí: 1) menší rozsah jako hlavní nabídka za cenu z kroku 4, 2) zúžené „Kdo“ na firmy, kterým ztráta vyjde aspoň 3× cena (kolik zájemců nebo zakázek musí mít a jak se to pozná zvenku), nikdy mimo klienty, které člověk jmenoval, 3) jiný problém oboru.
    Znamení špatného srovnání: cena hodiny vyjde víc než 5× vyšší než cena hodiny pro cíl, nebo stejnou práci prodává místní firma o polovinu levněji. Pak platí místní ceny, pokud neumíš 1 větou říct, co dostane firma navíc.
 7. Ztrátu nejde ani odhadnout: srovnání nejbližší rozsahem a trhem. Řekni, že cenu potvrdí až první hovory.
@@ -44,10 +44,10 @@ Příklad: 6 zájemců × 1 ze 3 = 2 zákazníci × 20 000 Kč = 40 000 Kč za m
 Příklad, kurz 20 Kč za 1 $:
 - Srovnání: 800 $ a 150 $ měsíčně = 16 000 Kč a 3 000 Kč. Další ceny: nastavení 500 a 1 200 $, měsíc 100 a 200 $. Rozpětí: nastavení 10 000 až 24 000 Kč, měsíc 2 000 až 4 000 Kč.
 - Cíl: 480 000 ÷ 10 = 48 000 Kč. 1. rok srovnání: 16 000 + 12 × 3 000 = 52 000 Kč, nastavení je 31 %.
-- Nastavení: 48 000 × 0,31 = 14 880, tedy 15 000 Kč. Měsíc: (48 000 − 15 000) ÷ 12 = 2 750, tedy 2 800 Kč. Obojí je v rozpětí.
-- 1. rok: 15 000 + 12 × 2 800 = 48 600 Kč. Třetina ztráty je 160 000 Kč, platí.
-- Hodnota celkem: část 12 000 + bonus 24 hodin × 500 Kč = 24 000 Kč. Kolikrát víc: 480 000 ÷ 48 600 = 9,9, píšeš „asi 9×“.
-- Do dokumentu: „Nastavení 15 000 Kč a správa 2 800 Kč měsíčně (jiní berou 800 $ a 150 $, asi 16 000 Kč a 3 000 Kč).“
+- Nastavení: 48 000 × 0,31 = 14 880, tedy 14 790 Kč. Měsíc: (48 000 − 14 790) ÷ 12 = 2 767, tedy 2 690 Kč. Obojí je v rozpětí.
+- 1. rok: 14 790 + 12 × 2 690 = 47 070 Kč. Třetina ztráty je 160 000 Kč, platí.
+- Hodnota celkem: část 12 000 + bonus 24 hodin × 500 Kč = 24 000 Kč. Kolikrát víc: 480 000 ÷ 47 070 = 10,2, píšeš „asi 10×“.
+- Píšeš: „14 790 Kč jednorázově za nastavení a 2 690 Kč měsíčně za údržbu (jinde 800 $ a 150 $, asi 16 000 Kč a 3 000 Kč).“
 
 ### 3. Spodní hranice a cena hodiny
 - Hodiny na 1 klienta = součet hodin po částech za nastavení a zvlášť za 1 měsíc. Bez nich ber čas s AI z „Čas na 1 hotovou věc“, jinak je odhadni po částech z řádku „Služba“.
@@ -59,7 +59,7 @@ Příklad, kurz 20 Kč za 1 $:
 
 Tahle čísla jsou jen pro člověka. Klientovi a do „Moje ceny“ patří „čas a nástroje s AI“.
 
-Příklad: nastavení 10 hodin, nástroj 0 Kč, 15 000 ÷ 10 = 1 500 Kč za hodinu. Měsíc 2 hodiny, nástroj 600 Kč, (2 800 − 600) ÷ 2 = 1 100 Kč za hodinu. Přímé náklady 0 a 600 Kč jsou pod cenou. Cíl 20 000 Kč ÷ 20 hodin = 1 000 Kč, obojí stačí.
+Příklad: nastavení 10 hodin, nástroj 0 Kč, 14 790 ÷ 10 = 1 479 Kč za hodinu. Měsíc 2 hodiny, nástroj 600 Kč, (2 690 − 600) ÷ 2 = 1 045 Kč za hodinu. Přímé náklady 0 a 600 Kč jsou pod cenou. Cíl 20 000 Kč ÷ 20 hodin = 1 000 Kč, obojí stačí.
 
 ### 4. Prvních 30 dní z 1 klienta
 1. Přijde: záloha, doplatek při předání a 1. měsíc, jen co podle zálohy a termínu přijde do 30 dnů. Když platba závisí na výsledku nebo termínu, napiš 2 čísla: když přijde a když nepřijde.
@@ -68,7 +68,7 @@ Příklad: nastavení 10 hodin, nástroj 0 Kč, 15 000 ÷ 10 = 1 500 Kč za hodi
 4. Když zbude aspoň 2× tolik, co stálo získat a obsloužit klienta, napiš „Z první zakázky zaplatíš získání dalších 2 klientů.“
 5. Strop nákladu na klienta = hrubý zisk za domluvené měsíce ÷ 3, pro provizi partnerovi ÷ 4. Je to Hormoziho zkušenost, ne garance. Délku spolupráce ber jen domluvenou, po 5 klientech skutečnou.
 
-Příklad: záloha 7 500 + doplatek 7 500 + měsíc 2 800 = 17 800 Kč, odejde nástroj 600 Kč, zbude 17 200 Kč. Domluvené jsou 3 měsíce: 15 000 + 3 × 2 200 = 21 600 Kč, strop 21 600 ÷ 3 = 7 200 Kč, odměna za doporučení nejvýš 21 600 ÷ 4 = 5 400 Kč.
+Příklad: záloha 7 395 + doplatek 7 395 + měsíc 2 690 = 17 480 Kč, odejde nástroj 600 Kč, zbude 16 880 Kč. Domluvené jsou 3 měsíce: 14 790 + 3 × 2 090 = 21 060 Kč, strop 21 060 ÷ 3 = 7 020 Kč, odměna za doporučení nejvýš 21 060 ÷ 4 = 5 265 Kč.
 
 ### 5. Kdy se vrátí start
 - Výdaje měsíčně = nástroje, které platí tak jako tak, a povinné platby. Výdaje na start = placené nástroje a poplatky, které plán chce před 1. platbou.

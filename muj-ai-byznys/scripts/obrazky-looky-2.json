@@ -149,7 +149,7 @@
    ],
    "screen": true,
    "device": true,
-   "en": "One smartphone held upright in a hand over a softly blurred real place of this business; the crisp screen shows a neutral social profile of this business on {canvas}, no network logo: the listed profile name and bio line on top, under them a grid of 6 square posts in one design system, real photos and bold {accent} tiles, each tile carrying only its listed headline or no text.",
+   "en": "One smartphone held upright in a hand over a softly blurred real place of this business; the crisp screen shows a social profile of this business on {canvas} in the familiar layout of the platform the product names, without its logo or wordmark: the listed profile name and bio line on top, under them a grid of 6 square posts in one design system, real photos and bold {accent} tiles, each tile carrying only its listed headline or no text.",
    "svg": "mrizka"
   },
   "prispevek-mobil": {
@@ -159,68 +159,13 @@
    ],
    "screen": true,
    "device": true,
-   "en": "One smartphone flat-on on a calm {canvas} desk; the crisp screen shows 1 finished post of this business in a neutral feed, no network logo: the listed account name small on top, a large square post image with its listed headline, then the listed caption line under it.",
+   "en": "One smartphone flat-on on a calm {canvas} desk; the crisp screen shows 1 finished post of this business in the familiar feed layout of the platform the product names, without its logo or wordmark: the listed account name small on top, a large square post image with its listed headline, then the listed caption line under it.",
    "svg": "mrizka"
   }
  },
  "base_plain": "An image by a top art director for an award-winning brand campaign: one subject, large and sharp, in one calm composition with generous empty space; never a collage, a grid of panels, a mood board or more than 1 screen. Colours by role: background {canvas}, surfaces {surface}, main text {ink}, accent {accent}; nothing outside these colours. Type: {type}. Real photos, real materials, soft natural light; a device screen holds a real, detailed modern 2026 interface. The only icons are the small filled check icons of the listed rows; no other icons, pictograms, emoji or logos. Feel: {feel}. Business: {industry}, serving {audience}.",
  "base_flat": "An image by a top UX/UI and brand designer for an award-winning social media campaign: a modern 2026 flat design, never a basic template. Colours by role: background {canvas}, surfaces {surface}, main text {ink}, secondary text {muted}, accent {accent}; nothing outside these colours. Type: {type}. Flat solid fills and real photos only, the photos in soft natural light. One subject in one calm composition with generous empty space: never a collage, a grid of panels, a mood board or several screens. The only icons are the small filled check icons of the listed rows; no other icons, pictograms, emoji or logos. Feel: {feel}. Business: {industry}, serving {audience}.",
  "logo_rule": "The attached image is this business's own logo. Show exactly this logo, unchanged in shape and colour, small at the left of the website navigation bar, with the business name in the heading font next to it. It is the only logo in the image: no other logo, mark or brand.",
- "products": {
-  "web": {
-   "preview": [
-    "web-notebook",
-    "web-mobil"
-   ]
-  },
-  "report": {
-   "preview": [
-    "kniha-stranky",
-    "kniha-otevrena",
-    "kniha-obalka",
-    "kniha-balicek",
-    "kniha-na-stole"
-   ]
-  },
-  "posts": {
-   "preview": [
-    "prispevky-mrizka",
-    "prispevek-mobil"
-   ]
-  },
-  "chat": {
-   "preview": [
-    "chat-mobil",
-    "chat-okno"
-   ]
-  },
-  "agent": {
-   "preview": [
-    "agent-landing",
-    "agent-pracovna",
-    "chat-mobil"
-   ]
-  },
-  "app": {
-   "preview": [
-    "app-svetly",
-    "app-tmavy",
-    "web-monitor"
-   ]
-  },
-  "obraz": {
-   "preview": [
-    "obraz-obyvak",
-    "obraz-svetly",
-    "obraz-detail"
-   ]
-  },
-  "video": {
-   "preview": [
-    "video-nahled",
-    "video-prehravac",
-    "video-kanal"
-   ]
-  }
- }
+ "logo_rule_ad": "The attached image is this business's own logo, the one exception to the logo bans below. The ad's frame shows it already, so the image shows it only where a real screen, sign, vehicle or printed page in the scene would carry it, exactly as attached, unchanged in shape and colour, never as a big stamp; where nothing would carry it, leave it out. Never draw another logo, mark or wordmark, and never invent one.",
+ "brand_look": "The business's own look: a {scheme} scheme, {canvas} background, {accent} accent{accent2}; every surface, card and light stays in this scheme."
 }

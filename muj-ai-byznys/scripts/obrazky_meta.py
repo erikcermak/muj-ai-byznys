@@ -6,6 +6,7 @@ it, and its copy button copies the text with the label; the caller passes an emp
 """
 import html, unicodedata
 
+import znacka
 from obrazky_web import icon
 
 I = {k: icon(v) for k, v in {"like": "thumbs-up", "comment": "message-circle", "share": "share-2", "heart": "heart",
@@ -34,13 +35,14 @@ def _copy(pc, t, name=None):
             % (e(text), e(t["copy"]), e(t["copied"]), e(t["copy"]), dl))
 
 
-def display_name(b):
-    """Who posts: the business name, else (a drawn-SVG brief may leave it out) the offer name."""
-    return b.get("business_name") or (b.get("offer") or {}).get("name") or ""
+def display_name(b, kdo=None):
+    """Who posts: the advertiser (znacka.inzerent `kdo`), else the brief's firm name, else „Tvoje firma“; never the offer."""
+    lang = "sk" if b.get("language") == "sk" else "cs"
+    return (kdo or {}).get("name") or b.get("business_name") or znacka.ZADNA[lang]
 
 
-def _who(b, t, kind, avatar):
-    name = display_name(b)
+def _who(b, t, kind, avatar, kdo=None):
+    name = display_name(b, kdo)
     nm, hd = e(name), e(_handle(name))
     av = '<span class="av">%s</span>' % (avatar or e(nm[:1].upper()))
     return nm, hd, av, (e(t["sponsored"]) if kind == "ad" else "")
@@ -54,10 +56,10 @@ def _ig(hd, av, ad, media, pc, t, label, name=None):
                I["save"], hd, e(_text(pc, t)), _lab(t), _copy(pc, t, name), e(label)))
 
 
-def feed(s, name, b, t, avatar):
+def feed(s, name, b, t, avatar, kdo=None):
     """A feed creative in Facebook + Instagram feed; a 9:16 creative in Story + Reels."""
     pc, w = s["platform_copy"], t["ui"]
-    nm, hd, av, ad = _who(b, t, s["kind"], avatar)
+    nm, hd, av, ad = _who(b, t, s["kind"], avatar, kdo)
     pt, cta, lab = e(_text(pc, t)), e(pc["cta"]), _lab(t)
     img = '<a href="%s"><img class="cr" src="%s" alt="%s"></a>' % (e(name), e(name), e(s["caption"]))
     if s["ratio"] == "9:16":
@@ -79,10 +81,10 @@ def feed(s, name, b, t, avatar):
     return fb + _ig(hd, av, ad, img, pc, t, w["ig"], name)
 
 
-def carousel(slides, b, t, avatar):
+def carousel(slides, b, t, avatar, kdo=None):
     """slides = [(shot, file name)], the 1st carries the post text: 1 Instagram post you swipe."""
     pc = slides[0][0]["platform_copy"]
-    nm, hd, av, ad = _who(b, t, slides[0][0]["kind"], avatar)
+    nm, hd, av, ad = _who(b, t, slides[0][0]["kind"], avatar, kdo)
     imgs = "".join('<img src="%s" alt="%s">' % (e(f), e(s["caption"])) for s, f in slides)
     nav = '<button class="cb p" type="button" data-d="-1" aria-label="‹">%s</button><button class="cb n" type="button" data-d="1" aria-label="›">%s</button>' % (I["chev"], I["chev"])
     media = '<div class="cw"><div class="car">%s</div>%s</div><div class="dots">%s</div>' % (imgs, nav, "<i></i>" * len(slides))

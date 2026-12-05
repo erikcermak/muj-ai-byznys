@@ -69,6 +69,12 @@ def _castka(s):
     return Fraction(m.group(1).replace(" ", "").replace(",", ".")), ZNAK.get(m.group(2), m.group(2))
 
 
+def cil_startu(lines):
+    """The „Můj start“ row with the monthly goal, however its label ends („?**“, „?:**“), else the 90-day row; "" = none."""
+    rx = (r"\*\*(?:Kolik chceš měsíčně vydělávat|Koľko chceš mesačne zarábať)", r"\*\*(?:Čeho|Čo) chceš")
+    return next((x for r in rx for x in lines if re.search(r, x) and _castka(x)[0]), "")
+
+
 def f(x):
     """A number as the plan writes it: thousands with a space, at most 2 decimals with a comma, no trailing zeros."""
     x = Fraction(repr(x)) if isinstance(x, float) else Fraction(x)
@@ -195,6 +201,7 @@ def _pocet(v, start):
         prijem = regular + (new * v["Nastavení"] if mesicne else 0)
         if not mesicne:
             regular = (prijem + sum(x["prijem"] for x in out[-2:])) / 3
+            regular = Fraction(math.floor(regular)) if regular >= 100 else regular  # never „593,33 Kč“, rounded down
         y, m = divmod(start[1] - 1 + n - 1, 12)
         out.append({"n": n, "mesic": m + 1, "rok": start[0] + y, "novi": new, "aktivni": active,
                     "prijem": prijem, "opakovane": regular,

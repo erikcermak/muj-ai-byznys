@@ -1,0 +1,57 @@
+{
+ "popis": "Rychlý režim (plán 2026-12-02 §4): ručně psaný, nikdy negenerovaný. nacti.py ho kládá přes lekce-kontrola.json: chunks a counts nahradí celé, sekce mění řádky karet (null = klíč pryč), cti = soubory ke čtení místo tabulky v SKILL.md. Řádky K01-P07, které krátká stránka neukáže, hlídá skupiny.py jen u hlavního způsobu; měsíce v Číslech píše kód.",
+ "maxKontrol": 2,
+ "chunks": [
+  {"id": "muj-start", "lekce": [], "makes": ["Můj start"], "casti": ["Můj start"], "part": 0},
+  {"id": "K01-P07", "lekce": ["K01-P07"], "makes": ["Jak budu vydělávat"], "casti": [], "part": 1,
+   "cti": ["rychly.md", "katalog-zpusobu.md", "ceny-v-cesku.md", "ceny-na-slovensku.md"]},
+  {"id": "rychly-nabidky", "lekce": ["K01-P12", "K01-P14", "K01-P20", "K01-P21"],
+   "makes": ["Moje 3 obory", "Moje nabídky", "Moje ceny"], "casti": [], "part": 2,
+   "cti": ["hormozi-nabidka.md", "ceny-v-cesku.md", "ceny-na-slovensku.md", "ceny-v-zahranici.md"]},
+  {"id": "cisla", "lekce": [], "makes": ["Čísla mého byznysu"], "casti": ["Čísla mého byznysu"], "part": 3,
+   "when": "píše kód v kroku rychly-start"},
+  {"id": "rychly-start", "lekce": [], "makes": ["Prvních 30 dní"], "casti": ["Prvních 30 dní"], "part": 3,
+   "cti": ["rychly.md"]},
+  {"id": "prehled", "lekce": [], "makes": ["📋 Můj plán na 1 pohled"], "casti": ["📋 Můj plán na 1 pohled"], "part": 3}
+ ],
+ "counts": [
+  {"key": "zpusoby", "cast": "K01-P07", "section": "#### 1.", "per": "odpoved", "min": 10, "max": 10},
+  {"key": "doporuceni", "cast": "K01-P07", "section": null, "per": "odpoved", "min": 1, "max": 3},
+  {"key": "obory", "cast": "K01-P20", "section": "### 🏢 Obor", "per": "odpoved", "min": 3, "max": 3},
+  {"key": "nabidky", "cast": "K01-P20", "section": "#### 🏆", "per": "odpoved", "min": 3, "max": 3},
+  {"key": "nabidky2", "cast": "K01-P20", "section": "#### 🥈", "per": "odpoved", "min": 0, "max": 0},
+  {"key": "nabidky3", "cast": "K01-P20", "section": "#### 🥉", "per": "odpoved", "min": 0, "max": 0},
+  {"key": "mojeNabidky", "cast": "K01-P20", "section": "#### Obor", "per": "odpoved", "min": 3, "max": 3},
+  {"key": "ceny", "cast": "K01-P21", "section": "### 💰", "per": "odpoved", "min": 3, "max": 3}
+ ],
+ "sekce": [
+  {"lekce": "K01-P07", "heading": "#### 1.",
+   "rows": {
+    "Kdo to už dělá": {"required": false, "zdroj": null},
+    "Co budeš dělat": {"required": false}, "Proč se to k tobě hodí": {"required": false},
+    "Čím to uděláš nejsnáz": {"required": false}, "Druh výdělku": {"required": false},
+    "Za kolik to prodávají jiní": {"zdroj": {"min": 1, "prvni": {"karty": 3, "min": 1}, "jinak": "odhad, protože",
+                                             "nebo": ["Kolik za to platí platforma"]}}
+   },
+   "pridej": [{"emoji": "", "prefix": "Body", "required": true}, {"emoji": "", "prefix": "Co to je", "required": true},
+              {"emoji": "", "prefix": "Oslovení", "required": true}, {"emoji": "", "prefix": "Co z toho má zákazník", "required": true},
+              {"emoji": "", "prefix": "Kolik ti zaplatí 1 klient", "required": false}]},
+  {"lekce": "K01-P07", "heading": "### Moje doporučení", "rows": {"To, co tě zaujalo": {"required": false}}},
+  {"lekce": "K01-P20", "heading": "### 🏢 Obor",
+   "rows": {"Co budeš prodávat": {"required": false}, "Dárek do prvního oslovení": {"required": false}}},
+  {"lekce": "K01-P20", "heading": "#### Obor", "match": "^####[ \\t]+Obor[ \\t]+[A-Z]\\b[^\\n„]*„"},
+  {"lekce": "K01-P20", "heading": "#### 🏆",
+   "rows": {"Co vidíš": {"required": false}},
+   "pridej": [{"emoji": "🎁", "prefix": "Bonus zdarma", "required": true}]},
+  {"lekce": null, "heading": "### Čísla mého byznysu",
+   "rows": {"Kontakty a dny": {"required": false}, "Kolik smí stát 1 klient": {"required": false},
+            "Kdy nejsem v minusu": {"required": false}, "Poslední věta": {"required": false}}},
+  {"lekce": null, "heading": "### Prvních 30 dní",
+   "rows": {
+    "Pořadí": {"required": false}, "Cíl": {"required": false}, "Test poptávky": {"required": false},
+    "Týden 1": {"required": false}, "Návod na ukázku": {"required": false}, "Týden 2": {"required": false},
+    "Týden 3": {"required": false}, "Týden 4": {"required": false}
+   },
+   "pridej": [{"emoji": "", "prefix": "Kroky", "required": true}]}
+ ]
+}

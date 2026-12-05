@@ -1,0 +1,62 @@
+{
+ "overeno": {"datum": "2026-12-03", "claude": "https://claude.com/pricing", "komunita": "https://www.skool.com/aitvurci/about"},
+ "fakta": {"pro": 20, "max": 100, "komunita": 20, "komunita_pozdeji": 50, "prvnich": 100, "garance_dni": 90},
+ "kurz_20_usd": {"Kč": 450, "€": 20, "$": 20, "£": 16},
+ "cs": {
+  "domena": {"Kč": "pár set korun", "€": "pár desítek eur", "$": "pár desítek dolarů", "£": "pár desítek liber"},
+  "dotazy": [
+   ["Kolik budu měsíčně platit já?", "Na start asi {start} USD měsíčně. Claude Pro stojí {pro} USD a komunita AI Tvůrci taky {komunita} USD. Ostatní nástroje z této stránky začneš používat zdarma. Když budeš platit za reklamy, jsou navíc."],
+   ["Budu platit těch {komunita} USD za komunitu pořád stejně?", "Ano, když budeš mezi prvními {prvnich} platícími členy. Tuhle cenu máš pak navždy."],
+   ["Zdraží se to prvním {prvnich} členům, až se místa naplní?", "Ne. Na {komunita_pozdeji} USD měsíčně se cena zvedne jen těm, kdo přijdou po prvních {prvnich} platících členech."],
+   ["Stačí mi Claude za {pro} USD, nebo potřebuju dražší?", "Začni s Claude Pro za {pro} USD měsíčně. Claude Code je v něm. Dražší Claude Max od {max} USD měsíčně si kup, až budeš skoro každý den narážet na limit. To už ti ho můžou zaplatit zákazníci."],
+   ["Naučím se i weby a aplikace, třeba s rezervačním systémem?", "Ano. S Claude Code se v komunitě naučíš vytvořit web i aplikaci. Rezervační systém mu popíšeš vlastními slovy a on ho naprogramuje. Vlastní adresa webu se platí zvlášť, obvykle {domena} ročně."],
+   ["Jaké další aplikace a předplatné budu potřebovat?", "Na začátek žádné placené. Canva, Formuláře Google i Facebook stačí zdarma. Fakturoid přidáš s prvním zákazníkem a HypeLead, až budeš chtít oslovovat víc firem."],
+   ["Může AI sama vytvářet videa na sítě a sama je zveřejňovat?", "Z velké části ano. Claude napíše scénáře a popisky. S Claude Code si vytvoříš automatizaci, která video složí a naplánuje. Nástroje, které umí video vygenerovat, se platí zvlášť. První videa si před zveřejněním vždycky zkontroluj."],
+   ["Musím umět programovat?", "Ne. Claudovi píšeš česky, co chceš."],
+   ["Kdy vydělám první peníze?", "Je to odhad, ne slib. Záleží na tom, kolika lidem napíšeš."]
+  ],
+  "fb": "První zákazníky zkus najít tady: {misto}.",
+  "prace": " Tvoje práce u možnosti {n}: {ty}",
+  "prvni_proc": "U možnosti {n} počítáme s prvními penězi {kdy}, protože {proc}. ",
+  "prvni": "U možnosti {n} počítáme s prvními penězi {kdy}. ",
+  "nastroje": [
+   ["claude", "Claude", "Napíše s tebou texty, nabídku i zprávy zákazníkům a pomůže ti s každým krokem.", "Začneš hned, od {pro} USD měsíčně"],
+   ["canva", "Canva", "Z textů od Clauda v ní složíš hezké PDF, obrázek nebo příspěvek.", "Začneš hned a zdarma"],
+   ["forms", "Formuláře Google", "Zákazník v nich vyplní, co od tebe potřebuje.", "Začneš hned a zdarma"],
+   ["fb", "Facebook", "Ve skupinách a na stránkách uvidíš, co tvoji zákazníci řeší.", "Začneš hned a zdarma"],
+   ["fakt", "Fakturoid", "Vystavíš v něm fakturu, až budeš mít živnost.", "Přidáš ho s prvním zákazníkem, začneš zdarma"],
+   ["hl", "HypeLead", "AI ti na autopilota hledá a oslovuje zákazníky.", "Přidáš ho, až budeš mít hotovou nabídku, a v komunitě máš slevu na první měsíc"],
+   ["code", "Claude Code", "Vytvoří ti web nebo aplikaci, když mu napíšeš, co chceš.", "Přidáš ho, až budeš chtít víc, a máš ho v Claude Pro"]
+  ],
+  "zaver": {"nadpis": "V komunitě AI Tvůrci se naučíš takové produkty vytvářet s AI, najít pro ně zákazníky a s pomocí AI je prodat.",
+   "garance": "Garance {garance_dni} dní"}
+ },
+ "sk": {
+  "domena": {"Kč": "pár sto korún", "€": "pár desiatok eur", "$": "pár desiatok dolárov", "£": "pár desiatok libier"},
+  "dotazy": [
+   ["Koľko budem mesačne platiť ja?", "Na štart asi {start} USD mesačne. Claude Pro stojí {pro} USD a komunita AI Tvůrci tiež {komunita} USD. Ostatné nástroje z tejto stránky začneš používať zadarmo. Keď budeš platiť za reklamy, sú navyše."],
+   ["Budem platiť tých {komunita} USD za komunitu stále rovnako?", "Áno, keď budeš medzi prvými {prvnich} platiacimi členmi. Túto cenu máš potom navždy."],
+   ["Zdražie to prvým {prvnich} členom, keď sa miesta naplnia?", "Nie. Na {komunita_pozdeji} USD mesačne sa cena zvýši len tým, ktorí prídu po prvých {prvnich} platiacich členoch."],
+   ["Stačí mi Claude za {pro} USD, alebo potrebujem drahší?", "Začni s Claude Pro za {pro} USD mesačne. Claude Code je v ňom. Drahší Claude Max od {max} USD mesačne si kúp, až keď budeš skoro každý deň narážať na limit. To ti ho už môžu zaplatiť zákazníci."],
+   ["Naučím sa aj weby a aplikácie, napríklad s rezervačným systémom?", "Áno. S Claude Code sa v komunite naučíš vytvoriť web aj aplikáciu. Rezervačný systém mu opíšeš vlastnými slovami a on ho naprogramuje. Vlastná adresa webu sa platí zvlášť, zvyčajne {domena} ročne."],
+   ["Aké ďalšie aplikácie a predplatné budem potrebovať?", "Na začiatok žiadne platené. Canva, Formuláre Google aj Facebook stačia zadarmo. HypeLead pridáš, keď budeš chcieť oslovovať viac firiem."],
+   ["Môže AI sama vytvárať videá na siete a sama ich zverejňovať?", "Z veľkej časti áno. Claude napíše scenáre a popisy. S Claude Code si vytvoríš automatizáciu, ktorá video zloží a naplánuje. Nástroje, ktoré vedia video vygenerovať, sa platia zvlášť. Prvé videá si pred zverejnením vždy skontroluj."],
+   ["Musím vedieť programovať?", "Nie. Claudovi píšeš po slovensky, čo chceš."],
+   ["Kedy zarobím prvé peniaze?", "Je to odhad, nie sľub. Záleží na tom, koľkým ľuďom napíšeš."]
+  ],
+  "fb": "Prvých zákazníkov skús nájsť tu: {misto}.",
+  "prace": " Tvoja práca pri možnosti {n}: {ty}",
+  "prvni_proc": "Pri možnosti {n} počítame s prvými peniazmi {kdy}, pretože {proc}. ",
+  "prvni": "Pri možnosti {n} počítame s prvými peniazmi {kdy}. ",
+  "nastroje": [
+   ["claude", "Claude", "Napíše s tebou texty, ponuku aj správy zákazníkom a pomôže ti s každým krokom.", "Začneš hneď, od {pro} USD mesačne"],
+   ["canva", "Canva", "Z textov od Clauda v nej zložíš pekné PDF, obrázok alebo príspevok.", "Začneš hneď a zadarmo"],
+   ["forms", "Formuláre Google", "Zákazník v nich vyplní, čo od teba potrebuje.", "Začneš hneď a zadarmo"],
+   ["fb", "Facebook", "V skupinách a na stránkach uvidíš, čo tvoji zákazníci riešia.", "Začneš hneď a zadarmo"],
+   ["hl", "HypeLead", "AI ti na autopilota hľadá a oslovuje zákazníkov.", "Pridáš ho, keď budeš mať hotovú ponuku, a v komunite máš zľavu na prvý mesiac"],
+   ["code", "Claude Code", "Vytvorí ti web alebo aplikáciu, keď mu napíšeš, čo chceš.", "Pridáš ho, keď budeš chcieť viac, a máš ho v Claude Pro"]
+  ],
+  "zaver": {"nadpis": "V komunite AI Tvůrci sa naučíš takéto produkty vytvárať s AI, nájsť pre ne zákazníkov a s pomocou AI ich predať.",
+   "garance": "Garancia {garance_dni} dní"}
+ }
+}

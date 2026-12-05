@@ -26,7 +26,7 @@ Pořadí v dokumentu: Můj start, 8 částí z lekcí, potom 4 části navíc: M
 - Jak často používáš AI: odpověď slovy člověka, jinak řádek vynech.
 - Co tě baví a co ti nejde: odpověď slovy člověka, jinak řádek vynech.
 - Čeho chceš s AI do 90 dnů dosáhnout: 1 věta slovy člověka, jinak řádek vynech.
-- V jakých oborech pracují lidé, které znáš: jen obory, jinak řádek vynech.
+- V jakých oborech pracují lidé, které znáš: všechny skupiny lidí, které člověk jmenoval, jeho slovy a oddělené středníkem, třeba „kamarád má autoservis; známí ve školách“. Žádnou nesluč do 1 oboru, nevynech ani nepřidej, protože každá je jiná cesta k 1. klientovi. Jinak řádek vynech.
 - Další odpovědi: každá další odpověď z rozhovoru na vlastním řádku, otázka je štítek, jinak řádek vynech. Třeba: Kolik chceš měsíčně vydělávat? · Kde chceš prodávat? · Jaké jazyky zvládneš? · Jak jsi na tom s technikou? · Kolik lidí tě sleduje? · K čemu máš přístup, co ostatní nemají? · Co tě láká? · Co dělat nechceš? · Komu chceš prodávat? · Podnikáš už? (i zaměstnání, škola, úřad) · Kolik peněz dáš na start a jak dlouho vydržíš bez příjmu? · Kolik firmě v hlavním oboru za měsíc uteče?
 
 ### 🤖 Co AI udělá s tvou prací

@@ -10,12 +10,14 @@ link back to the plan, covers the rozhrani §3 include list and runs the plan's 
 A card whose source part is missing renders as a „Doplníš“ stub; the check excuses that card with 1 warning. A card the
 renderer cannot read but whose parts are there shows the plan's own text, and a score „(8 z 10)“ is cut: 1 warning each,
 printed by extract and render alike.
-render --hosted with a link source: a link without a saved page or search hit becomes plain text, 1 warning each; check
+kratce, and render --hosted, with a link source: a link without a saved page or search hit becomes plain text, 1 warning each; check
 still fails any live link without one. A --zdroje folder that does not exist means no saved pages (1 warning).
 kratce renders the short version OUT/kratce.html (report/kratce.py + kratce_html.py, kontrakt.json "kratce") from the
 same page model, through the same temp folder and check gate (`over.check(page="kratce")`); a slot the plan cannot
-fill is left out with 1 warning, a calendar date on it is 1 check warning (ruling 7). It never publishes an unchecked
-page: it deletes an older OUT/kratce.html before anything else (SEC-1).
+fill is left out with 1 warning (in Rychlý a lost core section is exit 1 with its fix line, report/uplnost.py), a
+calendar date never reaches it (ruling 7). Rychlý without any picture: code draws the free set first (uplnost.dokresli); in
+both modes code draws the 10 ways again (uplnost.moznosti). It never publishes an unchecked page: with a plan to read,
+it first deletes its own older OUT/kratce.html (SEC-1, SEC-8).
 Exit codes: 0 ok · 1 check found a problem (render: the page was not moved into place) · 2 the plan file is missing or
 a wrong command · 3 render failure: the plan lacks a hero row or the recommended offer, or a page asset changed without
 its hash.
@@ -26,11 +28,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "kontrola"))
 from cesty import zdroje as vychozi  # noqa: E402  the door's plan-folder default (one rule)
-from report import html, kratce, kratce_html, over, prehled, stranka  # noqa: E402
+from stav_planu import rezim  # noqa: E402
+from report import html, kratce, kratce_html, over, prehled, stranka, uplnost  # noqa: E402
 from report.odkazy import is_join  # noqa: E402
 
 RENDER_FAILED = 3
 MODEL = "report.json"
+KARTA = "karta „"  # prehled.py's warnings about the full page's cards
 STUB = "je jen „Doplníš“"  # prehled.py's stub warning; the check reports the same card in its own words
 
 
@@ -60,6 +64,13 @@ def _check_all(md, a):
     return max(_check(md, a.out, a, p) for p in pages)
 
 
+def _smaz(page):
+    """SEC-1: no run of the short page, failed at any point, leaves an older one served; SEC-8: only a page this skill
+    wrote (its own title) is deleted, never the person's file of the same name."""
+    if page.is_file() and any("<title>%s</title>" % kratce_html.titulek(j) in page.read_text(encoding="utf-8", errors="replace") for j in ("cs", "sk")):
+        page.unlink()
+
+
 def _model(model, folder):
     rj = folder / MODEL
     rj.write_text(json.dumps(model, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -73,9 +84,15 @@ def _render(md, model, a):
         pics = stranka.Pics(tmp, a.standalone)
         try:
             if short:
-                k = kratce.build(model, a.obrazky or a.plan.parent)
+                k = kratce.build(model, a.obrazky or a.plan.parent, md)
                 for w in k["varovani"]:
                     print("warning: " + w)
+                pics_dir = a.obrazky or a.plan.parent / "muj-ai-byznys-obrazky"  # no flag is no way around the gate
+                gone = uplnost.chybi(k, pics_dir) if rezim(a.plan) == "rychly" else []  # G6: never ok with a lost section
+                if gone:
+                    print("\n".join("CHYBA STRANKA: " + x for x in gone))
+                    print("kratce: stránka nevznikla, %d část(i) chybí" % len(gone))
+                    return 1
                 doc = kratce_html.page(k, pics)
             else:
                 doc = stranka.page(model, pics)
@@ -87,7 +104,7 @@ def _render(md, model, a):
         (tmp / name).write_text(doc, encoding="utf-8")
         rc = _check(md, tmp, a, "kratce" if short else None)
         if rc:
-            for w in filter(_stub, model["warnings"]):  # the renderer's own reason for each stub helps to read the failure
+            for w in [] if short else filter(_stub, model["warnings"]):  # the renderer's own reason for each stub helps to read the failure
                 print("warning: " + w)
             print("render: %s was not moved into place" % (a.out / name))
             return rc
@@ -104,6 +121,9 @@ def _render(md, model, a):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):  # CR-11: an old Windows console cannot print „➜“
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="report.py")
     ap.add_argument("step", choices=("extract", "render", "kratce", "check"))
     ap.add_argument("plan", type=Path)
@@ -116,14 +136,18 @@ def main(argv=None):
     ap.add_argument("--zdroje", type=Path, help="folder of saved pages with index.json (check, render)")
     ap.add_argument("--hledani", type=Path, help="zdroje-z-hledani.md of the runner (check, render)")
     a = ap.parse_args(argv)
-    if a.step == "kratce":  # SEC-1: no run of the short page, failed at any point, leaves an older one served
-        (a.out / kratce_html.SPEC["file"]).unlink(missing_ok=True)
     dukazy, zdroje = vychozi(a.plan)  # no flag: the plan folder's own evidence and pages, when they exist
     a.dukazy = a.dukazy or (dukazy if dukazy.is_file() else None)
     a.zdroje = a.zdroje or (zdroje if zdroje.is_dir() else None)
     if not a.plan.is_file():
         print("report.py: plan not found: %s" % a.plan, file=sys.stderr)
         return 2
+    short, rychly = a.step == "kratce", rezim(a.plan) == "rychly"
+    if short:
+        _smaz(a.out / kratce_html.SPEC["file"])
+        own = a.plan.parent / "muj-ai-byznys-obrazky"
+        a.obrazky = (uplnost.dokresli(a.plan, a.obrazky or own) if rychly else None) or a.obrazky
+        uplnost.moznosti(a.plan, a.obrazky or own)
     md = a.plan.read_text(encoding="utf-8")
     if a.step == "check":
         return _check_all(md, a)
@@ -132,13 +156,15 @@ def main(argv=None):
     except prehled.Chyba as e:
         print("report.py: %s" % e, file=sys.stderr)
         return RENDER_FAILED
+    if not rychly:  # G6 is Rychlý's: the Úplný model stays as it was
+        model.pop("zpusoby")
     for w in model["warnings"]:  # render: the check prints 1 warning per accepted stub, so not the renderer's too
-        if a.step == "extract" or not _stub(w):
+        if a.step == "extract" or not (_stub(w) or short and rychly and w.startswith(KARTA)):
             print("warning: " + w)
-    for w in model["fallbacks"]:
+    for w in [] if short and rychly else model["fallbacks"]:  # ARCH-11: full-page cards Rychlý never shows
         print("warning: " + w)
-    keys = over.link_sources(a.dukazy, a.zdroje, a.hledani) if a.step in ("render", "kratce") and a.hosted else None
-    if keys is not None:  # the runner's page: a link no saved page or search hit backs is shown as plain text
+    keys = over.link_sources(a.dukazy, a.zdroje, a.hledani) if short or a.step == "render" and a.hosted else None
+    if keys is not None:  # the short page and the runner's full page: a link no saved page or search hit backs is shown as plain text
         ok = over.backed(keys)
         model, gone = html.unlink(model, lambda u: is_join(u) or ok(u))
         for u in gone:

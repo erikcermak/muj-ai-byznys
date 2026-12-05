@@ -84,25 +84,40 @@ def _cil(p, out):
 
 
 def _cena(p, out):
-    """F-CENA: the ⭐ package of every offer costs more than 0, read by the renderer's own sheet (report/nabidky.py)."""
-    if "K01-P21" not in p.pos:
+    """F-CENA: the ⭐ package of every offer costs more than 0, its setup never near its monthly amount
+    (rychly_cena.blizko), read by the renderer's own sheet (report/nabidky.py); both modes: the sheet = „Tvoje cena“."""
+    uplny = "K01-P21" in p.pos
+    if not uplny and "rychly-nabidky" not in p.pos:
         return
     scripts = str(Path(__file__).resolve().parent.parent)
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
+    from report.cenik import cena_sloupce, ceny_planu, neshoda
     from report.ulozeni import _Cteni
     from report.zaklad import Chybi
-    r = _Cteni("\n".join(p.raw))
+    import rychly_cena
+    from rychly_poctive import BLIZKO
+    text = "\n".join(p.raw)
+    r, ceny = _Cteni(text), ceny_planu(text)
     for o in r.offers:
         L = o["letter"]
         try:
             sh = r.sheet(L)
         except Chybi:
             continue  # a missing table is V-STRANKA's finding
-        if not any((_money(c or "")[0] or 0) > 0 for c in (sh["price"], sh["monthly"])):
-            part = r.p.part("K01-P21", lambda t, L=L: t.startswith(L + ", "))
-            out.append(("F-CENA", (part.line if part else o["part"].line) - 1, "⭐ balíček nabídky %s stojí víc než "
-                        "0 Kč: dej mu cenu (za kus, nastavení nebo měsíčně), zdarma je jen dárek nebo ukázka." % L, ()))
+        part = r.p.part("K01-P21", lambda t, L=L: t.startswith(L + ", "))
+        at, c = (part.line if part else o["part"].line) - 1, cena_sloupce(sh)
+        for lab, chce, je in neshoda(ceny.get(L), sh):
+            i = next((j for j in range(at, len(p.lines)) if re.match(r"\| ?\**%s\** \|" % lab, p.lines[j])), at)
+            out.append(("F-CENA", i, "Nabídka %s: řádek „%s“ v ⭐ sloupci (%s) nesedí s „💰 Tvoje cena“ (%s). "
+                        "Přepiš ten řádek na „%s“, nebo oprav „Tvoje cena“: obě stránky ukážou 1 cenu." % (L, lab, je, chce, chce), ()))
+        if not uplny:
+            continue
+        if not any((_money(x or "")[0] or 0) > 0 for x in (sh["price"], sh["monthly"])):
+            out.append(("F-CENA", at, "⭐ balíček nabídky %s stojí víc než 0 Kč: dej mu cenu (za kus, jednorázově za "
+                        "nastavení nebo měsíčně za údržbu), zdarma je jen dárek nebo ukázka." % L, ()))
+        elif c and c["once"] and c["monthly"] and rychly_cena.blizko(_num(c["once"]), _num(c["monthly"])):
+            out.append(("F-CENA", at, "⭐ balíček nabídky %s: %s" % (L, BLIZKO % (c["once"], c["mena"], c["monthly"], c["mena"])), ()))
 
 
 def _krok(p, out):

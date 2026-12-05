@@ -5,7 +5,7 @@ posts grid, else a device with a page) bleeding to the edges with the pill butto
 
 Stories keep the top 13 % and bottom 20 % free for the app's own bars; obrazky_meta adds the platform frame later.
 """
-from kresleni import chat, dokument, mrizka, scena, ui, video, zarizeni
+from kresleni import chat, dokument, motivy, mrizka, scena, ui, video, zarizeni
 from kresleni.platno import WHITE, last_word, width
 from obrazky_nabidka import LOOKS
 from obrazky_obrazovka import borrow_index, previews, screen_source, visual_look
@@ -29,17 +29,17 @@ def _text(c, x, y, w, items, k):
     for kd, t in items:
         if kd == "head":
             size = s(.115 if first else .05)
-            cy = c.text(x, cy, w, t, size, 700, lines=4 if first else 3, lh=1.05, block=last_word(t) if first else None)
+            cy = c.text(x, cy, w, t, size, 700, c.p["text"], lines=4 if first else 3, lh=1.05, block=last_word(t) if first else None)
             cy += size * .35
             first = False
         elif kd in ("line", "eyebrow", "bubble", "nav"):
             size = s(.036)
-            col = c.p["accent_text"] if kd == "eyebrow" else c.p["muted"]
+            col = c.p["text_accent"] if kd == "eyebrow" else c.p["text_muted"]
             cy = c.text(x, cy, w, t, size, 700 if kd == "eyebrow" else 400, col, lines=3, lh=1.3) + size * .6
         elif kd == "row":
             size = s(.04)
             c.tick(x + size * .6, cy + size * .62, size * .6)
-            cy = c.text(x + size * 1.75, cy, w - size * 1.75, t, size, 700, lines=2) + size * .5
+            cy = c.text(x + size * 1.75, cy, w - size * 1.75, t, size, 700, c.p["text"], lines=2) + size * .5
         elif kd == "badge":
             size = s(.045)
             cy += size * .15
@@ -82,7 +82,9 @@ def draw(c, b, a, over, screen):
     floor = None if landscape else band - bsize * .4  # the scene still bleeds under the buttons, its text does not
     look = visual_look(b, a) if screen else None
     fam = (LOOKS["looks"].get(look) or {}).get("svg")
-    if fam == "video":
+    if a.get("motiv"):  # Rychlý: obrazky_motivy picked what it shows
+        motivy.draw(c, sx, sy, sw, sh, a["motiv"], floor)
+    elif fam == "video":
         video.box(c, look, sx, sy, sw, sh, screen, words, device=kind if zarizeni.shows(a) else None, floor=floor)
     elif fam == "dokument" and not zarizeni.shows(a):
         dokument.box(c, sx, sy, sw, sh, screen, words, floor=floor)

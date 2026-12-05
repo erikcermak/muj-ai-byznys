@@ -6,14 +6,13 @@ The key (obrazky_klic.py holds it) is never printed or passed as an argument,
 and only goes to paths built here, never to a URL taken from a response. Nothing here raises a
 network error: every failure is a status (None = not reached, CERT, 408 timeout, CUT = cut mid-way).
 """
-import base64, binascii, http.client, json, socket, ssl, time
+import base64, binascii, http.client, json, re, socket, ssl, time
 import urllib.error, urllib.request
 from decimal import ROUND_HALF_UP, Decimal
 
 from obrazky_texty import Stop, image_type  # noqa: F401 (Stop re-exported: callers import it from here)
 
 API = "https://openrouter.ai/api/v1"
-DEFAULT_MODEL = "openai/gpt-image-2"
 TIMEOUT_S = 180
 # Western image vendors in the free catalogue (2026-11-28); Chinese labs are never used
 VENDORS = ("openai/", "google/", "black-forest-labs/", "recraft/", "microsoft/", "krea/", "sourceful/", "x-ai/")
@@ -82,14 +81,15 @@ def explain(status, body, model=None):
                 else "Odpověď neobsahovala obrázek. Zkus to znovu.")
     if status == 401:
         return ("Klíč nefunguje (401). Vytvoř nový na https://openrouter.ai/keys "
-                "a vlož ho do souboru ~/.config/muj-ai-byznys/.env místo starého.")
+                "a vlož ho do souboru .env místo starého. Soubor je ve složce skillu, vedle SKILL.md.")
     if status == 402:
         return ("Na OpenRouteru nemáš kredit (402). Dobij ho na "
                 "https://openrouter.ai/settings/credits a spusť to znovu.")
     if status == 403:
         return "Generátor tenhle obrázek odmítl (403). Uprav popis v briefu. (" + d + ")"
     if model and (status == 404 or (status == 400 and "model" in d.lower())):
-        return "Model „" + model + "“ OpenRouter nezná. Zkus výchozí: --model " + DEFAULT_MODEL
+        return ("Model „" + model + "“ OpenRouter nezná. Oprav OPENROUTER_IMAGE_MODEL= v souboru .env ve složce skillu,"
+                " prázdný řádek = výchozí model skillu.")
     if status in (408, CUT):
         return (("Spojení se přerušilo." if status == CUT else "OpenRouter neodpověděl do %d s." % TIMEOUT_S)
                 + (" OpenRouter ti obrázek mohl i tak naúčtovat. Zkus ho znovu přes --only, případně s --quality medium."
@@ -103,11 +103,12 @@ def explain(status, body, model=None):
 
 
 def check_model(model):
-    """Normalised model id; only Western image vendors."""
+    """Normalised model id: a plain vendor/name of a Western image vendor (it goes into a catalogue URL)."""
     m = model.strip().lstrip("~").lower()
-    if not m.startswith(VENDORS):
-        raise Stop("Tenhle skill kreslí jen s modely firem " + ", ".join(v.rstrip("/") for v in VENDORS)
-                   + " a nepoužívá čínské modely. Zkus --model " + DEFAULT_MODEL)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9._:-]*", m) or not m.startswith(VENDORS):
+        raise Stop(("Model „" + model.strip() + "“" if len(m) < 80 and not m.startswith("sk-") else "Tenhle model") + " nejde: skill kreslí jen s modely firem " + ", ".join(v.rstrip("/") for v in VENDORS)
+                   + " (ve tvaru firma/model) a nepoužívá čínské modely. Oprav OPENROUTER_IMAGE_MODEL= v "
+                   "souboru .env ve složce skillu, prázdný řádek = výchozí model skillu.")
     return m
 
 
@@ -126,8 +127,9 @@ def takes_reference(model, params):
     return isinstance(spec, dict) and (spec.get("max") or 0) >= 1
 
 
-def build_request(model, shot, params, quality, ref=None):
-    """ref = data URL of the frame this one follows, else of its inspiration image; only when the model takes references."""
+def build_request(model, shot, params, quality, ref=None, small=False):
+    """ref = data URL of the frame this one follows, else of its inspiration image; only when the model takes references.
+    small: JPEG (else WebP) at 85 % when the catalogue lists it, for a page that carries the pictures inside; else PNG."""
     req = {"model": model, "prompt": shot["prompt"], "n": 1}
     if ref and takes_reference(model, params):
         req["prompt"] = shot.get("follow_prompt") or shot["insp_prompt"]
@@ -148,7 +150,11 @@ def build_request(model, shot, params, quality, ref=None):
         req["quality"] = quality
     elif ok("resolution", "2K"):
         req["resolution"] = "2K"
-    if ok("output_format", "png"):
+    listed = (params.get("output_format") or {}).get("values") or []
+    lehky = next((f for f in ("jpeg", "webp") if f in listed), None) if small and ok("output_compression", 85) else None
+    if lehky:
+        req.update(output_format=lehky, output_compression=85)
+    elif ok("output_format", "png"):
         req["output_format"] = "png"
     return req
 

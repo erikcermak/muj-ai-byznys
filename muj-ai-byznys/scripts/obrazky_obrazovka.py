@@ -9,6 +9,7 @@ drawn as a video frame, never as a page on a device.
 import re
 
 from obrazky_nabidka import LOOKS, SCENES, package_areas
+from obrazky_platforma import over as platforma
 from obrazky_texty import DEVICE, SCREEN, shown
 
 PRODUCTS = LOOKS["products"]
@@ -53,6 +54,8 @@ def surface(a, b=None):
     """Where a's picture shows lines: "video" (a video frame), "device" (a lit screen), "print" (printed pages) or
     None (a photo). With b, an overlay asset takes the surface of the product it shows."""
     lk = look_of(a)
+    if lk.get("zivot"):  # a real-life scene: a laptop in the room is a prop, not the picture's screen
+        return None
     if b is not None and lk.get("overlay") and takes_screen(b, a):
         shown = LOOKS["looks"].get(visual_look(b, a)) or {}
         if shown.get("video") or shown.get("print") and not shows_device(a):  # the product itself, not a screen
@@ -143,9 +146,10 @@ def asset_areas(b, a):
 
 
 def check_screen(b, a, w, err):
-    """Problems of a's screen; -> (overlay, screen lines) for the word caps and text checks."""
+    """Problems of a's screen and its `platforma`; -> (overlay, screen lines) for the word caps and text checks."""
     lk, own = look_of(a), a.get("areas") or []
     src, scr = a.get("screen_from"), a.get("screen")
+    err += [w + ": " + e for e in platforma(a.get("platforma"), a.get("look"))[1]]
     if scr is not None and not (lk.get("overlay") and scr and _rows_ok(scr)):
         err.append(w + ": „screen“ je seznam {role, text} s řádky obrazovky, jen u looku reklamy, příspěvku nebo části")
         return own, []

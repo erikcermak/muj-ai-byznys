@@ -8,10 +8,10 @@ from obrazky_nabidka import FREE, GUARANTEE
 from obrazky_texty import MONEY, amount, check, norm
 
 MARK = "✍ DOPLŇ"
-WORDS = {"cs": {"monthly": "měsíčně", "year": "za 1. rok", "once": "jednorázově", "more": "Dostanete %s víc, než zaplatíte"},
-         "sk": {"monthly": "mesačne", "year": "za 1. rok", "once": "jednorazovo", "more": "Dostanete %s viac, ako zaplatíte"}}
+WORDS = {"cs": {"year": "za 1. rok", "more": "Dostanete %s víc, než zaplatíte"},
+         "sk": {"year": "za 1. rok", "more": "Dostanete %s viac, ako zaplatíte"}}
 _HEAD = re.compile(r"^(#{2,4}) (.*)$", re.M)
-_OFFER = re.compile(r"^(?:Obor|Odbor) (\w)\b,? ?(.*)$")
+_OFFER = re.compile(r"^(?:Obor|Odbor|Odvetvie) (\w)\b,? ?(.*)$")
 _PRICE = re.compile(r"^💰 (\w)\b,? ?(.*)$")
 _QUOTED = re.compile(r"„([^“]+)“")
 _PAREN = re.compile(r"\([^()]*\)")
@@ -91,6 +91,24 @@ def _cell(table, *stems):
     return next((v for k, v in table.items() if k.startswith(stems)), "")
 
 
+def _door():
+    from rychly_cena import SLOVA, casti  # lazy: kontrola/ pulls in socket, the free SVG run must not
+    return SLOVA, casti
+
+
+def labelled(once, month, lang, kus=False):
+    """(price, price_monthly): the plan's amounts + rychly_cena.casti words, both parts named (owner 2026-12-04)."""
+    _, casti = _door()
+    words = [w for _, w in casti(1 if once else 0, 1 if month else 0, "", lang, kus)]
+    parts = ["%s %s" % (t, w) for t, w in zip([t for t in (once, month) if t], words)]
+    return parts[0], parts[1] if len(parts) > 1 else None
+
+
+def price_lines(o, lang):
+    """[„2 990 € jednorázově za nastavení“, „a 390 € měsíčně za údržbu“]: the badge and 💰 line."""
+    return [o["price"]] + (["%s %s" % (_door()[0][lang]["a"], o["price_monthly"])] if o.get("price_monthly") else [])
+
+
 def _first(s):
     t = MONEY.findall(norm(s or ""))
     return t[0] if t else None
@@ -106,6 +124,9 @@ def _service(body):
     return parts, bonus
 
 
+_IN_PAREN = re.compile(r"(“)\s*\((%s)[,;:]?\s*" % MONEY.pattern, MONEY.flags)
+
+
 def _parts(cell, service):
     """[[label, money, estimate, bonus]]: every amount outside brackets closes 1 part of the ⭐ „Co v něm je“ cell; its
     name is the quoted name before it, else the „Služba“ line's name at that place, else the words before it."""
@@ -113,6 +134,8 @@ def _parts(cell, service):
     every = bool(re.search(r"\((?:všechno|všetko|vše)[^)]*odhad", text))
     spans = [m.span() for m in _PAREN.finditer(text)]
     hits = [m for m in MONEY.finditer(text) if not any(a <= m.start() < b for a, b in spans)]
+    if not hits and (bare := _IN_PAREN.sub(r"\1 \2 (", text)) != text:  # „Část“ (600 Kč, odhad: …), K3 2026-12-02
+        return _parts(bare, service)
     for n, m in enumerate(hits):
         seg = _PAREN.sub("", text[start:m.start()]).rsplit(". ", 1)[-1]
         tail = text[m.end():hits[n + 1].start() if n + 1 < len(hits) else len(text)]
@@ -139,11 +162,11 @@ def _times(q, said):
     return False
 
 
-def offer_from_plan(text, letter):
+def offer_from_plan(text, letter, lang=None):
     """`offer` of brief v2 for 1 offer letter, from the plan text: name from „Moje nabídky“, parts, values, total, price
     and limit from its 💰 section (⭐ column), word for word. Never raises; a part the plan lacks is a ✍ mark()."""
-    lang, letter = plan_language(text), letter.upper()
-    w = WORDS[lang]
+    lang, letter = lang or plan_language(text), letter.upper()
+    w, monthly_word = WORDS[lang], _door()[0][lang]["mesicne"]
     name, body = _offer_heads(text).get(letter, (None, ""))
     pname, pbody = _price_heads(text).get(letter, (None, ""))
     table, service = _table(pbody), _service(body)
@@ -154,20 +177,22 @@ def offer_from_plan(text, letter):
     if total and parts and sum(sums) * (12 if monthly else 1) != amount(total)[0]:
         total = mark("součet částí v ceníku nesedí s hodnotou celkem %s, oprav plán, nebo dej null a části „v ceně“" % total)
     row = lambda p: {"label": _shown(p[0], lang, "název části") if p[0] else mark("název části z ceníku"), "value": (
-        p[1] + (" " + w["monthly"] if monthly else "") + (" (odhad)" if p[2] else "")) if total else "v ceně"}
+        p[1] + (" " + monthly_word if monthly else "") + (" (odhad)" if p[2] else "")) if total else "v ceně"}
     items = [row(p) for p in parts if not p[3]] or [{"label": n, "value": mark("hodnota z ceníku, nebo „v ceně“")}
                                                      for n in service[0]]
     bonuses = [row(p) for p in parts if p[3]] or [{"label": n, "value": mark("hodnota z ceníku, nebo „v ceně“")}
                                                   for n in service[1]]
-    once = _first(_cell(table, "cena za kus", "nastaven")) or _first(_cell(table, "cena"))
-    month, year = _first(_cell(table, "měsíčn", "mesačn")), _first(_cell(table, "za 1. rok"))
+    kus = _first(_cell(table, "cena za kus"))
+    once = kus or _first(_cell(table, "nastaven", "jednoráz", "jednoraz")) or _first(_cell(table, "cena"))
+    month, year = _first(_cell(table, "měsíčn", "mesačn", "údržb")), _first(_cell(table, "za 1. rok"))
     free = once is None or not amount(once)[0]
+    price, price_monthly = labelled(None if free else once, month, lang, bool(kus)) if month or not free else (None, None)
     once = FREE[lang] if once and free and not month else once  # nothing to pay is said in words, never „0 Kč“
     o = {"name": _shown(name or pname, lang, "název nabídky") if name or pname else mark("název 🏆 nabídky z „Moje nabídky“"),
          "items": items or [{"label": mark("část nabídky celou frází"), "value": mark("hodnota z ceníku, nebo „v ceně“")}],
          "bonuses": bonuses, "total": total,
-         "price": ("%s %s" % (month, w["monthly"]) if month and free else once) or mark("cena ⭐ Doporučeného z ceníku"),
-         "price_monthly": "%s %s" % (month, w["monthly"]) if month and not free else None,
+         "price": price or once or mark("cena ⭐ Doporučeného z ceníku"),
+         "price_monthly": price_monthly,
          "first_year": ("%s %s" % (w["year"], year) if year else mark("cena za 1. rok z ceníku")) if month else None}
     base = _first(o["first_year"] or "") or _first(o["price"])
     said = next((ln for ln in pbody.splitlines() if re.search(r"Tvoj[ea] cena:", ln)), "")

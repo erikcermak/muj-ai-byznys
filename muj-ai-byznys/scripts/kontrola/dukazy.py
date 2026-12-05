@@ -2,10 +2,9 @@
 
 Every link needs an evidence row (D1): no rows, or no evidence file at all, means every link is D1, never a skip.
 A row's page is its `url` (after redirects) or `od` (the URL asked for).
-D4 per row a line leans on blocks for an empty quote, a `hodnoty` value not inside the quote, a line amount not in
-the row's `hodnoty`, or a quote not on its saved page (or no saved page): rows come from `stranka.py --najdi` only. Levels per row: `stranka` (quote on the saved page) · `format` (values in the quote) ·
-`neověřeno`. shoda.py is the one on-the-page rule (quote, amount, period), shared with najdi.py.
-nacti_dukazy skips broken lines one by one; zkontroluj_dukazy names each as a D0 warning (the runner reads the same).
+D4 blocks a row with an empty quote, a `hodnoty` value outside the quote, a line amount outside `hodnoty`, or a quote
+off its saved page; rows come from `stranka.py --najdi` only. Levels: `stranka` · `format` · `neověřeno`.
+shoda.py is the one on-the-page rule, shared with najdi.py. Broken lines are skipped and named as D0 warnings.
 """
 import json, re
 from pathlib import Path
@@ -15,6 +14,7 @@ from castky import klice
 from stranka import MIN_TEXT_CHARS
 from shoda import MAX_CITACE, VETA_RE, ceny, ceny_sedi, cisty, na_strance, norm, sedi
 from tvary import bez_prepoctu, castky
+import ceny_trhu
 import pravidla
 import shoda
 
@@ -120,7 +120,7 @@ def zkontroluj_dukazy(plan, rows, stranky, nalez, trh=None):
     market = pravidla.trh(plan.lines, trh) if trh else {}
     out = [nalez("D0", "varování", 0, "evidence.jsonl ř. %d" % r[VADNY], "Řádek je vadný, kontrola ho přeskočila: "
                  + NAJDI + ".") for r in rows if VADNY in r]
-    rows = [r for r in rows if VADNY not in r]
+    rows = [r for r in rows if VADNY not in r] + ceny_trhu.dukazy()  # the dated price tables are known evidence
     known = set().union(*map(_adresy, rows))
     for i, line in enumerate(plan.lines):
         n = i + 1
@@ -188,6 +188,8 @@ def _d4(n, line, linked, stranky, nalez, spans):
         for h in r.get("hodnoty", []):
             if not _v_citaci(h, r["citace"]):
                 out.append(nalez("D4", "chyba", n, h, "Hodnota není v citaci z %s: %s." % (r.get("url", ""), NAJDI)))
+        if r.get("zdroj") == "tabulka":  # the dated table is its own source; its quote is the row itself
+            continue
         page = stranky.text(r.get("url", ""))
         if page is None or not na_strance(q, page[0]):  # SEC-4: a row must sit on its saved page
             out.append(nalez("D4", "chyba", n, what, "Citace z %s není na uložené stránce: %s." % (r.get("url", ""), NAJDI)))

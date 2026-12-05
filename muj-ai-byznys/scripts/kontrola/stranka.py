@@ -2,27 +2,29 @@
 """The one page fetcher: fetch a URL safely and save its text for the checker.
 
 stranka.py URL … [--slozka <zdroje>]  ->  <zdroje>/<klic>.txt + index.json. With --najdi <zdroje>/hledam.txt also
-1 evidence row per hit; sentences never pass the shell, the file is deleted once read (exit 2 if it is elsewhere).
+1 evidence row per hit (--trh cz: the buyer's market they price, printed last); sentences never pass the shell, the
+file is deleted once read (exit 2 if it is elsewhere).
 fetch(url) -> dict(ok, url, status, title, text, brand, truncated, cut_at_1mb, error), never raises.
 uloz(url, slozka): najdi.py's door for 1 URL. krok(url, t0, limit, typy): 1 guarded hop (obrazky_znacka).
 Invariants: http/https on 80/443; each hop (≤ 3 redirects) re-resolved, refused unless ALL addresses are public,
 connected to the checked IP; ≤ 1 MB; 10 s from t0, a watchdog shuts the socket (drips too; not DNS); text/html;
 no cookies, auth or key; 20 000 chars kept, Cc/Cf dropped.
 """
-import argparse, hashlib, html.parser, http.client, ipaddress, re, socket, ssl, sys, threading, time
-from collections import Counter, namedtuple
+import argparse, hashlib, http.client, ipaddress, re, socket, ssl, sys, threading, time
+from collections import namedtuple
 from contextlib import suppress
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from najdi import CAS, NEPRELOZENO, SLOZKA, kod, najdi, radky  # noqa: E402  the save + evidence door (najdi.py)
+from adresy import Vynasi, vynasi  # noqa: E402
 from shoda import cisty  # noqa: E402
+from text_stranky import _extract  # noqa: E402
 
 MAX_BYTES = 1024 * 1024
 DEADLINE_S = 10.0
 MAX_REDIRECTS = 3
-MAX_TEXT_CHARS = 20000
 MIN_TEXT_CHARS = 200
 READ_BYTES = 16384
 HTML_TYPES = ("text/html", "application/xhtml+xml")
@@ -46,8 +48,8 @@ def _public_ips(host, port):
         ip = ipaddress.ip_address(info[4][0].split("%")[0])
         if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
             ip = ip.ipv4_mapped
-        if not ip.is_global or ip.is_multicast or ip.is_reserved or ip.is_loopback or ip.is_link_local or ip.is_private:
-            raise Refused("adresa není veřejná")  # one private answer poisons the whole name
+        if not ip.is_global or ip.is_multicast or ip.is_reserved or ip.is_private or getattr(ip, "is_site_local", 0):
+            raise Refused("adresa není veřejná")  # 1 private answer poisons the name
         ips.append(str(ip))
     if not ips:
         raise Refused(NEPRELOZENO)
@@ -110,7 +112,7 @@ class _PinnedHTTP(http.client.HTTPConnection):
 
 class _PinnedHTTPS(_PinnedHTTP):
     def connect(self):
-        super().connect()  # the watchdog holds the raw socket, so a stalled handshake ends too
+        super().connect()  # a stalled handshake ends too
         self.sock = ssl.create_default_context().wrap_socket(self.sock, server_hostname=self.host)
 
 
@@ -172,64 +174,6 @@ def krok(url, t0, limit=MAX_BYTES, typy=None):
         h.stop()
 
 
-class _Text(html.parser.HTMLParser):
-    SKIP = {"script", "style", "noscript", "svg", "template", "iframe"}
-    HEAD_ONLY = {"head", "title", "meta", "link", "base", "style", "script", "noscript", "template", "html"}
-    BLOK = {**dict.fromkeys("p br li dt dd h1 h2 h3 h4 h5 h6 div section tr".split(), "\n"), "td": " | ",
-            "th": " | "}  # M1: cells never glue
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.depth, self.parts, self.title, self.meta, self._in_title = 0, [], "", {}, False
-        self.in_head = False
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag == "head":
-            self.in_head = True
-        elif self.in_head and tag not in self.HEAD_ONLY:
-            self.in_head = False  # HTML may leave out </head>: the first body tag (or text) ends it
-        if tag == "title":
-            self._in_title = True
-        if tag == "meta":
-            k = (a.get("name") or a.get("property") or "").lower()
-            if k in ("description", "theme-color", "og:site_name", "og:description") and a.get("content"):
-                self.meta[k] = a["content"][:300]
-        if tag in self.SKIP:
-            self.depth += 1
-        elif tag in self.BLOK:
-            self.parts.append(self.BLOK[tag])
-
-    def handle_endtag(self, tag):
-        if tag == "head":
-            self.in_head = False
-        if tag == "title":
-            self._in_title = False
-        if tag in self.SKIP and self.depth:
-            self.depth -= 1
-        elif self.BLOK.get(tag) == "\n":
-            self.parts.append("\n")
-
-    def handle_data(self, data):
-        if self._in_title:
-            self.title += data
-        elif not self.depth:
-            self.in_head = self.in_head and not data.strip()
-            if not self.in_head:
-                self.parts.append(data if data.strip() else " ")  # whitespace between tags
-
-
-def _extract(raw, charset):
-    doc = raw.decode(charset or "utf-8", errors="replace")
-    t = _Text()
-    t.feed(doc)
-    text = re.sub(r"[ \t\r\f\v]+", " ", cisty("".join(t.parts)))
-    text = re.sub(r"(?m)^ ?\| ", "", re.sub(r" *\n\s*", "\n", text)).strip()
-    colors = Counter(c.upper() for c in re.findall(r"#[0-9a-fA-F]{6}\b", doc))
-    brand = dict(t.meta, top_hex_colors=[c for c, _ in colors.most_common(8)])
-    return cisty(t.title).strip()[:200], text[:MAX_TEXT_CHARS], brand, len(text) > MAX_TEXT_CHARS
-
-
 def fetch(url):
     t0, hops = time.monotonic(), 0
     try:
@@ -268,24 +212,33 @@ def uloz(url, slozka=SLOZKA):
     return najdi([url], (), slozka).stranky[0]
 
 
+TRH = re.compile(r"^[a-z]{2}$")  # the buyer's market: a price row is only for a buyer in that country
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="stranka.py")
     ap.add_argument("url", nargs="*")
     ap.add_argument("--slozka", default=SLOZKA)
     ap.add_argument("--najdi", metavar=HLEDAM)
+    ap.add_argument("--trh", metavar="ZEME")
     a, rest = ap.parse_known_intermixed_args(argv)
     try:
+        if a.trh is not None and not TRH.match(a.trh):
+            raise Refused("CHYBA: --trh je kód země kupce ze 2 malých písmen, třeba cz, sk nebo us")
+        vynasi(a.url, a.slozka)
         vety = _vety(a.najdi, a.slozka) if a.najdi is not None else []  # first: it deletes hledam.txt
         if rest:
             raise Refused("CHYBA: neznámý argument: %s" % " ".join(rest))
         if not a.url:
             raise Refused("CHYBA: chybí adresa stránky")
-    except Refused as e:
+    except (Refused, Vynasi) as e:
         print(e)
         return 2
-    v = najdi(a.url, vety, a.slozka)
+    v = najdi(a.url, vety, a.slozka, a.trh)
     for line in radky(v):
         print(line)
+    if a.trh and not v.bez_site:
+        print("TRH %s: ceny z těchto stránek platí jen pro kupce v této zemi" % a.trh)
     return kod(v)
 
 

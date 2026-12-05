@@ -44,7 +44,8 @@ def verze(plan):
     """Every „Moje nabídky“ part outside prehled, in chain order; a plan without chunk markers in file order."""
     if not plan.order:
         return plan.parts("", OFFERS)
-    return [p for c in _chain() if c != PREHLED for p in plan.parts(c, OFFERS)]
+    found = [p for c in _chain() if c != PREHLED for p in plan.parts(c, OFFERS)]
+    return list(dict.fromkeys(found))  # a Rychlý chunk answers for 3 chain ids (markdown.ALIAS): 1 version, not 3
 
 
 def pismena(parts):

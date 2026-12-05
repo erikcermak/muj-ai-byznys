@@ -1,7 +1,7 @@
 """Canvas of one no-key picture: frozen tokens, the embedded URW Gothic, exact text fit and the colour rules.
 
-Invariants (enforced here, once): white text only on a `white_text_fills` colour; no fill darker than DARK
-(no black or navy surface); every <text> is one visual line with textLength = its URW Gothic width, wrapped so
+Invariants (enforced here, once): white text only on a fill with ≥4.5:1 contrast; no fill darker than DARK
+(no black or navy surface), under a dark brand (`tma`) none darker than its own canvas; every <text> is one visual line with textLength = its URW Gothic width, wrapped so
 that width fits its box.
 """
 import base64, html, json, re
@@ -10,7 +10,7 @@ from pathlib import Path
 from obrazky_nabidka import _lum
 from pdf_font import Font
 
-from kresleni.barvy import ALLOWED, DARK, NEVER_TEXT_BG, S, TOK, WHITE, contrast, mix, paleta  # noqa: F401  re-exported
+from kresleni.barvy import DARK, NEVER_TEXT_BG, S, TOK, WHITE, contrast, mix, paleta  # noqa: F401  re-exported
 
 SCRIPTS = Path(__file__).resolve().parent.parent
 FONTDIR = SCRIPTS / "report" / "fonts"
@@ -20,6 +20,7 @@ URW = {w: Font(FONTDIR / (n + ".otf")) for w, n in FACES.items()}
 MIN = TOK["svg"]["text_fit"]["min_size_px"]
 SIZES = {"1:1": (1080, 1080), "4:5": (1080, 1350), "9:16": (1080, 1920), "16:9": (1600, 900), "3:2": (1500, 1000),
          "4:3": (1440, 1080), "2:3": (1000, 1500), "3:4": (1080, 1440)}
+HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 GLUE_NEXT = re.compile(r"^(\d{3}\b|Kč|€|\$|%|×|EUR|CZK)")
 GLUE_SHORT = {"a", "i", "k", "o", "s", "u", "v", "z", "A", "I", "K", "O", "S", "U", "V", "Z"}
 
@@ -111,7 +112,8 @@ class Platno:
         self.parts.append(s)
 
     def _fill(self, fill):
-        if fill not in ("none",) and not fill.startswith("url(") and _lum(fill) < DARK:
+        floor = min(DARK, _lum(self.p["canvas"])) if self.p.get("tma") else DARK  # a dark brand: never below its own canvas
+        if fill not in ("none",) and not fill.startswith("url(") and _lum(fill) < floor:
             self.bad.append("tmavá plocha %s (černé ani tmavě modré pozadí nikdy)" % fill)
         return fill
 
@@ -153,8 +155,8 @@ class Platno:
         size, ls = fit(text, w, size, weight, lines, floor)
         fill = fill or self.p["ink"]
         if on is not None:
-            if on.lower() not in ALLOWED or on.lower() in NEVER_TEXT_BG:
-                self.bad.append("bílý text na %s, povolené jsou jen %s" % (on, ", ".join(ALLOWED)))
+            if not HEX.fullmatch(on) or on.lower() in NEVER_TEXT_BG or contrast(on, WHITE) < 4.5:
+                self.bad.append("bílý text na %s, plocha pod bílým textem potřebuje kontrast aspoň 4,5:1" % on)
             fill = WHITE
         base = y + size * 0.92
         for i, l in enumerate(ls):

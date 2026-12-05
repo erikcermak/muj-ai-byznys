@@ -1,7 +1,8 @@
 """The paid batch of obrazky.py: price estimate, rounds of PARALLEL calls, and the spend total.
 
-Invariant: before each round the high estimate must fit under --max-usd; every call that may have
-been billed (timeout, cut connection, 5xx, unexpected error) counts at the high estimate.
+Invariant: every call goes through the budget of the plan (a.rozpocet, obrazky_rozpocet.py): reserved at the high
+estimate, settled at the real price; one that may have been billed (timeout, cut connection, 5xx, unexpected error)
+counts at the high estimate. The 1st picture of a model is drawn alone: its price sizes the next rounds.
 Images shrink toward MAX_SIDE but never under MIN_SHORT, never when C2PA-marked or a reference base
 (Pillow optional: without it, full size).
 """
@@ -128,10 +129,11 @@ def _reference(s, out, model, params, say, base):
 
 def draw(a, b, todo, key, out, shot_list, demo, say):
     """Generate in rounds of PARALLEL; bases before the frames that follow them. -> (done, spent)."""
-    params = model_params(a.model)
-    # hi gates each round; seen = highest actual cost so far, the floor for any unknown cost
-    st = {"done": [], "spent": Decimal(0), "flying": 0, "total": len(todo), "seen": Decimal(0),
-          "hi": max(shot_usd(s, a.model)[1] for s in todo), "pil": pillow(say), "c2pa": False,
+    from obrazky_klic import parametry
+    a.model, params = parametry(a.model, getattr(a, "zdroj", "zadaný"), say, model_params)
+    seen = a.rozpocet.nejvyssi(a.model)  # the highest actual price so far, also from the offers before this one
+    st = {"done": [], "spent": Decimal(0), "flying": 0, "total": len(todo), "seen": seen,
+          "hi": max([seen] + [shot_usd(s, a.model)[1] for s in todo]), "pil": pillow(say), "c2pa": False,
           "bases": {x["follow"] for x in shot_list if x.get("follow")}}
     pool = ThreadPoolExecutor(max_workers=PARALLEL)
     try:
@@ -152,7 +154,7 @@ def _one(a, b, s, fut, out, shot_list, demo, st, say):
     guess, cost = max(shot_usd(s, a.model)[1], st["seen"]), None
     try:
         data, media, cost = fut.result()
-        cost = guess if cost is None else Decimal(str(cost))
+        st["znama"], cost = cost is not None, guess if cost is None else Decimal(str(cost))
         name = s["file"] + {"image/jpeg": ".jpg", "image/webp": ".webp"}.get(media, ".png")
         keep = s["file"] in st["bases"]  # followers, now or in a later --only run, read a base as their reference
         if keep and st["pil"] and _c2pa(data):
@@ -182,18 +184,23 @@ def _kept(st, say):
 def _rounds(a, b, phase, key, out, shot_list, demo, params, st, pool, say):
     i = 0
     while i < len(phase):
-        fit = min(PARALLEL, len(phase) - i, int((a.max_usd - st["spent"]) // st["hi"]))
+        fit = a.rozpocet.kolik(st["hi"], min(PARALLEL if st["seen"] else 1, len(phase) - i))
         if fit < 1:
-            say("Zastavuji: další obrázek by překročil limit --max-usd %s. Hotovo %d z %d."
-                % (_usd(a.max_usd), len(st["done"]), st["total"]))
+            say("Zastavuji: %s. Hotovo %d z %d." % (a.rozpocet.proc(), len(st["done"]), st["total"]) if a.rozpocet.proc() else
+                "Zastavuji: další obrázek by překročil limit --max-usd %s. Hotovo %d z %d."
+                % (_usd(min(a.rozpocet.limit, a.rozpocet.strop)), len(st["done"]), st["total"]))
             return False
-        batch = [(s, pool.submit(generate, key, build_request(a.model, s, params, a.quality,
-                                                               _reference(s, out, a.model, params, say,
-                                                                          Path(a.brief).resolve().parent))))
-                 for s in phase[i:i + fit]]
+        reqs = [(s, build_request(a.model, s, params, a.quality, _reference(s, out, a.model, params, say,
+                                                                            Path(a.brief).resolve().parent),
+                                  small=getattr(a, "rychly", False) or not (s.get("follow") or s["file"] in st["bases"])))  # light on the page; GIF frames stay PNG
+                for s in phase[i:i + fit]]
+        rows = [a.rozpocet.rezervuj(out, s, a.model, a.quality, st["hi"]) for s, _ in reqs]  # on disk before any call
+        batch = [(s, n, pool.submit(generate, key, r)) for (s, r), n in zip(reqs, rows)]
         i, st["flying"], fatal = i + fit, fit, False
-        for s, fut in batch:
+        for s, n, fut in batch:
+            had = len(st["done"])
             cost, stop = _one(a, b, s, fut, out, shot_list, demo, st, say)
+            a.rozpocet.uhrad(n, cost, len(st["done"]) > had, st.pop("znama", True))
             st["spent"], st["hi"], st["flying"] = st["spent"] + cost, max(st["hi"], cost), st["flying"] - 1
             fatal = fatal or stop
         if fatal:

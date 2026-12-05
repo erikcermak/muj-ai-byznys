@@ -2,30 +2,38 @@
 .card-open .offers-h h2{margin:0;font-size:24px;line-height:1.25}
 .card-open>.rows,.card-open>.note,.card-open>.grp{color:var(--text)}
 
-.pole{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-areas:"y1 odl vel" "y2 mal zac" ". x1 x2";gap:10px;margin:4px 0}
-.pole-ax{margin:0;font-size:14px;font-weight:600;color:var(--grey);line-height:1.3}
-.pole-y1,.pole-y2{max-width:96px;padding-right:10px;border-right:2px solid var(--line);text-align:right}
-.pole-y1{grid-area:y1;align-self:start}
-.pole-y2{grid-area:y2;align-self:end}
-.pole-x1,.pole-x2{padding-top:8px;border-top:2px solid var(--line)}
-.pole-x1{grid-area:x1}
-.pole-x2{grid-area:x2;text-align:right}
-.pf{min-width:0;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff}
-.k-odlozit{grid-area:odl;border-style:dashed}
-.k-velky{grid-area:vel;background:var(--tint)}
-.k-maly{grid-area:mal;background:var(--tint)}
-.k-zacni{grid-area:zac;background:var(--blue);border-color:var(--blue);color:#fff}
-.pf-h{margin:0;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25}
+/* 2 black axes with arrows around a dashed 2×2 grid, each way a filled label (owner 2026-12-02, „Where to start with AI“) */
+.pole{display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"y1 odl vel" "y2 mal zac" ". x1 x2";gap:0;margin:4px 0;padding:36px 34px 0 0}
+.pole-ax{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);line-height:1.3}
+.pole-y1,.pole-y2{padding-right:12px;border-right:3px solid var(--ink);text-align:right}
+.pole-y1{grid-area:y1;margin-top:-26px}
+.pole-y2{grid-area:y2;display:grid;align-content:end;padding-bottom:6px}
+.pole-y1::before,.pole-x2::before{content:"";display:block;width:0;margin-left:auto;border:7px solid transparent}
+.pole-y1::before{border-top:0;border-bottom:13px solid var(--ink);margin-top:-11px;margin-right:-20.5px;margin-bottom:10px}
+.pole-x1,.pole-x2{padding-top:12px;border-top:3px solid var(--ink)}
+.pole-x1{grid-area:x1;margin-left:-3px}
+.pole-x2{grid-area:x2;margin-right:-24px;padding-right:24px;text-align:right}
+.pole-x2::before{border-right:0;border-left:13px solid var(--ink);margin-top:-20.5px;margin-right:-35px;margin-bottom:6.5px}
+.pf{min-width:0;min-height:200px;padding:18px 18px 22px;border:1px dashed #cbd5e1;border-width:0 1px 1px 0;background:#fff}
+.k-odlozit{grid-area:odl;border-top-width:1px}
+.k-velky{grid-area:vel;border-top-width:1px;background:#faf8ff}
+.k-maly{grid-area:mal;border-bottom:0}
+.k-zacni{grid-area:zac;border-bottom:0;background:var(--tint)}
+.pf-h{margin:0;font-size:14px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);line-height:1.3}
+.k-zacni .pf-h{color:var(--blue-ink)}
+.k-velky .pf-h{color:#6d28d9}
+.k-maly .pf-h{color:#c2410c}
 .pf-d,.pf-e{margin:2px 0 0;font-size:14px;color:var(--grey)}
-.k-zacni .pf-h,.k-zacni .pf-d,.k-zacni .pf-e{color:#fff}
-.pc-l{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.pc{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:15px;line-height:1.3;overflow-wrap:break-word}
-.pc .zt{flex:1 1 6em;min-width:0}
-.pc-on{background:var(--blue);border:2px solid #fff;color:#fff;font-weight:700}
-.k-zacni .pc-on{box-shadow:0 0 0 2px var(--blue-ink)}
-.pc-on .pc-v{flex-basis:100%;color:#fff}
+.pc-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pc{display:flex;gap:10px;align-items:center;max-width:100%;padding:9px 14px 9px 10px;border-radius:9px;background:#475569;color:#fff;font-size:15px;font-weight:650;line-height:1.3;overflow-wrap:break-word;box-shadow:0 2px 5px rgba(15,23,42,.14)}
+.k-zacni .pc{background:var(--blue)}
+.k-velky .pc{background:#6d28d9}
+.k-maly .pc{background:#c2410c}
+.pc .zt{min-width:0}
+.pc-on{outline:3px solid #93c5fd;outline-offset:2px}
+.pc .pc-v{flex:none;padding:2px 8px;border-radius:999px;background:#fff;color:var(--blue-ink)}
 .zn{display:inline-block;flex:none;min-width:1.7em;padding:0 .35em;border-radius:999px;background:var(--tint);color:var(--blue-ink);font-weight:800;font-size:14px;line-height:1.7em;text-align:center}
-.pc-on .zn{background:#fff;color:var(--blue-ink)}
+.pc .zn{background:#fff;color:var(--ink)}
 .zp-on .zn{background:var(--blue);color:#fff}
 .pc-v{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 
@@ -51,12 +59,8 @@
 @media screen and (max-width:899.98px){
   .card-open{padding:16px}
   .card-open .offers-h h2{font-size:20px}
-  .pole{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"y1 y1" "odl vel" "mal zac" "y2 y2" "x1 x2";gap:8px}
-  .pole-y1,.pole-y2{max-width:none;padding:0;border:0;text-align:left}
-  .pole-ax{font-size:13px}
-  .pf{padding:12px 10px;border-radius:14px}
-  .pf-h{font-size:17px}
-  .pf-d,.pf-e{font-size:14px}
+  .pole{grid-template-columns:104px minmax(0,1fr) minmax(0,1fr)}
+  .pf{padding:14px 12px 18px}
 }
 /* The table turns into cards before its 7 columns stop fitting beside the menu. */
 @media screen and (max-width:1023.98px){
@@ -72,21 +76,26 @@
   .zp-k{display:block;margin-bottom:2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)}
 }
 @media screen and (max-width:639.98px){
-  .pole{grid-template-columns:minmax(0,1fr);grid-template-areas:"zac" "mal" "vel" "odl";gap:10px}
-  .pole-ax{display:none}
-  .pf{padding:14px}
-  .pf-d{font-weight:600}
-  .pc{flex-wrap:nowrap;align-items:flex-start;padding:8px 10px;font-size:15px}
-  .pc-on{flex-wrap:wrap}
-  .pc .zt{flex:1 1 0}
+  .pole{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);padding:32px 14px 0 0}
+  .pole-ax{font-size:11.5px}
+  .pole-y1,.pole-y2{padding-right:6px}
+  .pole-y1::before{margin-right:-14.5px}
+  .pole-y1>span,.pole-y2>span{writing-mode:vertical-rl;transform:rotate(180deg)}
+  .pole-x2{margin-right:-8px;padding-right:8px}
+  .pole-x2::before{margin-right:-16px}
+  .pf{min-height:150px;padding:12px 8px 14px}
+  .pf-h{font-size:13px}
+  .pf-d,.pf-e{font-size:12.5px}
+  .pc{flex-wrap:wrap;gap:4px 6px;padding:7px 8px;font-size:13px;align-items:flex-start}
+  .pc .zt{flex:1 1 100%}
 }
 @media print{
   .card-open{padding:10pt 12pt;break-before:page}
   .card-open .offers-h{break-after:avoid}
-  .pole{break-inside:avoid;gap:6pt}
+  .pole{break-inside:avoid}
   .pole-ax,.pf-d,.pf-e{font-size:8.5pt}
-  .pf{padding:7pt;border-radius:8pt}
-  .pf-h{font-size:11pt}
+  .pf{padding:7pt;min-height:0}
+  .pf-h{font-size:9pt}
   .pc{font-size:9pt;padding:3pt 6pt}
   .zn,.pc-v{font-size:8pt}
   .zp{font-size:9pt}

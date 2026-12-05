@@ -1,0 +1,98 @@
+// Short page, the ways: the cards as a carousel, the list that follows it, the slider, the folds. Without it all stays open.
+{
+  const trk = document.querySelector('.trk'), cards = trk ? [...trk.children] : [];
+  const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches, glide = () => (calm() ? 'auto' : 'smooth');
+  if (trk) {
+    const items = [...document.querySelectorAll('.it')], list = document.querySelector('.lst ol'), bar = document.querySelector('.pnav');
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1), n = cards.length;
+    const at = () => Math.max(0, Math.min(n - 1, Math.round(trk.scrollLeft / step())));
+    const go = (i, how = glide()) => trk.scrollTo({ left: ((i + n) % n) * step(), behavior: how });
+    items.forEach((a, i) => { const p = cards[i].querySelector('.pic img'); if (!p) return; const m = new Image(); m.src = p.currentSrc || p.src; m.alt = ''; a.querySelector('.n').after(m); });
+
+    let cur = -1, frame = 0, slow = 0;
+    function size() {
+      const i = at();
+      if (i !== cur) {
+        if (cur >= 0) { trk.classList.add('mv'); clearTimeout(slow); slow = setTimeout(() => trk.classList.remove('mv'), 520); }
+        cur = i;
+        items.forEach((a, j) => { a.classList.toggle('on', j === i); cards[j].classList.toggle('on', j === i); if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        // A card beside the one in view stays out of the Tab order; only its edge is seen.
+        cards.forEach((c, j) => { c.inert = j !== i; });
+        if (bar) bar.querySelector('.now').textContent = i + 1;
+        const a = items[i];
+        if (list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: a.offsetLeft - list.offsetLeft - (list.clientWidth - a.offsetWidth) / 2, behavior: glide() });
+      }
+      trk.style.height = cards[i].offsetHeight + 'px';
+    }
+    trk.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(size); }, { passive: true });
+    const watch = new ResizeObserver(size);
+    [trk, ...cards].forEach(e => watch.observe(e));
+    size();
+    if (bar) {
+      bar.hidden = false;
+      bar.querySelector('.pv-b').addEventListener('click', () => go(at() - 1));
+      bar.querySelector('.nx-b').addEventListener('click', () => go(at() + 1));
+    }
+    // From the map a card opens too; from the list it only comes into view.
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#moznost-"]'), i = a ? cards.findIndex(c => '#' + c.id === a.hash) : -1;
+      if (i < 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const far = !a.closest('.lst');
+      go(i, far ? 'auto' : glide());
+      if (far) { cards[i].inert = false; fold(cards[i], true); }
+      const top = trk.getBoundingClientRect().top;
+      if (far || top < 69) scrollTo({ top: scrollY + top - 84, behavior: glide() });
+      if (far) cards[i].focus({ preventScroll: true });
+    });
+    const hash = cards.findIndex(c => '#' + c.id === location.hash);
+    if (hash > 0) go(hash, 'auto');
+    trk.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && !e.target.closest('input')) { e.preventDefault(); const i = (at() + d + n) % n; go(i); cards[i].inert = false; cards[i].focus({ preventScroll: true }); } });
+
+    trk.addEventListener('dragstart', e => e.preventDefault());
+    trk.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button || e.target.closest('input')) return;
+      const x = e.clientX, left = trk.scrollLeft, i = at();
+      let on = false, d = 0;
+      const move = m => { d = m.clientX - x; if (!on && Math.abs(d) < 8) return; if (!on) getSelection().removeAllRanges(); on = true; trk.classList.add('go'); trk.scrollLeft = left - d; };
+      const up = () => {
+        removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+        if (!on) return;
+        const stop = c => { c.stopPropagation(); c.preventDefault(); };
+        addEventListener('click', stop, { capture: true, once: true });
+        setTimeout(() => removeEventListener('click', stop, true), 60);
+        go(Math.max(0, Math.min(n - 1, i + (Math.abs(d) > 80 ? (d < 0 ? 1 : -1) : 0))));
+        setTimeout(() => trk.classList.remove('go'), calm() ? 0 : 600);
+      };
+      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    });
+  }
+
+  function fold(c, on) {
+    const b = c.querySelector('.tgl');
+    if (!b) return;
+    c.classList.toggle('open', on);
+    b.setAttribute('aria-expanded', String(on));
+  }
+  cards.forEach(c => {
+    c.addEventListener('click', e => {
+      if (e.target.closest('a,.calc,button:not(.tgl)') || String(getSelection())) return;
+      const on = !c.classList.contains('open'), top = c.getBoundingClientRect().top;
+      fold(c, on);
+      if (!on && top < 69) scrollTo({ top: scrollY + top - 84, behavior: glide() });
+    });
+    const box = c.querySelector('.calc');
+    if (!box) return;
+    const range = box.querySelector('input'), sums = [...box.querySelectorAll('.sums li')], sum = box.querySelector('.cs'), count = box.querySelector('.cnt');
+    // A row keeps its 2 lines (setup big, monthly small): copy its markup, never only its text.
+    const show = () => {
+      const li = sums[range.value - range.min];
+      sum.replaceChildren(...li.cloneNode(true).childNodes);
+      count.textContent = range.value + '×';
+      range.setAttribute('aria-valuetext', count.textContent + ', ' + [...li.children].map(e => e.textContent.replace(/\s+/g, ' ').trim()).join(', '));
+    };
+    range.addEventListener('input', show);
+    show();
+    box.hidden = false;
+  });
+}

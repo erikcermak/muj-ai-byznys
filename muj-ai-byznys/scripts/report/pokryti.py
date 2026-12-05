@@ -1,5 +1,5 @@
 """Trace and coverage: every number, amount and link on the page is in the plan, and every part of the obsah.py
-include list is on the page (the plan read here, so a renderer that loses a row fails); CR-1 grid guarantees."""
+include list is on the page (the plan read here); CR-1 grid guarantees; each slider opens on its card."""
 import re
 
 from .html import URL
@@ -7,6 +7,7 @@ from .precti import nums, shown_text, squash
 from .markdown import Para, Row, Table, clean, sentences
 from .obsah import DROP, INCLUDE, PRICE_ROWS, STUB_NOTE, Krok, path
 from .dlazdice import spocitane
+from .kratce_karty import cisty, otvira
 from .nabidky import LABELS, VALUE
 from .odkazy import door
 from .pokryti_pole import pole
@@ -17,12 +18,13 @@ VALUE_ROW = LABELS[5][2]  # „Hodnota celkem“, the P21 row both grids show as
 BLOCK = re.compile(r"^[A-Z]\d+ ")  # a K01-P20 offer block: „A1 „…““
 
 
-def trace(pg, md, out_doc):
+def trace(pg, md, out_doc, navic=""):
+    """`navic`: text computed from the plan again plus the fixed facts (kratce_cisla.zobrazene); its numbers count too."""
     err = []
     from obrazky_texty import tokens  # noqa: E402  money tokens, the one amount reader (kontrola/tvary)
-    text = " ".join(pg.plan)
+    text = " ¦ ".join(pg.plan)  # a number never runs on into the next text piece
     calc = re.sub(r"<[^>]+>", " ", spocitane(md))  # the money calculator's numbers (tiles, chart): the plan's own block
-    allowed = nums(md) | nums(calc)
+    allowed = nums(md) | nums(calc) | nums(navic)
     m = re.search(r'<details class="card" id="reklamy".*?</details>', out_doc, re.S)
     if m:  # the picture count in the Reklamy key line is computed; it must equal the pictures in that card
         n = len(re.findall(r"<img ", m.group(0)))
@@ -31,7 +33,7 @@ def trace(pg, md, out_doc):
             err.append("trace: the Reklamy key line does not count its %d pictures" % n)
         allowed.add(str(n))
     err += ["trace: the number %s is not in the plan" % n for n in sorted(nums(text) - allowed)]
-    money = {squash(t) for t in tokens(md) + tokens(calc)}
+    money = {squash(t) for t in tokens(md) + tokens(calc) + tokens(navic)}
     err += ["trace: the amount „%s“ is not in the plan" % t for t in tokens(text) if squash(t) not in money]
     links = {u[:-1] if u.endswith(".") else u for u in (m.group(2) or m.group(0) for m in URL.finditer(md))}
     for tag, attrs, _, _ in pg.tags:  # SEC-3: a whole plan link (inl's grammar), never a cut-short prefix of one
@@ -39,6 +41,30 @@ def trace(pg, md, out_doc):
         if href and not href.startswith("#") and not door(href) and href not in links:
             err.append("trace: the link %s is not in the plan" % href[:80])
     return err
+
+
+def soucty(doc, jezdce):
+    """(page minus its checked slider rows, errors): each `ul.sums` is its way's rows (kratce_cisla.jezdce), its
+    start shown, row 1 the card's price (CR-2)."""
+    err, seen = [], set()
+
+    def slider(m):
+        n = re.findall(r'id="kolik-(\d+)"', m[0])
+        n = int(n[0]) if len(n) == 1 else None
+        j = jezdce.get(n) if n not in seen else None
+        seen.add(n)
+        got = [cisty(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", m[0], re.S)]
+        start = [cisty(x) for x in re.findall(r'<span class="cs">(.*?)</span></p>', m[0], re.S)]
+        if not j or got != [cisty(x) for x in j["texty"]] or start != got[j["start"] - 1:j["start"]]:
+            err.append("trace: the slider of way %s does not show the computed sums" % n)
+            return m[0]
+        if not otvira(doc, n, got[0]):
+            err.append("trace: the slider of way %d does not open on its card's price" % n)
+        out = re.sub(r'(<span class="cs">).*?(</span></p>)', r"\1\2", m[0], flags=re.S)
+        return re.sub(r"(<li[^>]*>).*?(</li>)", r"\1\2", out, flags=re.S)
+    out = re.sub(r'<div class="calc".*?</ul>', slider, doc, flags=re.S)
+    err += ["trace: the slider of way %d is not on the page" % n for n in sorted(set(jezdce) - seen)]
+    return out, err
 
 
 def units(part, mode):

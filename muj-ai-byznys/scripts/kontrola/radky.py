@@ -3,6 +3,7 @@ import re
 
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.*?)[ \t]*$")
 QUOTE_RE = re.compile(r"„[^“\n]*“")
+ODHAD_PROC = re.compile(r"\bodhad,[ \t]*(?:protože|pretože)", re.I)  # Rychlý stand-in for a price link, CZ or SK
 
 
 def bez_vs(s):

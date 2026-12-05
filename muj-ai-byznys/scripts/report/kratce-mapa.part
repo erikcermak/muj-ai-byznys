@@ -1,0 +1,90 @@
+// Short page, first screen: names that fit, the cards' pictures on the pins, the tooltip. No words here: they are in the page.
+document.documentElement.classList.add('js');
+{
+  const pins = [...document.querySelectorAll('.pin')], tip = document.getElementById('okenko');
+  const card = a => document.getElementById(a.hash.slice(1));
+  const photo = c => c && c.querySelector('.pic img');
+  const copy = (c, cls) => { const p = photo(c); if (!p) return null; const i = new Image(); i.src = p.currentSrc || p.src; i.alt = ''; i.className = cls; return i; };
+  pins.forEach(p => { const i = copy(card(p), 'pi'); if (i) p.querySelector('.px').before(i); });
+
+  // From the whole name down to the short one without a picture: the first step where no word is cut wins.
+  const over = e => e && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1);
+  const fit = () => pins.forEach(p => {
+    const name = p.querySelector('.pt-n'), pays = [...p.querySelectorAll('.pl')];
+    for (const step of ['', 'n2', 'n1', 'n1 xs', 'n2 nt', 'n1 nt', 'n1 nt xs']) {
+      p.classList.remove('n1', 'n2', 'nt', 'xs');
+      if (step) p.classList.add(...step.split(' '));
+      if (!over(name) && !over(p.querySelector('.px')) && !pays.some(e => e.scrollWidth > e.clientWidth + 1)) break;
+    }
+  });
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+
+  if (tip) {
+    const $ = s => tip.querySelector(s), touch = matchMedia('(hover:none),(max-width:760px)'), hero = tip.offsetParent || tip.closest('section');
+    const unit = $('.te:not(.pod)'), usual = unit.textContent;
+    const text = (c, s) => { const e = c.querySelector(s); return e ? e.textContent : ''; };
+    let at = null, timer = 0;
+    const put = (s, v) => { $(s).textContent = v; return v; };
+    function fill(p) {
+      const c = card(p), pic = copy(c, '');
+      $('.tip-p').replaceChildren(...(pic ? [pic] : []));
+      tip.classList.toggle('d0', !pic);
+      tip.classList.toggle('pod', c.classList.contains('pod'));
+      put('.tt', text(c, '.nz'));
+      $('.tc').hidden = !put('.tc', text(c, '.co'));
+      $('.tp').hidden = !put('.tp span', text(c, '.prb'));
+      const pay = put('.ta', text(c, '.pay'));
+      if (pay) $('.ta').textContent = '💰 ' + pay;
+      // a price with its own unit („every month“, „for 20 pieces“) keeps the card's label
+      tip.classList.toggle('kz', c.classList.contains('kz'));
+      unit.textContent = c.classList.contains('kz') ? text(c, '.facts dt').replace('💰 ', '') : usual;
+      tip.querySelectorAll('.ta,.te').forEach(e => { e.hidden = !pay; });
+      $('.ts').hidden = !put('.ts', text(c, '.facts .st'));
+      $('.tk').hidden = !put('.tk span', text(c, '.kdy'));
+      $('.tgo').setAttribute('href', p.getAttribute('href'));
+      put('.tgo .n', p.hash.split('-')[1]);
+    }
+    function place(p) {
+      const b = p.getBoundingClientRect(), o = hero.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      const up = b.top - h - 4, down = b.bottom + 8, low = p.closest('.q-odlozit,.q-velky');
+      const room = y => y > 72 && y + h < innerHeight - 8;
+      const y = [low ? down : up, low ? up : down].find(room), right = p.closest('.q-velky,.q-zacni');
+      // No room above or below the pin: beside it, so the pin under the mouse stays in view.
+      const side = b.left - w - 10 > 12 && (right || b.right + w + 22 > innerWidth) ? b.left - w - 10 : b.right + 10;
+      const x = y === undefined ? side : right ? b.right - w : b.left;
+      tip.style.left = Math.max(12, Math.min(x, innerWidth - w - 12)) - o.left + 'px';
+      tip.style.top = (y ?? Math.max(72, Math.min(b.top, innerHeight - h - 8))) - o.top + 'px';
+    }
+    function open(p) {
+      clearTimeout(timer);
+      if (at === p) return;
+      at = p;
+      tip.classList.remove('in');
+      tip.hidden = false;
+      fill(p);
+      place(p);
+      void tip.offsetWidth;
+      tip.classList.add('in');
+    }
+    function shut(now) {
+      clearTimeout(timer);
+      timer = setTimeout(() => { at = null; tip.classList.remove('in'); timer = setTimeout(() => { tip.hidden = true; }, 320); }, now === true ? 0 : 160);
+    }
+    pins.forEach(p => {
+      p.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || touch.matches) return; clearTimeout(timer); timer = setTimeout(open, 90, p); });
+      p.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch.matches) shut(); });
+      p.addEventListener('focus', () => { if (!touch.matches && p.matches(':focus-visible')) open(p); });
+      p.addEventListener('blur', e => { if (!touch.matches && !tip.contains(e.relatedTarget)) shut(); });
+      // A phone has no hover: the 1st tap shows the tooltip, its button goes to the card.
+      p.addEventListener('click', e => { if (!touch.matches) return; e.preventDefault(); e.stopPropagation(); open(p); $('.tgo').focus({ preventScroll: true }); });
+    });
+    tip.addEventListener('pointerenter', () => { if (!touch.matches) clearTimeout(timer); });
+    tip.addEventListener('pointerleave', () => { if (!touch.matches) shut(); });
+    tip.addEventListener('click', e => { if (!e.target.closest('a') && !touch.matches) $('.tgo').click(); });
+    document.addEventListener('click', e => { if (at && (e.target.closest('.tgo') || !tip.contains(e.target))) shut(true); });
+    document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !at) return; const p = at, back = tip.contains(document.activeElement); shut(true); if (back) p.focus({ preventScroll: true }); });
+    addEventListener('resize', () => { if (at) shut(true); });
+  }
+}

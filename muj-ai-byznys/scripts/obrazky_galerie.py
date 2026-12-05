@@ -4,7 +4,8 @@ Invariant: the page loads nothing from outside but Google Fonts for the logo nam
 the one hashed script, local images, the sandboxed local pages); it frames and links only the copies
 of web.html and the demo rebuilt by the cleaner (galerie-web.html, galerie-ukazka.html) and inlines
 only logo markup rebuilt from its checked tree; every ad or post carries the AI label; manifest.json
-lists exactly what the page shows, for any other viewer of the same run.
+lists what the page shows, for any other viewer of the same run, plus the entries with a `role` that
+another step wrote (the drawn product), last.
 """
 import base64, hashlib, html, json, re, struct
 from pathlib import Path
@@ -107,13 +108,26 @@ def _csp(page):
             "form-action 'none'; base-uri 'none'" % digest)
 
 
+def _cizi(out, shown):
+    """Old entries another step wrote (they carry a `role`, e.g. obrazky_produkt's product), still on disk, kept last;
+    none of a slot this gallery fills itself (fotky.role)."""
+    try:
+        old = json.loads((out / "manifest.json").read_text(encoding="utf-8")).get("images")
+    except (OSError, ValueError, AttributeError):
+        return []
+    from report.fotky import role
+    mine, held = {f for _, f in shown}, {role(s) for s, _ in shown}  # a shown product photo holds the slot: no 2nd one
+    return [x for x in old if isinstance(x, dict) and x.get("role") and role(x) not in held and x.get("file") not in mine
+            and Path(str(x.get("file") or "")).name == x.get("file") and (out / x["file"]).is_file()] if isinstance(old, list) else []
+
+
 def _manifest(out, b, shown, gifs, logos, demo, web):
     m = {"version": 1, "language": b["language"], "business_name": b.get("business_name"), "place": b.get("place"),
          "style": b["style"], "plan": b.get("plan") if b.get("plan") and inside(out, b["plan"]) else None,
          "web": web, "demo": demo,
          "logos": logos, "offer": b.get("offer"), "gallery": "galerie.html",
          "images": [dict({k: s.get(k) for k in ("slug", "kind", "caption", "viewer", "ratio", "carousel", "item",
-                                                "platform_copy")}, file=f) for s, f in shown],
+                                                "platform_copy")}, file=f) for s, f in shown] + _cizi(out, shown),
          "gifs": [{"file": f, "slug": s["slug"], "caption": s["caption"], "from": s["from"]} for s, f in gifs]}
     (out / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
 

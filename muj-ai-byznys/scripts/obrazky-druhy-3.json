@@ -1,0 +1,563 @@
+{
+ "v": 1,
+ "uzke": [
+  "email",
+  "e-mail",
+  "tabulka",
+  "chat",
+  "video"
+ ],
+ "platformy": {
+  "facebook": [
+   "facebook\\w*",
+   "fb\\b"
+  ],
+  "instagram": [
+   "instagram\\w*",
+   "insta\\b"
+  ],
+  "google": [
+   "googl\\w*"
+  ],
+  "youtube": [
+   "youtub\\w*"
+  ],
+  "tiktok": [
+   "tik ?tok\\w*"
+  ],
+  "linkedin": [
+   "linkedin\\w*"
+  ]
+ },
+ "plochy": [
+  {
+   "kind": "posts",
+   "platform": "facebook",
+   "look": "fb-prispevek",
+   "label": {
+    "cs": "Příspěvky na Facebooku",
+    "sk": "Príspevky na Facebooku"
+   },
+   "slots": [
+    {
+     "id": "jmeno",
+     "role": "page name beside the round page avatar",
+     "zdroj": [
+      "znacka"
+     ]
+    },
+    {
+     "id": "cas",
+     "role": "small time line under the page name",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Včera",
+      "sk": "Včera"
+     }
+    },
+    {
+     "id": "reakce",
+     "role": "action row under the photo",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": [
+       "To se mi líbí",
+       "Komentář",
+       "Sdílet"
+      ],
+      "sk": [
+       "Páči sa mi to",
+       "Komentár",
+       "Zdieľať"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "posts",
+   "platform": "*",
+   "look": "ig-profil",
+   "slots": [
+    {
+     "id": "jmeno",
+     "role": "profile name beside the round avatar",
+     "zdroj": [
+      "znacka"
+     ]
+    },
+    {
+     "id": "sledovat",
+     "role": "follow button",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Sledovat",
+      "sk": "Sledovať"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "mapy",
+   "platform": "*",
+   "look": "google-profil",
+   "label": {
+    "cs": "Google profil firmy",
+    "sk": "Google profil firmy"
+   },
+   "slots": [
+    {
+     "id": "jmeno",
+     "role": "business name in bold",
+     "zdroj": [
+      "znacka"
+     ]
+    },
+    {
+     "id": "hvezdy",
+     "role": "five plain star glyphs beside the category, with no rating number and no count",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "★★★★★",
+      "sk": "★★★★★"
+     }
+    },
+    {
+     "id": "tlacitka",
+     "role": "row of round action buttons, each with a small icon above its label",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": [
+       "Trasa",
+       "Volat",
+       "Web",
+       "Uložit"
+      ],
+      "sk": [
+       "Trasa",
+       "Volať",
+       "Web",
+       "Uložiť"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "chat",
+   "platform": "*",
+   "look": "chat-web",
+   "slots": [
+    {
+     "id": "vstup",
+     "role": "placeholder in the input field",
+     "zdroj": [
+      "ui:kind"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "hlas",
+   "platform": "*",
+   "look": "telefon-hovor",
+   "slots": [
+    {
+     "id": "hovor",
+     "role": "call line at the top of the call screen",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Příchozí hovor",
+      "sk": "Prichádzajúci hovor"
+     }
+    },
+    {
+     "id": "firma",
+     "role": "business name the assistant answers for, under the call line",
+     "zdroj": [
+      "znacka"
+     ]
+    },
+    {
+     "id": "hotovo",
+     "role": "label of the done card with a green check mark",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Vyřízeno",
+      "sk": "Vybavené"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "agent",
+   "platform": "*",
+   "look": "agent-tok",
+   "slots": [
+    {
+     "id": "predmet",
+     "role": "subject line of the incoming e-mail",
+     "zdroj": [
+      "plan:titul"
+     ]
+    },
+    {
+     "id": "zaznam",
+     "role": "heading of the finished record",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Nový záznam",
+      "sk": "Nový záznam"
+     }
+    },
+    {
+     "id": "hotovo",
+     "role": "label beside the green check mark",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Hotovo",
+      "sk": "Hotovo"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "video",
+   "platform": "*",
+   "look": "video-prehravac",
+   "slots": [
+    {
+     "id": "titulek",
+     "role": "video title",
+     "zdroj": [
+      "plan:titul"
+     ]
+    },
+    {
+     "id": "kanal",
+     "role": "channel name in the channel row",
+     "zdroj": [
+      "znacka"
+     ]
+    },
+    {
+     "id": "odebirat",
+     "role": "subscribe button",
+     "zdroj": [
+      "ui:kind"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "email",
+   "platform": "*",
+   "look": "posta-schranka",
+   "slots": [
+    {
+     "id": "slozka",
+     "role": "folder heading above the list",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Doručená pošta",
+      "sk": "Doručená pošta"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "schuzky",
+   "platform": "*",
+   "look": "kalendar-tyden",
+   "slots": [
+    {
+     "id": "dnes",
+     "role": "small button at the top left",
+     "zdroj": [
+      "ui:kind"
+     ]
+    },
+    {
+     "id": "tyden",
+     "role": "view switch at the top right",
+     "zdroj": [
+      "ui"
+     ],
+     "ui": {
+      "cs": "Týden",
+      "sk": "Týždeň"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "web",
+   "platform": "*",
+   "look": "web-notebook",
+   "slots": [
+    {
+     "id": "nadpis",
+     "role": "headline",
+     "zdroj": [
+      "plan:titul"
+     ]
+    },
+    {
+     "id": "tlacitko",
+     "role": "button",
+     "zdroj": [
+      "ui:kind"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "tabulka",
+   "platform": "*",
+   "look": "tabulka-aplikace",
+   "slots": [
+    {
+     "id": "nazev",
+     "role": "title above the table",
+     "zdroj": [
+      "plan:titul"
+     ]
+    },
+    {
+     "id": "celkem",
+     "role": "label of the bold total row",
+     "zdroj": [
+      "ui:kind"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "*",
+   "platform": "*",
+   "look": null,
+   "slots": [
+    {
+     "id": "titul",
+     "role": "title",
+     "zdroj": [
+      "plan:titul"
+     ]
+    },
+    {
+     "id": "popisky",
+     "role": "label",
+     "zdroj": [
+      "ui:kind"
+     ]
+    }
+   ]
+  }
+ ],
+ "vzory": {
+  "fb-prispevek": "příspěvek stránky na Facebooku v telefonu",
+  "ig-profil": "profil na Instagramu s mřížkou příspěvků",
+  "google-profil": "firemní profil v mapách s hvězdičkami a recenzemi",
+  "chat-web": "chat na webu firmy",
+  "chat-web-klient": "web klienta s otevřeným chatem v rohu stránky",
+  "telefon-hovor": "telefonní hovor s AI asistentem: sluchátko, zvuková vlna, přepis hovoru a karta „vyřízeno“",
+  "agent-tok": "AI agent: příchozí e-mail nebo PDF, šipka a hotový vyplněný záznam s fajfkou",
+  "posta-schranka": "webová pošta, seznam e-mailů a odpovědí se schůzkami",
+  "kalendar-tyden": "týdenní kalendář plný schůzek",
+  "video-prehravac": "video v přehrávači",
+  "web-notebook": "web firmy na notebooku",
+  "tabulka-aplikace": "tabulkový editor s mřížkou, sloupci a grafem",
+  "email-mobil": "jeden e-mail otevřený v telefonu",
+  "zivot": "skutečná chvíle ze života, kde se hotový výsledek používá (školení u plátna s AI chatem, předání klientovi…)",
+  "volna": "jiná obrazovka, popíšeš ji v „plocha“ (portál s inzeráty, e-shop, PDF zpráva…), s „platforma“ ve vzhledu té platformy"
+ },
+ "znacky": {
+  "Sreality": [
+   "srealit"
+  ],
+  "Bezrealitky": [
+   "bezrealit"
+  ],
+  "iDNES Reality": [
+   "idnes"
+  ],
+  "Bazoš": [
+   "bazos"
+  ],
+  "Nehnuteľnosti.sk": [
+   "nehnutelnosti\\.sk"
+  ],
+  "Reality.sk": [
+   "reality\\.sk"
+  ],
+  "Topreality.sk": [
+   "topreality"
+  ],
+  "Bazar.sk": [
+   "bazar\\.sk"
+  ],
+  "Excel": [
+   "excel(?!ent)"
+  ],
+  "Google Sheets": [
+   "sheets"
+  ],
+  "Gmail": [
+   "gmail"
+  ],
+  "Outlook": [
+   "outlook"
+  ],
+  "Booking.com": [
+   "booking"
+  ],
+  "Airbnb": [
+   "airbnb"
+  ],
+  "Shoptet": [
+   "shoptet"
+  ],
+  "WordPress": [
+   "wordpress"
+  ],
+  "Wix": [
+   "wix\\b"
+  ],
+  "Canva": [
+   "canva"
+  ],
+  "Notion": [
+   "notion"
+  ],
+  "Calendly": [
+   "calendly"
+  ],
+  "Upwork": [
+   "upwork"
+  ],
+  "Fiverr": [
+   "fiverr"
+  ],
+  "Contra": [
+   "contra\\b"
+  ],
+  "Getly": [
+   "getly"
+  ],
+  "Skool": [
+   "skool"
+  ],
+  "Udemy": [
+   "udemy"
+  ],
+  "LinkedIn": [
+   "linkedin"
+  ],
+  "TikTok": [
+   "tik ?tok"
+  ],
+  "YouTube": [
+   "youtub"
+  ],
+  "Instagram": [
+   "instagram"
+  ],
+  "Facebook": [
+   "facebook"
+  ],
+  "Google Business Profile": [
+   "gmb\\b",
+   "google (?:my )?business(?: profile)?",
+   "firemni profil (?:na )?google"
+  ],
+  "Google Maps": [
+   "google map",
+   "mapy google"
+  ],
+  "Google": [
+   "google"
+  ],
+  "Mapy.cz": [
+   "mapy\\.cz"
+  ],
+  "Firmy.cz": [
+   "firmy\\.cz"
+  ],
+  "WhatsApp": [
+   "whatsapp"
+  ],
+  "Messenger": [
+   "messenger"
+  ],
+  "ChatGPT": [
+   "chatgpt"
+  ],
+  "Claude": [
+   "claude"
+  ],
+  "Seznam.cz": [
+   "seznam\\.cz"
+  ],
+  "Email.cz": [
+   "email\\.cz"
+  ],
+  "Heureka": [
+   "heureka"
+  ],
+  "Alza": [
+   "alza"
+  ],
+  "Zboží.cz": [
+   "zbozi\\.cz"
+  ],
+  "Vinted": [
+   "vinted"
+  ],
+  "Etsy": [
+   "etsy"
+  ],
+  "Amazon": [
+   "amazon"
+  ],
+  "Pinterest": [
+   "pinterest"
+  ],
+  "Spotify": [
+   "spotify"
+  ],
+  "Trello": [
+   "trello"
+  ]
+ },
+ "vyrobci": [
+  "appl",
+  "iphon",
+  "ipad",
+  "macbook",
+  "samsung",
+  "huawei",
+  "xiaomi",
+  "lenovo"
+ ],
+ "tvrzeni": "partner\\w*|oficialn\\w*|certifik\\w*|doporuc\\w*|schvalen\\w*|overen\\w*|autorizovan\\w*|spolupra\\w*|odporuc\\w*|schvalil\\w*"
+}

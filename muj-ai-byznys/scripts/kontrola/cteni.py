@@ -12,7 +12,7 @@ NUM = r"\d{1,3}(?: \d{3})+(?:,\d+)?|\d+(?:,\d+)?"
 MENA = r"Kč|€|EUR|£|GBP|\$|USD"  # the 1 currency list: Kč, €, £ and $ goals all reach the money checks
 MONEY = re.compile(r"(%s) ?(%s)(?!\w)" % (NUM, MENA))
 DATE = re.compile(r"(?<!\d)(\d{1,2})\. ?(\d{1,2})\. ?(\d{4})")
-ROW = re.compile(r"^([ \t]*)(?:>[ \t]*(?:(?:[-•◦*]|\d+\.)[ \t]+)?|(?:[-•◦*]|\d+\.)[ \t]+)\*\*(.+?):\*\*[ \t]*(.*)$")
+ROW = re.compile(r"^([ \t]*)(?:>[ \t]*(?:(?:[-•◦*]|\d+\.)[ \t]+)?|(?:[-•◦*]|\d+\.)[ \t]+(?:◦[ \t]+)?)\*\*(.+?):\*\*[ \t]*(.*)$")
 FIRST_STEP = re.compile(r"První (?:malý )?krok|👣|(?<!\d)1\. krok")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ„\"])")
 CISLA = "Čísla mého byznysu"
@@ -85,7 +85,9 @@ class _Plan:
         return out
 
     def row(self, span, label):
-        return next(((i, v) for i, _, lab, v in self.rows(span) if lab == label), (None, None))
+        rows = self.rows(span)  # an exact label first, then the same label behind an emoji („🎬 Způsob“)
+        return next(((i, v) for i, _, lab, v in rows if lab == label), None) or \
+            next(((i, v) for i, _, lab, v in rows if re.sub(r"^[^\w]+", "", lab) == label), (None, None))
 
     def sub_rows(self, span, parent):
         """Rows nested under every row whose label starts with `parent`, in order."""

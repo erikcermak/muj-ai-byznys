@@ -1,0 +1,171 @@
+{
+ "looks": {
+  "fb-prispevek": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "reklama",
+   "en": "A flat, straight-on screenshot of one Facebook page post as seen on a phone, filling the frame edge to edge, in the familiar layout and colours of Facebook, with no logo and no wordmark, no hand and no desk: a round page avatar in {accent} with the listed page name in bold and the listed time line under it, the listed post text, one big real photo of the finished work (split into a before half and an after half when the image is about before and after), then a thin row of the listed actions with small grey icons.",
+   "plocha": true
+  },
+  "ig-profil": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "mrizka",
+   "en": "A flat, straight-on screenshot of a social media profile as seen on a phone, filling the frame edge to edge, in the familiar layout and colours of the platform the product names, with no logo and no wordmark, no hand and no desk: a round avatar in {accent} with the listed profile name and the listed bio line beside it, the listed follow button, a grid of 6 square posts in one design system, real photos of the work, 2 bold {accent} tiles each carrying only its listed headline, and under the grid one post opened large with its listed caption line.",
+   "plocha": true
+  },
+  "google-profil": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "reviews": true,
+   "svg": "zarizeni",
+   "en": "A flat, straight-on screenshot of a Google Maps business profile as seen on a phone, filling the frame edge to edge, in the familiar layout and colours of Google Maps, with no logo and no wordmark, no hand and no desk: a slim search field on top with only a magnifier icon, a strip of 3 real photos of this business's finished work, the listed business name in bold, the listed category line with the listed yellow star glyphs, a row of round blue action buttons with small icons and their listed labels, then the listed reviews heading and the listed review cards on white, each with a round initial avatar and small yellow stars.",
+   "plocha": true
+  },
+  "chat-web": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "chat",
+   "en": "A flat, straight-on screenshot of this business's website on a laptop screen, filling the frame edge to edge, no hand and no desk: the website softly in the background, a chat widget open large and crisp in front of it with a header showing a round bot avatar in {accent}, the listed bubbles top to bottom, bot bubbles {surface} on the left, customer bubbles on the right, and an input field at the bottom with the listed placeholder and an {accent} send button.",
+   "plocha": true
+  },
+  "posta-schranka": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "plocha": true,
+   "svg": "zarizeni",
+   "en": "A flat, straight-on screenshot of a web mail inbox on a laptop screen, filling the frame edge to edge, in the familiar list layout of a popular web mail app, with no logo and no wordmark, no hand and no desk: a slim left column with folder icons, the listed folder heading, then the listed rows as a dense real inbox list, each row with a checkbox, a star outline, the bold sender, the listed grey label chip, the subject in bold and a grey preview after it, a short date at the right end, unread rows in bold, the meeting rows with a small calendar icon."
+  },
+  "kalendar-tyden": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "plocha": true,
+   "svg": "zarizeni",
+   "en": "A flat, straight-on screenshot of a web calendar in week view on a laptop screen, filling the frame edge to edge, in the familiar layout of a popular web calendar app, with no logo and no wordmark, no hand and no desk: the listed buttons on top, 5 weekday columns with short day names and day numbers, hours from 9 to 17 down the left side, a thin red line for now, and many blue rounded meeting blocks spread over the week, each carrying one listed meeting title in white; blocks without a listed title are plain blue blocks."
+  },
+  "tabulka-aplikace": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "plocha": true,
+   "svg": "zarizeni",
+   "en": "A flat, straight-on screenshot of a spreadsheet app window, filling the frame edge to edge, in the familiar grid layout of a popular web spreadsheet app, with no logo and no wordmark, no laptop, no hand and no desk: a slim toolbar and formula bar on top, grey column letters A to F and row numbers down the left, the listed title in bold in the first row, a header row filled {accent} with bold {on_accent} text carrying the listed column names, the listed filled rows in thin grid cells, a bold total row and a small clear bar chart beside the table."
+  },
+  "volna": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "plocha": true,
+   "svg": "zarizeni",
+   "en": "A flat, straight-on, true-to-life screenshot of the real place named below where this service's finished result is seen, filling the frame edge to edge, in the familiar generic layout of that kind of app or website, with no logo, no wordmark and no real brand name, no hand and no desk unless the place is a printed or physical thing: the result shown in use, filled in and crisp, the listed texts in their listed places."
+  },
+  "zivot": {
+   "ratios": [
+    "1:1"
+   ],
+   "zivot": true,
+   "photo": true,
+   "layout": "Words in the scene, only where they really stand (whiteboard, flipchart, printed sheet, sign or a screen in the room), crisp and legible:",
+   "en": "A true-to-life candid photo of the real moment named below where this service's finished result is used: real ordinary people in a real place, caught in the middle of it, with the finished result clearly visible in the scene."
+  },
+  "volna-recenze": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "plocha": true,
+   "svg": "zarizeni",
+   "en": "A flat, straight-on, true-to-life screenshot of the real place named below where this service's finished result is seen, filling the frame edge to edge, in the familiar generic layout of that kind of app or website, with no logo, no wordmark and no real brand name, no hand and no desk unless the place is a printed or physical thing: the result shown in use, filled in and crisp, the listed texts in their listed places.",
+   "reviews": true
+  },
+  "chat-web-klient": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "chat",
+   "plocha": true,
+   "en": "A flat, straight-on screenshot of the client's own website on a laptop screen, filling the frame edge to edge, no hand and no desk: the client's real-looking home page with its navigation and hero, and in the bottom right corner a chat widget open large and crisp with a header showing a round bot avatar in {accent}, the listed bubbles top to bottom, bot bubbles {surface} on the left, customer bubbles on the right, and an input field with the listed placeholder and an {accent} send button."
+  },
+  "telefon-hovor": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "chat",
+   "plocha": true,
+   "en": "A flat, straight-on screenshot of a phone call screen on a phone, filling the frame edge to edge, no hand and no desk: the listed call line at the top with a round caller avatar, a big handset icon in {accent}, a live sound wave across the middle, three short transcript lines under it on {surface}, and a card at the bottom with a green check mark and the listed done label."
+  },
+  "agent-tok": {
+   "ratios": [
+    "1:1"
+   ],
+   "screen": true,
+   "device": true,
+   "svg": "chat",
+   "plocha": true,
+   "en": "A flat, straight-on screenshot on a laptop screen, filling the frame edge to edge, no hand and no desk: on the left an incoming e-mail with the listed subject and a PDF attachment, in the middle a bold arrow in {accent}, on the right a finished record with the listed heading, every field filled in on {surface}, and a green check mark beside the listed done label."
+  }
+ },
+ "products": {
+  "mapy": {
+   "preview": [
+    "google-profil"
+   ]
+  },
+  "schuzky": {
+   "preview": [
+    "kalendar-tyden"
+   ]
+  },
+  "hlas": {
+   "preview": [
+    "telefon-hovor"
+   ]
+  }
+ },
+ "plocha_text": "Each text element shows exactly one listed text; elements without a listed text are photos or icons, never grey bars.",
+ "review_rules": [
+  [
+   "no star ratings or reviews",
+   "star glyphs and reviews only as listed, the stars with no rating number and no count, each reviewer only an initial"
+  ],
+  [
+   "names or reviews",
+   "names or other reviews"
+  ]
+ ],
+ "people_rules": [
+  [
+   "no recognisable real people, faces only out of focus or not at all",
+   "people are invented, ordinary and natural, never a recognisable real person, celebrity or public figure"
+  ]
+ ],
+ "base_zivot": "A real photograph by a top documentary and editorial photographer: natural light, true colours, real materials, one clear moment in one calm composition; no graphic design, no text panels, no icons, no captions. Things of this business in the scene (its sheets, slides, signs, shirts) use {canvas}, {surface}, {ink} and {accent}. Business: {industry}, serving {audience}.",
+ "base_plocha": "A true-to-life screenshot of a real app or website screen in daily use, filled in and crisp, every listed text legible: the platform's own familiar layout, interface icons and interface colours; this business's own parts (its avatar, photos, buttons and highlights) use background {canvas}, surfaces {surface}, main text {ink} and accent {accent}. Clean sans-serif interface type. Real photos in soft natural light. Business: {industry}."
+}

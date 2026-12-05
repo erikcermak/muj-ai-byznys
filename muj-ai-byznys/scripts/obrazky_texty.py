@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "kontrola"))
 from tvary import castky  # noqa: E402  the one amount parser (contract C3)
+from obrazky_druh import tvrzeni  # noqa: E402
 
 MAGIC = ((b"\x89PNG\r\n\x1a\n", "image/png"), (b"\xff\xd8\xff", "image/jpeg"))
 
@@ -89,11 +90,18 @@ def words(texts):
     return sum(len(MONEY.sub("0", norm(str(t))).split()) for t in texts)
 
 
-def check(where, s, lang, mode, err, lines=False):
-    """mode cs = shown Czech or Slovak text, en = English scene or role, about = English mood fields;
+# the ONE exception to the star and review ban (owner Q1 2026-12-04): text on a way screenshot, mode „plocha“
+PLOCHA_OK = re.compile(r"[★☆⭐–]|recenz|hodnocen|hodnoten", re.I)  # „Předmět – náhled“ is how a mail list reads
+
+
+def check(where, s, lang, mode, err, lines=False, allow=()):
+    """mode cs = shown Czech or Slovak text, en = English scene or role, about = English mood fields, plocha = text on a way
+    screenshot: cs rules, but star glyphs, the dash – and the words recenze/hodnocení pass and `allow` (its fixed UI words) passes whole;
     lines = an ad or post text: short lines and single empty lines allowed."""
-    if not isinstance(s, str):
+    if not isinstance(s, str) or (mode == "plocha" and s in allow):
         return
+    if mode == "plocha":
+        return check(where, PLOCHA_OK.sub("", s), lang, "cs", err, lines)
     if '"' in s or "\r" in s or ("\n" in s and not lines):
         err.append("%s: bez rovných uvozovek \" a bez nových řádků, použij „…“" % where)
     if lines and ("\n\n\n" in s.strip() or any(len(x) > LINE_MAX for x in s.split("\n"))):
@@ -104,6 +112,8 @@ def check(where, s, lang, mode, err, lines=False):
                    "„nejlepší“, „spokojený“, lorem)" % (where, m))
     if mode != "cs":
         return
+    if tvrzeni(s):  # a real platform on a picture is only the place, never this business's partner or endorser
+        err.append("%s: „%s“: platforma tu není partner ani nikoho nedoporučuje, je jen místo" % (where, tvrzeni(s)))
     if "–" in s or "—" in s:
         err.append("%s: bez pomlček – a —, rozděl větu nebo dej čárku" % where)
     for m in sorted({m.lower() for m in AI_PHRASES[lang].findall(norm(s))}):
@@ -111,6 +121,13 @@ def check(where, s, lang, mode, err, lines=False):
     bad = {c for c in s if unicodedata.category(c).startswith("L") and not c.isascii() and c not in LETTERS[lang]}
     if bad:
         err.append("%s: písmena mimo %s: %s" % (where, "češtinu" if lang == "cs" else "slovenštinu", "".join(sorted(bad))))
+
+
+def cizi_cisla(s, plan):
+    """Numbers in s that the plan text never has (18 000 = 18000); a way screenshot shows only the plan's own numbers."""
+    def vsechna(t):
+        return {re.sub(r"[ .\u00a0\u202f]", "", x).replace(",", ".") for x in re.findall(_NUM, norm(t))}
+    return sorted(vsechna(s) - vsechna(plan))
 
 
 def _own(w, own):

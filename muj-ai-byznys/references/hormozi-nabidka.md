@@ -2,22 +2,26 @@
 
 U každého rozhodnutí řekni 1 větou proč. Postup a kontroly jsou v `lekce-K01-P20.md`, peníze v `lekce-K01-P21.md`. Tvrdé hranice v `SKILL.md` mají přednost před knihou. Název nabídky a slabá místa dělají lekce `lekce-K01-P20.md` a `lekce-K01-P24.md`.
 
+**3 🏆 nabídky** prodávají placenou věc hlavního způsobu („Jak budu vydělávat“), každá jen pro svou skupinu, protože stránka i obrázky ji ukazují jako jeho produkt. Název říká výsledek své skupiny, ne formát, a žádné 2 názvy nezačínají stejnými 3 slovy. Garance jmenuje výsledek své skupiny.
+
+**Cena 🏆 nabídky** se řídí úrovní z `katalog-zpusobu.md`, bod 7, stejně jako karta hlavního způsobu: pokročilý dostane řádek pro větší kupce nebo agenturu a z rozmezí horní polovinu, nikdy spodní hranici ani cenu za kus nebo hodinu, protože nabídka prodává jeho hlavní práci. Strop zůstává třetina ztráty za rok, ztrátu kvůli ceně nezvětšuj.
+
 ## 1. Která garance
 
 Nejdřív napiš, co majitel nechce, aby se stalo, až zaplatí. „Že přijde o peníze“ je málo: řekni které (cenu, reklamu, hodiny lidí, pověst). Garance bere největší strach z nich a má tvar „Když do Y nepřijde X, udělám Z“ (lekce, krok 9). X je slíbený výsledek nebo věc: noví zákazníci, hotové věci, termín, doba odpovědi. Podmínka jmenuje jen to, co udělá klient. Bez Z ji majitel nebere vážně.
 
 | Největší strach a služba | Druh | Konec věty nabídky |
 |---|---|---|
-| „Bude se to táhnout“, věc vzniká víc dní | Spuštění včas | „když web do 14 dnů nespustím, první měsíc správy neplatíte“ (bez správy: „dostanete zdarma 1 další věc ze služby“) |
-| „Nebudu moct odejít“, platba každý měsíc | Kdykoli můžete odejít | „když v některém měsíci nedodám slíbenou práci, další měsíc neplatíte a odejít můžete kdykoli bez poplatku“ |
-| „Po měsíci to přestane fungovat“, platba každý měsíc nebo správa | Správa zdarma navíc | „když to přestane fungovat, 2 měsíce to spravuji zadarmo“ |
-| „Nebude se to líbit“, věc jde udělat znovu | Nová věc zdarma | „když reklamy neschválíte, udělám zdarma nové a lepší“ |
-| „Zaplatím a nic nedostanu“, jednorázová práce | Práce zdarma (výchozí) | „když do 30 dní nepřijde slíbený výsledek, dalších 30 dní pracuji zadarmo“ |
-| „Zaplatím dřív, než něco uvidím“, první malý výsledek přijde brzy a jde u něj říct ano, nebo ne | Platba po výsledku | „druhou polovinu (50 %) zaplatíte, až přijdou zákazníci“ |
+| „Bude se to táhnout“, věc vzniká víc dní | Spuštění včas | „a když web do 14 dnů nespustím, první měsíc správy nezaplatí“ (bez správy: „udělám jim zdarma 1 další věc ze služby“) |
+| „Nebudu moct odejít“, platba každý měsíc | Kdykoli můžete odejít | „a když v některém měsíci nedodám slíbenou práci, další měsíc nezaplatí a odejít můžou kdykoli bez poplatku“ |
+| „Po měsíci to přestane fungovat“, platba každý měsíc nebo správa | Správa zdarma navíc | „a když to přestane fungovat, budu jim to 2 měsíce spravovat zdarma“ |
+| „Nebude se to líbit“, věc jde udělat znovu | Nová věc zdarma | „a když reklamy neschválí, udělám jim zdarma nové a lepší“ |
+| „Zaplatím a nic nedostanu“, jednorázová práce | Práce zdarma (výchozí) | „a když do 30 dní nepřijde slíbený výsledek, budu pro ně dalších 30 dní pracovat zdarma“ |
+| „Zaplatím dřív, než něco uvidím“, první malý výsledek přijde brzy a jde u něj říct ano, nebo ne | Platba po výsledku | „a druhou polovinu (50 %) zaplatí, až jim přijdou zákazníci“ |
 
 Jiné druhy garance začátečník nedává: klientovi se nikdy nevrací platba ani záloha. Platba po výsledku je nejvýš u 1 ze 3 nabídek oboru, protože při neúspěchu přijde člověk o peníze.
 
-Ve větě nabídky je garance celá podmínka „a když …, …“, aby kupující věděl, kdy garance platí. „Jinak“ dej jen hned za slíbený výsledek s číslem. Za popisem věci nedává smysl: „dám tabulku, která spočítá splátku, jinak ji zdarma upravím“ ➜ „prodám tabulku, ve které zjistí, jakou splátku zvládnou, a když tabulka jejich případ nespočítá, upravím ji zdarma“.
+Ve větě nabídky je garance celá podmínka „a když …, …“, aby kupující věděl, kdy garance platí. „Jinak“ dej jen hned za slíbený výsledek s číslem. Za popisem věci nedává smysl: „<věc>, jinak ji zdarma upravím“ ➜ „<komu> prodám <jakou věc>, ve které <co zjistí nebo udělá>, a když <co se nepovede>, <co udělám zdarma>“.
 
 Meze každé garance:
 - „Zadarmo“ má počet dnů nebo měsíců a ten je aspoň tak dlouhý jako slíbený termín. Když to hodiny neunesou, zmenši výsledek.
@@ -82,7 +86,7 @@ Zlepšení, kterého si majitel nevšimne, hodnotu nezvedne: pojmenuj každou dr
 
 | Služba | Omezení |
 |---|---|
-| pilot | „Beru jen první 3 … do pilotu“ (lekce, krok 8), důvod z hodin, bez nich „každou věc dělám já“ |
+| pilot (první zkušební spolupráce) | „Vezmu jen první 3 … na zkušební spolupráci, protože každý … dělám osobně.“ (lekce, krok 8) |
 | po pilotu, správa každý měsíc | nejvýš N firem najednou = hodiny ÷ hodiny na firmu |
 | po pilotu, jednorázová práce | N nových za měsíc = hodiny ÷ hodiny na firmu |
 | kurz, skupina | N míst na 1 start |
@@ -93,7 +97,7 @@ Zlepšení, kterého si majitel nevšimne, hodnotu nezvedne: pojmenuj každou dr
 | konec bonusu nebo pilotu | po konci opravdu zmizí |
 | signál z oboru | je na otevřené stránce s rokem |
 
-Hodiny na 1 firmu × firmy v pilotu, i když garance nastane u všech, ≤ 2 třetiny hodin týdně × týdny do termínu (třetina je na hledání klientů). Když ne, zmenši výsledek nebo počet firem. Omezení (kolik) a spěch (dokdy) piš na 2 řádky. Termín patří k nabídce, ne ke službě: nikdy netvrď, že klienta později nevezmeš. Kolik míst zbývá, řekni až po 1. klientovi a jen podle pravdy. Termín neprodlužuj. Kdo ho nestihne, dostane další termín.
+Hodiny na 1 firmu × firmy v pilotu, i když garance nastane u všech, ≤ 2 třetiny hodin týdně × týdny do termínu (třetina je na hledání klientů). Když ne, zmenši výsledek nebo počet firem. Hodiny jsou jen pro tenhle výpočet, do textu pro kupce je nepiš. Omezení (kolik) a spěch (dokdy) piš na 2 řádky. Termín patří k nabídce, ne ke službě: nikdy netvrď, že klienta později nevezmeš. Kolik míst zbývá, řekni až po 1. klientovi a jen podle pravdy. Termín neprodlužuj. Kdo ho nestihne, dostane další termín.
 
 ## 7. Jak se dodání vyvíjí
 
@@ -129,7 +133,7 @@ Stejné kroky, „firma“ čti jako „zákazník“, mění se jen tohle:
 | Co | Lidé a vlastní produkt | Platforma, kampaň nebo provize se sazbou za kus |
 |---|---|---|
 | Výsledek je silný | měřitelná změna kupujícího s termínem, číslo jen se zdrojem, problém 8+ | co divák získá nebo dokáže, s termínem, číslo jen se zdrojem; počet videí výsledek není |
-| Věta nabídky | komu prodám jakou věc, co v ní kupující zjistí nebo udělá a co z toho má, třeba „Lidem kolem 40 prodám tabulku, ve které zjistí, kolik měsíčně spořit na důchod, a když tabulka jejich případ nespočítá, upravím ji zdarma.“ | co divák z videí zjistí nebo dokáže |
+| Věta nabídky | „<komu> prodám <jakou věc>, ve které <co zjistí nebo udělá>, <co z toho má>“ | co divák z videí zjistí nebo dokáže |
 | Garance | nová verze nebo další díl zdarma, pomoc s použitím e-mailem, nebo snadné zrušení; stačí 1 až 2 druhy | v řádcích garance a zálohy „Netýká se, platí <kdo platí>“, věta nabídky je bez garance |
 | Platba | při koupi, bez zálohy | sazba za kus z otevřené stránky toho, kdo platí; podíl bez sazby je „navíc, do cíle nepočítám“ |
 | Omezení | u služby lidem místa podle hodin, u produktu bonus pro prvních N kupujících do data; pilot 3 firem neplatí | „Netýká se, platí <kdo platí>“ |

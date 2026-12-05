@@ -26,7 +26,7 @@ def kapsa(text):
 def g5():
     """THE honest line of every money example (kontrola/zpusoby.py G5): calculation, never a promise."""
     kontrola()
-    from zpusoby import G5  # noqa: E402
+    from cena_cteni import G5  # noqa: E402
     return G5
 
 
