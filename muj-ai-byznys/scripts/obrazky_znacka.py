@@ -15,6 +15,7 @@ import json, re, ssl, sys, time, urllib.parse
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # `python -I` (the web runner) leaves this folder off
 sys.path.insert(0, str(Path(__file__).resolve().parent / "kontrola"))
 from adresy import Vynasi, vynasi  # noqa: E402
 from stranka import CAS, DEADLINE_S, MAX_REDIRECTS, REDIRECTS, Refused, krok  # noqa: E402  the one private-address guard
