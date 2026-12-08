@@ -3,7 +3,7 @@ flow in krok.py returns. Import through krok.py."""
 from collections import namedtuple
 
 from cesty import SKILL, tabulka
-from cast import KROK_MD, MAX_KOL, PREHLED
+from cast import KROK_MD, MAX_KOL, PREHLED, doc
 
 MAX_KONTROL = 3  # Úplný: the 4th call is accepted for the record (plan C9); Rychlý: rychly.json maxKontrol
 CISLA_ID = "cisla"  # its last failed check writes the calculator's month rows, never „Doplníš:“ (plan 2026-12-02 §6)
@@ -81,7 +81,7 @@ def _tail(posli, nxt, akce, plan_path=None):
 
 
 class Krok:
-    """stav ∈ oprav/posli/report/konec/zmena; kolo > 0 = a page-fix round (konec: page given up)."""
+    """stav ∈ oprav/nejdriv/posli/report/konec/zmena; kolo > 0 = a page-fix round (konec: page given up)."""
 
     def __init__(self, stav, cast_id, nalezy=(), n_kontrol=0, *, ulozeno=True, spadla=False, prvni=False, pohled=(),
                  posli=(), dalsi=(None, None), kolo=0, cizi=False, chyba=None, dopocitano=False, plan=None,
@@ -93,7 +93,7 @@ class Krok:
 
     @property
     def kod(self):
-        return 3 if self.spadla else 1 if self.stav == "oprav" else 0
+        return 3 if self.spadla else 1 if self.stav in ("oprav", "nejdriv") else 0
 
     @property
     def cti(self):
@@ -114,6 +114,13 @@ class Krok:
         return rychly_pestre.nechci(self.plan.read_text(encoding="utf-8").splitlines())
 
     def text(self):
+        if self.stav == "nejdriv":
+            v = self.dalsi_id
+            kody = ", ".join((doc(self.plan).get(v) or {}).get("zbyva") or []) or "viz její kontrola"
+            return ("Krok %s se neuložil: část %s neprošla kontrolou (%s) a plán nesmí jít dál. Přepiš %s celou uloženou "
+                    "částí %s z plánu, oprav ji podle řádků CHYBA z její poslední kontroly (když je nemáš, spusť ji beze "
+                    "změny a kontrola je vypíše) a spusť `cast.py krok \"<plán>\" %s`. Až projde, napiš znovu krok %s.\n%s"
+                    % (self.cast_id, v, kody, MD, v, v, self.cast_id, DAL))
         if not self.ulozeno:
             return nic_neulozeno(self.chyba)
         head, cid, n, r = self._hlava(), self.cast_id, self.n_kontrol, rychly(self.plan)

@@ -18,7 +18,7 @@ import cesty  # noqa: E402
 from cesty import SKILL, STRANKA, ZDROJE, cerstve, stranka_starsi, tabulka, zdroje  # noqa: E402,F401
 from nacti import Prikaz, nacti  # noqa: E402
 from stav_planu import (CEKA, KONEC, PLAN_MD, REZIM, REZIMY, STAV, _zapis, ceka, doc, nastav_fotky, nastav_rezim,  # noqa: E402,F401
-                        rezim, stav, zapis_stav)
+                        nejdriv, polozka, rezim, stav, zapis_stav)
 
 MARKER_RE = re.compile(r"^<!-- cast: (\S+) -->[ \t]*$")
 PREHLED, REPORT = "prehled", "report"
@@ -176,14 +176,13 @@ def okno(d, plan_path, stranka=None):
 
 
 def pristi(plan_path, stranka=None, d=None):
-    """The one next-step rule: (first unsent chain chunk | REPORT | None, akce ∈ napis/znovu/posli/report/hotovo).
-    An accepted, unsent chunk is sent from the plan; REPORT while the page is missing or older, unless the end flow
-    gave it up (MAX_KOL page-fix rounds, or a PDF written without it)."""
+    """The one next-step rule: (first unsent or failed chain chunk | REPORT | None, akce ∈ napis/znovu/posli/report/hotovo).
+    An accepted, unsent chunk is sent from the plan; REPORT while the page is missing or older, unless the end flow gave it up (MAX_KOL page-fix rounds, or a PDF written without it)."""
     d, p = doc(plan_path) if d is None else d, Path(plan_path)
     saved = {cid for cid, _, _ in useky(p.read_text(encoding="utf-8").splitlines())} if p.is_file() else set()
     for c in data(p)["chunks"]:
         st = d.get(c["id"]) if isinstance(d.get(c["id"]), dict) else {}
-        if c.get("when") or st.get("odeslano"):
+        if c.get("when") or (st.get("odeslano") and st.get("hotova") is not False):
             continue
         if c["id"] not in saved:
             return c["id"], "napis"

@@ -10,12 +10,13 @@ import re
 import znacka
 
 HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
-RGB = re.compile(r"rgba?\(\s*(\d{1,3})[ ,]+(\d{1,3})[ ,]+(\d{1,3})")
+RGB = re.compile(r"rgba?\(\s{0,8}(\d{1,3})[ ,]{1,8}(\d{1,3})[ ,]{1,8}(\d{1,3})")
 HSL = re.compile(r"(?:hsla?\()?\s*(\d+(?:\.\d+)?)(?:deg)?[ ,]+(\d+(?:\.\d+)?)%[ ,]+(\d+(?:\.\d+)?)%")
-VAR = re.compile(r"(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,6}\b|rgba?\([^)]*\)|(?:hsla?\()?\s*\d+(?:\.\d+)?(?:deg)?[ ,]+\d+(?:\.\d+)?%[ ,]+\d+(?:\.\d+)?%)")
-PAGE = re.compile(r"(?<![\w.#:\[-])(?:html|body|:root)\s*\{([^}]*)\}")
-BG = re.compile(r"background(?:-color)?\s*:\s*([^;}!]+)")
-INK = re.compile(r"(?:^|[;{\s])color\s*:\s*([^;}!]+)")
+# SEC-3: bounded runs and 1 start per name, so hostile CSS stays linear (512 KB < 1 s, test_znacka_offline)
+VAR = re.compile(r"(?<![\w-])(--[\w-]{1,64})\s{0,16}:\s{0,16}(#[0-9a-fA-F]{3,6}\b|rgba?\([^)]{0,60}\)|(?:hsla?\(\s{0,8})?\d{1,3}(?:\.\d{1,4})?(?:deg)?[ ,]{1,8}\d{1,3}(?:\.\d{1,4})?%[ ,]{1,8}\d{1,3}(?:\.\d{1,4})?%)")
+PAGE = re.compile(r"(?<![\w.#:\[-])(?:html|body|:root)\s{0,16}\{([^{}]*)\}")
+BG = re.compile(r"background(?:-color)?\s{0,16}:\s{0,16}([^;}!]{1,200})")
+INK = re.compile(r"(?:^|[;{\s])color\s{0,16}:\s{0,16}([^;}!]{1,200})")
 VARS = (("canvas", r"canvas|\bbg\b|background|page"), ("surface", r"surface|card|panel"), ("line", r"border|line|divider|stroke"),
         ("muted", r"muted|secondary|subtle|gr[ae]y"), ("ink", r"text|foreground|\bfg\b|ink|body-color|heading"),
         ("accent", r"primary|brand|accent|main|theme"))

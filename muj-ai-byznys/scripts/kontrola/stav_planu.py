@@ -48,6 +48,25 @@ def doc(plan_path):
     return {k: v for k, v in d.items() if isinstance(v, dict) or k in (CEKA, REZIM, FOTKY)} if isinstance(d, dict) else {}
 
 
+def polozka(st, na=(), **kw):
+    """A chunk's entry after a check: `kw` set, `na` (the parts a failed check names) kept only when there are any."""
+    return dict({k: v for k, v in st.items() if k != "na"}, **kw, **({"na": list(na)} if na else {}))
+
+
+def nejdriv(d, chunks, cast_id):
+    """The first chain chunk before `cast_id` (no `when` chunk) whose check failed, else None: it blocks later saves,
+    except of a part its findings name (`na`: the fix may belong there). An id outside the chain: None (a wrong command)."""
+    if cast_id not in {c["id"] for c in chunks}:
+        return None
+    for c in chunks:
+        if c["id"] == cast_id:
+            return None
+        st = d.get(c["id"])
+        if not c.get("when") and isinstance(st, dict) and st.get("hotova") is False and cast_id not in st.get("na", ()):
+            return c["id"]
+    return None
+
+
 def zapis_stav(plan_path, d):
     _zapis(Path(plan_path).with_name(STAV), json.dumps(d, ensure_ascii=False, indent=1) + "\n")
 

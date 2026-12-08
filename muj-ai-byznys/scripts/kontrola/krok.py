@@ -18,13 +18,16 @@ CENA = "Cenu jsem upravil na %s, protože nastavení a měsíční cena nesmí b
 
 
 def krok(plan_path, cast_id, text, *, dukazy=(), zdroje=None, stranka=None):
-    """Save, check, return the next action. Prikaz before any write; a crash up to the plan write: ulozeno=False,
-    nothing written; after it: accepted (spadla)."""
+    """Save, check, return the next action. Prikaz, then nejdriv (an earlier part failed) before any write; a crash
+    up to the plan write: ulozeno=False, nothing written; after it: accepted (spadla)."""
     path = Path(plan_path)
     if not text.strip():
         raise Prikaz("prázdný text kroku %s" % cast_id)
     if not path.parent.is_dir():
         raise Prikaz("složka plánu neexistuje: %s" % path.parent)
+    v = path.is_file() and cast.nejdriv(cast.doc(path), cast.data(path)["chunks"], cast_id)
+    if v:  # nothing written, no check used
+        return Krok("nejdriv", cast_id, ulozeno=False, dalsi=(v, "znovu"), plan=path)
     r, spadl = rychly(path), []
     try:
         d, druh = cast.pred_ulozenim(path, cast_id, stranka)
@@ -103,7 +106,8 @@ def _zkontroluj(path, cast_id, text, kusy, d, druh, dukazy, zdroje, stranka, spa
         kody = sorted({f.kod for f in left if f.uroven == "chyba"})
         return _prijmi(path, cast_id, d, [], kody, n, c, druh, stranka, dopocitano=True, plan=path, max_kontrol=mk)
     if (vlastni and n <= mk) or (cizi and not vlastni and c <= mk):
-        d[cast_id].update(zkontrolovano=n, hotova=False, zbyva=kody, **({"cizi": c} if c else {}))
+        d[cast_id] = cast.polozka(d[cast_id], sorted({f.cizi for f in cizi}), zkontrolovano=n, hotova=False, zbyva=kody,
+                                  **({"cizi": c} if c else {}))
         cast.zapis_stav(path, d)
         return Krok("oprav", cast_id, nalezy, n, cizi=not vlastni, **kw)
     return _prijmi(path, cast_id, d, nalezy, kody, n, c, druh, stranka, zaver=len(kusy) > 1, **kw)
@@ -131,7 +135,7 @@ def _dopocitej(path, body):
 
 def _prijmi(path, cast_id, d, nalezy, kody, n, c, druh, stranka, zaver=False, **kw):
     """zaver: the step saved the last chunks together (Rychlý), so the end flow starts as after prehled."""
-    d[cast_id] = dict(d[cast_id], zkontrolovano=n, hotova=True, zbyva=kody, **({"cizi": c} if c else {}))
+    d[cast_id] = cast.polozka(d[cast_id], zkontrolovano=n, hotova=True, zbyva=kody, **({"cizi": c} if c else {}))
     kolo, konec = 0, zaver or cast_id == PREHLED
     if zaver:
         d.update({x: dict(d[x], hotova=True, odeslano=True) for x in (CISLA_ID, cast_id, PREHLED)})

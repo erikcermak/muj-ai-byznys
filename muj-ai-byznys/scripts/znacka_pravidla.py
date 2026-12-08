@@ -13,7 +13,8 @@ LOGO, ZNAK, SOUBOR, SLOZKA = "znacka-logo.png", "znacka-znak.png", "znacka.json"
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 SOURCE = re.compile(r"https?://[^\s\"'<>\\{}]{1,300}")
 FONT_NAME = re.compile(r"[A-Za-z0-9 ]{1,32}")
-NAME_BAD = re.compile(r"[<>\"\\{}]|https?:|www\.|\w\.(cz|sk|com|eu|net|org)\b|@")
+# SEC-9: no web, e-mail or phone in a name, as in the ad texts (kratce_vstup_reklam.ADRESA)
+NAME_BAD = re.compile(r"[<>\"\\{}]|https?:|www\.|@|(?<![\w.-])(?:[\w-]+\.)+[^\W\d_]{2,24}(?!\w)|\d(?:[ ./-]?\d){6}", re.I)
 FONT_WORDS = (("mono", r"mono|code|courier|consol"), ("rounded", r"round|nunito|quicksand|comfortaa|baloo|fredoka|varela"),
               ("serif", r"(?<!sans.)serif|georgia|times|playfair|merriweather|lora|garamond|baskerville|didot|bodoni|slab"),
               ("display", r"display|bebas|oswald|anton|lobster|pacifico|righteous|bangers|abril"))
@@ -132,7 +133,7 @@ def _font(f):
 
 
 def nazev(n):
-    n = cisty(n)
+    n = cisty(n)[:200]
     if NAME_BAD.search(n):
         return ""
     return n if len(n) <= 40 else n[:41].rsplit(" ", 1)[0][:40].rstrip(" ,.-")
