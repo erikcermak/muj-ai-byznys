@@ -86,7 +86,7 @@ def _obory(model, obrazky, cisla, md, lang, warn):
         slot = sloty(obrazky, L)
         ads, w = reklamy(obrazky, L, o["name"], md, lang, kdo)
         warn += w
-        out.append({**o, "pics": _v_slotu(obrazky, L, "produkt")[:1], **cisla[o["letter"]],
+        out.append({**o, "pics": _v_slotu(obrazky, L, "produkt"), **cisla[o["letter"]],  # the page shows pics[0]
                     "reklamy": [r for r in ads if slot.get(_soubor(r["pic"])) == "reklama"]})
     return out
 

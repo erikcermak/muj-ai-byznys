@@ -1,5 +1,7 @@
 """The Rychlý page gate (plan 2026-12-02 G6): `chybi(k, obrazky)` names every core section the short page lost, each
-with the step that brings it back, so a page without its 10 ways or offers is never published as „ok“.
+with the step that brings it back, so a page without its 10 ways or offers is never published as „ok“. A hosted page
+(plan 2026-12-08) never shows a drawing: `bez_kreseb` drops them, `sloty` lists the 22 slots every page should have and
+`zaznam` sums them for OUT/kratce-obrazky.json.
 """
 import contextlib
 import io
@@ -7,6 +9,7 @@ import json
 from pathlib import Path
 
 from .fotky import role
+from .kratce_vstup_reklam import RAMY
 
 ZPUSOBU, NABIDEK, REKLAM = 10, 3, 3  # what every Rychlý plan has: 10 ways, 3 offers, 3 ads per offer
 
@@ -68,8 +71,9 @@ def dokresli(plan, obrazky):
     return Path(plan).parent / "muj-ai-byznys-obrazky"
 
 
-def chybi(k, obrazky):
-    """Czech fix lines, [] = the page is whole; `k` = kratce.build's slots, `obrazky` = the pictures folder."""
+def chybi(k, obrazky, web=False):
+    """Czech fix lines, [] = the page is whole; `k` = kratce.build's slots, `obrazky` = the pictures folder. `web`: a
+    missing photo is no fix line, the web counts it from `zaznam` (its preview runs before any photo)."""
     z, out = k["zpusoby"] or {}, []
     n = len(z.get("radky") or [])
     if n < ZPUSOBU:
@@ -84,7 +88,50 @@ def chybi(k, obrazky):
     pics = obrazku(obrazky) if obrazky else 0
     seen = [r.get("pic") for o in k["obory"] for r in o.get("reklamy") or []]
     shown = len({p["file"] for p in seen if p})  # each distinct ad the page really shows; products are not ads
-    if obrazky and min(pics, shown) < NABIDEK * REKLAM:
+    if obrazky and not web and min(pics, shown) < NABIDEK * REKLAM:
         out.append("Na stránce je %d obrázků z %d: spusť obrazky.py --z-planu \"<plán>\" --rychly a pak report.py kratce "
                    "s --obrazky znovu." % (min(pics, shown), NABIDEK * REKLAM))
     return out
+
+
+def _kresba(pic):
+    return bool(pic) and str(pic["file"]).lower().endswith(".svg")
+
+
+def _stav(pics):
+    pics = [p for p in pics if p]
+    return "fotka" if any(not _kresba(p) for p in pics) else "kresba" if pics else "chybi"
+
+
+def sloty(k):
+    """1 row per picture slot every page should have, never only those it built: ways 1..ZPUSOBU, then per offer a..
+    1 product and the RAMY ads, so a lost way, offer or manifest entry counts too: stav fotka | kresba | chybi."""
+    radky = {r.get("n"): r for r in (k.get("zpusoby") or {}).get("radky") or []}
+    obory = {o["letter"].lower(): o for o in k.get("obory") or []}
+    out = [{"slozka": "m", "n": n, "stav": _stav([radky.get(n, {}).get("obr")])} for n in range(1, ZPUSOBU + 1)]
+    for L in map(chr, range(ord("a"), ord("a") + NABIDEK)):
+        o = obory.get(L, {})
+        ads = o.get("reklamy") or []
+        out.append({"slozka": L, "role": "produkt", "stav": _stav((o.get("pics") or [])[:1])})
+        out += [{"slozka": L, "slug": slug, "stav": _stav([r.get("pic") for r in ads if r.get("typ") == typ])}
+                for slug, (typ, _) in RAMY.items()]
+    return out
+
+
+def bez_kreseb(k):
+    """(the page slots with every drawn picture left out, their sloty()): a slot without a photo has no picture; an
+    offer shows its first product photo, so a gallery drawing listed first never hides it."""
+    z = k.get("zpusoby")
+    if z:
+        z = {**z, "radky": [{**r, "obr": None if _kresba(r.get("obr")) else r.get("obr")} for r in z.get("radky") or []]}
+    obory = [{**o, "pics": [p for p in o.get("pics") or [] if not _kresba(p)][:1],
+              "reklamy": [r for r in o.get("reklamy") or [] if not _kresba(r.get("pic"))]} for o in k.get("obory") or []]
+    cover = next((o["pics"][0] for o in obory if o.get("rec") and o["pics"]), None)  # kratce.build's rule, photos only
+    k = {**k, "zpusoby": z, "obory": obory, "cover": cover}
+    return k, sloty(k)
+
+
+def zaznam(rows, web):
+    """OUT/kratce-obrazky.json: the slots and their counts the web holds its rule to (more than 2 missing fails)."""
+    n = {s: sum(r["stav"] == s for r in rows) for s in ("fotka", "kresba", "chybi")}
+    return {"verze": 1, "web": web, "sloty": rows, "fotek": n["fotka"], "kreseb": n["kresba"], "chybi": n["chybi"]}

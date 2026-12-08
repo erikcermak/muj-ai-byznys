@@ -70,7 +70,9 @@ def _prompt(nazev, scene, kind, look, areas, industry, jazyk, barvy, platforma=N
 def prompty(plan):
     """[{n, slozka, file, caption, prompt, ratio}] of the plan's ways for the photos."""
     import obrazky_moznosti as om
+    from report.uplnost import ZPUSOBU
     radky, jazyk = om._radky(plan)
+    radky = radky[:ZPUSOBU]  # SEC-7: a plan with more ways never buys more photos than the page has ways
     brand, zp = znacka.nacti(Path(plan).parent), om._zpusoby(radky)
     ctx, texty = ot.kontext_planu(plan, radky, jazyk, brand), ot.nacti(Path(plan).parent / om.OBRAZKY / om.SLOZKA)
     out, tony = [], slova(brand)

@@ -32,6 +32,7 @@ from obrazky_moznosti_prompt import _barvy, _popis, _prompt, poradi, prompty  # 
 
 SLOZKA, OBRAZKY, MANIFEST, STAV = "m", "muj-ai-byznys-obrazky", "manifest.json", "zpusoby.json"
 STRANKA, RAMEC = 12_000_000, 400_000  # bytes of 1 page with its pictures inside, and of the page without them
+WEB = 10 ** 15  # a hosted page has no weight cap; an int, never inf: todo[:vejde] slices by it
 POPISEK = {"cs": "Jak může vypadat: %s", "sk": "Ako môže vyzerať: %s"}
 FOTKY = (".jpg", ".webp", ".png")
 PROMPT_VERSION = 4  # 4 = platforms, life scenes, uvaha (12-04); a bump re-buys every way photo
@@ -101,8 +102,10 @@ def _vlozene(size):
 
 
 def misto(m):
-    """Bytes of the page still free with every way's drawing and the ads in."""
-    from report.fotky import pictures
+    """Bytes of the page still free with every way's drawing and the ads in; WEB on a hosted page (fotky.na_webu)."""
+    from report.fotky import na_webu, pictures
+    if na_webu():
+        return WEB
     ads = sum(Path(p["file"]).stat().st_size for d in m.parent.glob("[a-z]") if d.name != SLOZKA for p in pictures(m.parent, d.name))
     return STRANKA - RAMEC - _vlozene(ads + sum(f.stat().st_size for f in m.glob("*-zpusob.svg")))
 

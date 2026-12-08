@@ -1,12 +1,19 @@
 """Pictures of the page: real image files by their bytes (SEC-3), a plan's offer pictures from its manifests, and the
 picture sources (OUT/img copies or data: URIs). No Pillow. Split out of html.py, which re-exports every name here.
 """
-import base64, json, re, struct
+import base64, json, os, re, struct
 from pathlib import Path
 
 IMAGE_MAGIC = {".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",), ".webp": (b"RIFF",)}
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp"}
+WEB_ENV = "MUJ_AI_BYZNYS_STRANKA"  # the web runner sets it to "web" (plan 2026-12-08)
 NAME = re.compile(r"[a-z]-[0-9A-Za-z][0-9A-Za-z._-]{0,80}\.(?:png|jpe?g|webp)")  # always fullmatch
+
+
+def na_webu():
+    """True only when the web hosts this page (WEB_ENV == "web"): photos have no page-weight cap and a drawing is never
+    shown. Unset or any other value = the standalone skill. A runner property, never plan state a model could write."""
+    return os.environ.get(WEB_ENV) == "web"
 
 
 def size(path):

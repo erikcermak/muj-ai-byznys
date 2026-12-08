@@ -10,6 +10,7 @@
 .it.me .itx::before,.big.me .nz::before{content:"⭐ "}
 .it>.n{flex:none;width:24px;text-align:center;font:800 19px/1.2 var(--fh);color:var(--go)}
 .it img{flex:none;width:48px;height:48px;border-radius:10px;object-fit:cover}
+@media(min-width:1001px){.js .lst ol:has(img) .it:not(:has(img))>.itx{margin-left:58px}}  /* a way without its photo keeps the list's text column */
 .its{display:block;margin-top:1px;font-size:14px;font-weight:400;line-height:1.25;color:var(--mut)}
 .its b{color:var(--go)}
 

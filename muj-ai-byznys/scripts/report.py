@@ -17,7 +17,8 @@ same page model, through the same temp folder and check gate (`over.check(page="
 fill is left out with 1 warning (in Rychlý a lost core section is exit 1 with its fix line, report/uplnost.py), a
 calendar date never reaches it (ruling 7). Rychlý without any picture: code draws the free set first (uplnost.dokresli); in
 both modes code draws the 10 ways again (uplnost.moznosti). It never publishes an unchecked page: with a plan to read,
-it first deletes its own older OUT/kratce.html (SEC-1, SEC-8).
+it first deletes its own older OUT/kratce.html (SEC-1, SEC-8). Beside the page it writes OUT/kratce-obrazky.json (every
+picture slot, uplnost.zaznam); a hosted page (MUJ_AI_BYZNYS_STRANKA=web, fotky.na_webu) never shows a drawing.
 Exit codes: 0 ok · 1 check found a problem (render: the page was not moved into place) · 2 the plan file is missing or
 a wrong command · 3 render failure: the plan lacks a hero row or the recommended offer, or a page asset changed without
 its hash.
@@ -30,10 +31,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "kontrola"))
 from cesty import zdroje as vychozi  # noqa: E402  the door's plan-folder default (one rule)
 from stav_planu import rezim  # noqa: E402
 from report import html, kratce, kratce_html, over, prehled, stranka, uplnost  # noqa: E402
+from report.fotky import na_webu  # noqa: E402
 from report.odkazy import is_join  # noqa: E402
 
 RENDER_FAILED = 3
 MODEL = "report.json"
+SLOTY = "kratce-obrazky.json"
 KARTA = "karta „"  # prehled.py's warnings about the full page's cards
 STUB = "je jen „Doplníš“"  # prehled.py's stub warning; the check reports the same card in its own words
 
@@ -71,8 +74,8 @@ def _smaz(page):
         page.unlink()
 
 
-def _model(model, folder):
-    rj = folder / MODEL
+def _model(model, folder, name=MODEL):
+    rj = folder / name
     rj.write_text(json.dumps(model, ensure_ascii=False, indent=1), encoding="utf-8")
     return rj
 
@@ -88,12 +91,15 @@ def _render(md, model, a):
                 for w in k["varovani"]:
                     print("warning: " + w)
                 pics_dir = a.obrazky or a.plan.parent / "muj-ai-byznys-obrazky"  # no flag is no way around the gate
-                gone = uplnost.chybi(k, pics_dir) if rezim(a.plan) == "rychly" else []  # G6: never ok with a lost section
+                web = na_webu()
+                k, sloty = uplnost.bez_kreseb(k) if web else (k, uplnost.sloty(k))
+                gone = uplnost.chybi(k, pics_dir, web) if rezim(a.plan) == "rychly" else []  # G6: never ok with a lost section
                 if gone:
                     print("\n".join("CHYBA STRANKA: " + x for x in gone))
                     print("kratce: stránka nevznikla, %d část(i) chybí" % len(gone))
                     return 1
                 doc = kratce_html.page(k, pics)
+                _model(uplnost.zaznam(sloty, web), tmp, SLOTY)
             else:
                 doc = stranka.page(model, pics)
         except RuntimeError as e:
@@ -113,6 +119,8 @@ def _render(md, model, a):
             for f in (tmp / "img").iterdir():
                 os.replace(f, a.out / "img" / f.name)
         os.replace(_model(model, tmp), a.out / MODEL)
+        if short:
+            os.replace(tmp / SLOTY, a.out / SLOTY)
         os.replace(tmp / name, a.out / name)  # the page last: it links pictures that are already in place
         print("render: %s" % (a.out / name))
         return 0
@@ -145,6 +153,7 @@ def main(argv=None):
     short, rychly = a.step == "kratce", rezim(a.plan) == "rychly"
     if short:
         _smaz(a.out / kratce_html.SPEC["file"])
+        (a.out / SLOTY).unlink(missing_ok=True)
         own = a.plan.parent / "muj-ai-byznys-obrazky"
         a.obrazky = (uplnost.dokresli(a.plan, a.obrazky or own) if rychly else None) or a.obrazky
         uplnost.moznosti(a.plan, a.obrazky or own)
