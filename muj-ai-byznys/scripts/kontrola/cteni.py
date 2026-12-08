@@ -99,6 +99,21 @@ class _Plan:
             open_ = ind if lab.startswith(parent) else None
         return out
 
+    def pod(self, span, parent):
+        """[(row line index, [nested line texts])] per row whose label starts with `parent`: its value, then every
+        deeper line under it, plain bullets too (Rychlý week tasks carry no bold label)."""
+        out, rows = [], {i: (ind, lab, v) for i, ind, lab, v in self.rows(span)}
+        for i in sorted(rows):
+            ind, lab, v = rows[i]
+            if not lab.startswith(parent):
+                continue
+            body, j = [v] if v else [], i + 1
+            while j < span[1] and (not self.lines[j].strip() or len(self.lines[j]) - len(self.lines[j].lstrip()) > ind):
+                body += [self.lines[j].strip()] if self.lines[j].strip() else []
+                j += 1
+            out.append((i, body))
+        return out
+
     def owner(self, involved):
         live = [c for c in involved if c in self.pos]
         return max(live, key=self.pos.get) if live else None

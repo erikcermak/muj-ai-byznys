@@ -63,6 +63,7 @@ def krok(plan_path, cast_id, text, *, dukazy=(), zdroje=None, stranka=None):
         except Exception:  # noqa: BLE001
             k = Krok("posli", cast_id, spadla=True, plan=path)
     k.ceny = [x for kus in kusy for x in kus.ceny]
+    k.poznamky = [x for kus in kusy for x in kus.poznamky]
     return k
 
 
@@ -176,7 +177,9 @@ def cli_krok(a):
     if k.ulozeno and k.kod != 1:
         md.unlink(missing_ok=True)
     ceny = getattr(k, "ceny", []) if k.ulozeno else []
-    print(CENA % ", na ".join("„%s“ (obor %s)" % (c, L) for L, c in ceny) + "\n" + out if ceny else out)
+    head = list(getattr(k, "poznamky", [])) if k.ulozeno else []  # code's own rewrites first: the web keeps the head
+    head += [CENA % ", na ".join("„%s“ (obor %s)" % (c, L) for L, c in ceny)] if ceny else []
+    print("\n".join(head + [out]))
     return k.kod
 
 

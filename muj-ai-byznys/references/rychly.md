@@ -1,13 +1,13 @@
 # Rychlý plán
 
-Platí, když `cast.py rezim` uložil „rychly“. Čti jen tenhle soubor, soubory z tabulky níž a na konci ty z části 6, ne `vyzkum.md`, `pdf.md` ani `lekce-*.md` kromě `lekce-spolecne.md`. Skripty ani `cisla.md` nikdy neotvírej, tvary jsou tady. Pravidla `SKILL.md` (i „Výzkum“), `styl.md` a `lekce-spolecne.md` platí dál.
+Platí, když `cast.py rezim` uložil „rychly“. Čti jen tenhle soubor, soubory z tabulky níž a na konci ty z části 6, ne `vyzkum.md`, `pdf.md` ani `lekce-*.md` kromě `lekce-spolecne.md`. Skripty ani `cisla.md` neotvírej, tvary jsou tady. Pravidla `SKILL.md` (i „Výzkum“), `styl.md` a `lekce-spolecne.md` platí dál.
 
 ## Postup
 Po poslední odpovědi napiš slovo od slova jen tohle: „Mám od tebe všechno, co potřebuju. Teď ti připravím plán: 10 možností, jak s AI vydělávat, 3 obory a nabídky s cenou a obrázky. Zabere mi to asi 10 minut a na nic se už ptát nebudu. Ozvu se, až bude všechno hotové.“ · SK „Mám od teba všetko, čo potrebujem. Teraz ti pripravím plán: 10 možností, ako s AI zarábať, 3 odvetvia a ponuky s cenou a obrázkami. Zaberie mi to asi 10 minút a na nič sa už pýtať nebudem. Ozvem sa, keď bude všetko hotové.“
 
 Pak `muj-start` ➜ v přemýšlení části 1 až 3 ➜ 1 vlna hledání (část 4) ➜ kroky níž. Každý krok jen ulož přes `cast.py krok` a jdi na další, do chatu ho nepiš, ani když to výpis chce. Hodiny týdně v „Můj start“ piš jen `6`, `2,5` nebo `2 hodiny denně`.
 
-Piš jen to, co je v šabloně. Ostatní dopíše skript.
+Piš jen, co je v šabloně. Ostatní dopíše skript.
 
 | Krok | Čti | Píšeš |
 |---|---|---|
@@ -22,9 +22,9 @@ V přemýšlení sepiš každou odpověď z rozhovoru jeho slovy a ke každé ch
 ## 2. 10 způsobů (`K01-P07`)
 1. **20 kandidátů.** Začni od kupce: kdo ze známých člověka nebo z jeho oboru dnes platí za něco, co AI udělá rychleji nebo levněji? Nápady: `katalog-zpusobu.md`, sloupec „Filtr“. 10 karet má aspoň 3 druhy kupců a 3 způsoby placení, 1 způsob nejvýš 6×. Když nechce prodávat firmám, hledej dražší věci pro lidi: workshop, lekci, členství, práci přes agenturu nebo platformu, nikdy 10 malých souborů.
 2. Vyřaď, co jde proti „nechci“, co potřebuje publikum, které nemá, placenou reklamu nebo licenci, za co dnes nikdo neplatí, a ze 2 skoro stejných horší.
-3. **6 bodů od 1 do 5,** u poptávky, výhody, učení a výdělku v závorce krátký důvod, který jmenuje jeho fakt z „Můj start“ jeho slovy, SK slovensky: poptávka (platí za to někdo už dnes) · výhoda (zná kupce, má výsledky) · rychlost (5 = první peníze do 2 týdnů) · učení (5 = skoro nic nového) · výdělek (3 a víc jen, když cena × 5 klientů je aspoň čtvrtina cíle) · AI (kolik práce udělá AI). Nech 10 nejlepších.
+3. **6 bodů od 1 do 5,** u poptávky, výhody, učení a výdělku v závorce krátký důvod, který jmenuje jeho fakt z „Můj start“ jeho slovy, SK slovensky: poptávka (platí za to někdo dnes) · výhoda (zná kupce, má výsledky) · rychlost (5 = první peníze do 2 týdnů) · učení (5 = skoro nic nového) · výdělek (3 a víc jen, když cena × 5 klientů je aspoň čtvrtina cíle) · AI (kolik práce udělá). Nech 10 nejlepších.
 4. **Skupinu píše skript** z Body: učení 4+ a výdělek 3+ ➜ Začni hned · učení 4+ a výdělek do 2 ➜ Malý přivýdělek · učení do 3 a výdělek 3+ ➜ Velký projekt · jinak Odložit. Bod nikdy neohni.
-5. **Pořadí:** karty 1 až 10 po skupinách Začni hned ➜ Malý přivýdělek ➜ Velký projekt ➜ Odložit, uvnitř podle součtu. Číslo 1 je hlavní způsob: nejlepší peníze, na které dosáhne. Aspoň 1 je Začni hned, jinak řekni 1 větou proč.
+5. **Pořadí:** číslo 1 je hlavní způsob: nejlepší peníze, na které dosáhne, z první skupiny bodu 4, kterou má. Ostatní seřadí skript. Aspoň 1 je Začni hned, jinak řekni 1 větou proč.
 6. Než uložíš: žádné 2 nemají stejné důvody a první 3 by kupec zaplatil tento měsíc.
 
 **Šablona.** 10× tahle karta, celá nejvýš 1 400 znaků, a 1× konec:
@@ -49,7 +49,7 @@ V přemýšlení sepiš každou odpověď z rozhovoru jeho slovy a ke každé ch
 - **Konkrétně:** <1 věta v 1. osobě: co komu udělám>
 ```
 - Číslo 1 má navíc řádky **Čím to uděláš nejsnáz:** `Claude: <co v něm uděláš>`, **Druh výdělku:** `<firmy | lidé | platforma> · <služba měsíčně | zakázka 1× | produkt 1× | členství měsíčně> · <známí | můj obsah | tržiště | veřejné poptávky>` a **Barva produktu:** `#RRGGBB` podle produktu a kupců, ne tyrkysová ani modrá stránky (jediný kód barvy v plánu).
-- Důvod v Body má nejvýš 6 slov, bez částky a bez názvu jiného AI nástroje než Claude. Učení a výhoda: <co už umíš>, <koho znáš>, nikdy body ani cíl. Body piš česky, i ve slovenském plánu, „První peníze“ a „Druh výdělku“ taky.
+- Důvod v Body má nejvýš 6 slov, bez částky a názvu jiného AI nástroje než Claude. Učení a výhoda: <co už umíš>, <koho znáš>, nikdy body ani cíl. Body piš česky, i ve slovenském plánu, „První peníze“ a „Druh výdělku“ taky.
 - „Oslovení“ zní jako živá řeč v 1. osobě, bez „Pro vás to znamená“. Každá karta začne jinou otázkou.
 - „Za kolik to prodávají jiní“ srovná cenu za stejnou věc a platbu: u 1 až 3 ze stránky z části 4, u 4 až 10 `odhad, protože <důvod>` bez odkazu.
 
@@ -90,14 +90,15 @@ STYL, NE OBSAH – nekopíruj:
   - „<část slovo od slova>“ N Kč (odhad: N hodin × N Kč za hodinu kupce) (3 řádky)
   - 🎁 „<bonus>“ N Kč (odhad: N hodin × N Kč za hodinu kupce)
 - **Cena:** <1 tvar níž>
+- **Hodiny na 1 klienta:** nastavení N, měsíčně M, odhad, protože <důvod>
 - **Omezení:** <pravdivý počet, nikdy datum ani „žádné“>
-- **Hotová věc:** <formát> · <název>
+- **Hotová věc:** <formát z karty 1> · <název>
 - **Dárek:** <formát> · <název>
 ```
 - Stejně B a C, každý obor má **jen 1 nabídku**.
 - „Cena“ je 1 cena a nic za ní, tvar podle práce a pásmo z tabulky cen: `N Kč jednorázově za nastavení a M Kč měsíčně za údržbu`, `N Kč měsíčně`, `N Kč jednorázově` nebo `N Kč za kus`, i v €. Pozdější změnu ceny napiš jen do 💰 „Tvoje cena“, zbytek přepočítá skript.
-- Hotová věc i Dárek mají formát jako „Ukázka hotové věci“.
-- Za C dej ke každému oboru 3 až 6 míst, kde jeho kupci už jsou, v jeho městě, jinak v zemi. Každý obor má aspoň 1 sociální síť s tím, co přesně zadat do hledání („…“ nebo #značka), a 1 portal, adresar nebo trziste; 1 místo není ve všech 3 oborech. Když tam kupci nejsou, napiš „sociální sítě vynechávám, protože …“ nebo „portály vynechávám, protože …“. Jistý název nebo název a odkaz z části 4, jinak druh místa. Skool nikdy. „Co tam uděláš“ je příprava, oslovit cizí se naučí v komunitě.
+- Dárek má formát jako „Ukázka hotové věci“. „Hodiny na 1 klienta“: práce do výsledku i s garancí, u zakázky 1 číslo, u produktu na 1 kus. Omezení služby podle nich opraví skript.
+- Za C dej ke každému oboru 3 až 6 míst, kde jeho kupci jsou, v jeho městě, jinak v zemi. Každý obor má aspoň 1 sociální síť s tím, co přesně zadat do hledání („…“ nebo #značka), a 1 portal, adresar nebo trziste; 1 místo není ve všech 3 oborech. Když tam kupci nejsou, napiš „sociální sítě vynechávám, protože …“ nebo „portály vynechávám, protože …“. Jistý název nebo název a odkaz z části 4, jinak druh místa. Skool nikdy. „Co tam uděláš“ je příprava, oslovit cizí se naučí v komunitě.
 ```
 ### Kde najdu zákazníky
 #### Obor A, <obor>
@@ -111,14 +112,13 @@ S 10 způsoby a 3 nabídkami v přemýšlení spusť naráz asi 6 hledání: cen
 Skript z něj napíše „Čísla mého byznysu“, „Prvních 30 dní“ a „Můj plán na 1 pohled“ z nabídky A.
 ```
 - **Plán v 1 větě:** <co, komu, s jakou nabídkou a cenou, bez data a bez nové částky>
-- **Hodiny na 1 kus:** nastavení <N>, měsíčně <M>, odhad, protože <důvod>
 - **Lidé na startu:** <kolik lidí z oboru A zná>, odhad, protože <důvod>
 - **Noví lidé za měsíc:** <N>, odhad, protože <důvod>
 - **1 platba z:** <N> lidí, odhad, protože <důvod>
 - **Týden 1, od <data> do <data>:**
   - <den, čas a co uděláš>. Hotovo, když <…>. (1 až 2 úkoly)
 ```
-U zakázky nebo produktu je „Hodiny na 1 kus“ jen 1 číslo. Cesta „můj obsah“ má navíc **Kusy obsahu týdně:** <N>. Jiný placený nástroj než Claude Pro přidej, jen když ho jmenoval: **Výdaje měsíčně:** <součet a co v něm je>.
+Cesta „můj obsah“ má navíc **Kusy obsahu týdně:** <N>. Jiný placený nástroj než Claude Pro dej, jen když ho jmenoval: **Výdaje měsíčně:** <součet a co v něm je>.
 
 ## 6. Konec (místo `konec-planu.md`)
 Po kroku `rychly-start` beze slova a bez otázky, vše v popředí:

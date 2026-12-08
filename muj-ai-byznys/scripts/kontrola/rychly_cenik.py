@@ -11,6 +11,7 @@ from cteni import MENA, NUM
 from pocet import _castka, _f
 from radky import nadpis
 from rychly_cena import cena
+from rychly_kapacita import RADEK
 from rychly_karty import ROW, _blok, _velke, hodnoty
 from rychly_zapis import R
 
@@ -99,8 +100,8 @@ def pitch(s, c):
 
 
 def zkraceny(rs):
-    """The short block a saved 💰 block came from, rows „Hotová věc“ and „Dárek“ only when it has them; None for a block
-    written by hand."""
+    """The short block a saved 💰 block came from, rows „Hotová věc“, „Dárek“ and the hours row only when it has them; None
+    for a block written by hand."""
     _, c = srovnej(rs)
     if not c:
         return None
@@ -109,7 +110,7 @@ def zkraceny(rs):
     out = [rs[0], R("- **Cena:** " + c["text"], rs[0].src), R("- **Části:**", co.src)]
     out += [R("  - %s„%s“ %s" % ("🎁 " if b else "", n, x), co.src) for b, n, x, _ in V_TABULCE.findall(co.line)]
     return out + [R("- " + r.line.partition(" ")[2], r.src) for r in (zal, om) if r] + [
-        r for r in rs if ROW.match(r.line) and ROW.match(r.line).group(2) in PLAN]
+        r for r in rs if ROW.match(r.line) and ROW.match(r.line).group(2) in PLAN + (RADEK,)]
 
 
 def srovnej(rs):

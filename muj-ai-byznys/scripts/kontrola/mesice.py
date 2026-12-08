@@ -52,10 +52,12 @@ def _tie(p, d, out):
     if n is not None and n != d["mesice"][0]["novi"]:
         out.append(("F-CIL", i, "Klienti v měsíci 1 jsou %d, opiš je z části „%s“ (Měsíc 1)." %
                     (d["mesice"][0]["novi"], CISLA)))
-    if d["druh"]["kudy"] == "můj obsah" and span and not any(
-            CONTENT_WORK.search(v) for _, lab, v in p.sub_rows(span, "Týden")):
-        out.append(("F-CIL", span[0], "Cesta „můj obsah“ počítá zobrazení, tak do týdnů dej zveřejnění obsahu "
-                    "(%s kusů týdně), jinak měsíc 1 nemá z čeho." % _f(d["vstupy"]["Kusy obsahu týdně"])))
+    weeks = p.pod(span, "Týden") if span else []
+    if d["druh"]["kudy"] == "můj obsah" and span and not any(CONTENT_WORK.search(x) for _, b in weeks for x in b):
+        kusy = d["vstupy"]["Kusy obsahu týdně"]
+        out.append(("F-CIL", weeks[0][0] if weeks else span[0], "Cesta „můj obsah“ počítá zobrazení, tak do týdnů dej "
+                    "zveřejnění obsahu (%s %s týdně), jinak měsíc 1 nemá z čeho." % (
+                        _f(kusy), "kusu" if kusy != int(kusy) else _tvar(kusy, ("kus", "kusy", "kusů")))))  # 2,5 kusu
 
 
 def _proc(d, m):

@@ -10,6 +10,7 @@ import penize
 from cast import PREHLED
 from cteni import CISLA, FIRST_STEP, MENA, MONEY, NUM, ROW, _date, _first_step, _money, _num
 from karty import karta
+from platce import lide, slot
 from radky import nadpis
 
 START = "muj-start"  # sent first: a first step there is never fixed (CR-13)
@@ -18,8 +19,6 @@ EXPR_END = re.compile(r"(%s(?: ?(?:[×÷+−]|(?<= )-(?= )) ?%s)+)[ ,.]*$" % (TE
 TOKEN = re.compile(r"%s|[×÷+−]|(?<= )-(?= )" % NUM)
 GUARANTEE = "🧯 Když to nevyjde"
 SCORE = re.compile(r"\((?:10|\d) z 10\b")
-# Payer slot of the K01-P15 row „Co to firmu stojí“ (karty.VOLNE): another word = people pay (lekce-K01-P15.md).
-PAYER = re.compile(r"(?:Co to|Kolik) ([^\W\d_]+) (?:problém )?stojí$")
 SCORED = ("K01-P12+P14", "K01-P15", "K01-P20", "K01-P24")
 # SK „Garancia“; someone else pays (a platform, a shop): no guarantee of ours (cena.md, hormozi-nabidka.md)
 NAMED = re.compile(r"^(?:Garance|Garancia) „[^“\n]+“"
@@ -242,10 +241,10 @@ def _skore(p, out):
     payer = {}
     for i, x in p.lettered(p.chunk("K01-P15")):
         row = ROW.match(p.lines[i])
-        slot = row and PAYER.match(row.group(2).strip())
-        if slot:
-            payer[x] = slot.group(1)
-    people = {x for x, word in payer.items() if word != "firmu"}
+        word = row and slot(row.group(2).strip())
+        if word:
+            payer[x] = word
+    people = {x for x, word in payer.items() if lide(word)}
     if not people:
         return
     for cid in SCORED:

@@ -7,7 +7,7 @@ Platí, když první zpráva začíná „Bez otázek“ nebo nese odpovědi z f
 - U každé otázky z `otazky.md`, na kterou odpověď chybí, vezmi doporučenou možnost, u otázek 11 a 12 „Nevím“. Nahoru do kroku `muj-start` napiš pod nadpis „Co za tebe vybírám“ 1 řádek na každou takovou volbu, ať ví, co může změnit.
 - Režim je úplný. Když formulář chce rychlý plán, ulož ho jako v `zacatek.md` a pracuj podle `rychly.md` včetně konce z jeho části 6, bez otázek a bez části 2 tady; krok 4 tam spusť s `--bez-otazky` a na konci napiš jen blok, který vypíše.
 - Odkaz na vlastní web ve formuláři zpracuj podle `znacka-z-webu.md`. Bez odkazu pracuj bez webu.
-- Rozpor v odpovědích rozhodni sám jako u „pokračuj“ a napiš ho tam taky 1 řádkem.
+- Rozpor rozhodni sám: výběr proti vlastním slovům podle `otazky.md`, ostatní podle `rozhovor.md`, „Rozpory ve faktech“, a napiš ho tam taky 1 řádkem.
 - Pošli celý plán v 1 odpovědi, všechny kroky po sobě i s kontrolou (`SKILL.md`, „Kroky plánu“), bez kroků uložení a bez otázky na konci.
 - Slova, čísla a pravidla jsou stejná jako v chatu: částky jen z plánu, žádná jména, označení AI.
 

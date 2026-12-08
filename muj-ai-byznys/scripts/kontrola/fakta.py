@@ -37,8 +37,8 @@ def _zpusoby(p, out, rychly=False, dukazy=()):
 
 LEVEL = {"F-KROK": "varování", "F-ZIVNOST": "varování", "F-OSLOVENI": "varování", "F-ZPUSOB-OSOBNI": "varování",
          "F-ZPUSOB-PASMO": "varování"}
-# the 2026-12-03 template rows: they block the part being saved, but older saved plans and the frozen lesson vzor re-render
-NOVE = ("F-ZPUSOB-UKAZKA", "F-ZPUSOB-PENIZE", "F-NABIDKA-NAZEV", "F-NABIDKA-VEC", "F-NAZEV-CIZI")
+# 2026-12-03 template rows, 2026-12-07 hours row: they block the part being saved; old plans and the vzor re-render
+NOVE = ("F-ZPUSOB-UKAZKA", "F-ZPUSOB-PENIZE", "F-NABIDKA-NAZEV", "F-NABIDKA-VEC", "F-NAZEV-CIZI", rychly_kapacita.KOD)
 
 
 def _uroven(kod, cast):

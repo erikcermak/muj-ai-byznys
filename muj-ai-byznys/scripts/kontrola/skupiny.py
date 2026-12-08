@@ -3,7 +3,9 @@ card; the code reads it and writes the card's `Skupina` row and the Přehled gro
 
 body(v) -> {klic: (score, reason)} | None for 1 `Body` value (Czech or Slovak words, a reason may hold 1 level of
 brackets, „rychlost“ and „AI“ may have none, then ""); pole_z_bodu(uceni, vydelek) -> zacni|maly|velky|odlozit; prepis(text) -> the chunk text with Skupina and
-Přehled written from Body (cards whose Body does not parse keep their rows); kontrola(p) -> [(kod, line index, oprava)]:
+Přehled written from Body (cards whose Body does not parse keep their rows); serad(rs) -> (rs, {old n: new n}):
+Rychlý cards 2..N in group order by code, precisluj(line, mapa) moves „číslo N“ with them;
+kontrola(p) -> [(kod, line index, oprava)]:
 F-ZPUSOB-PORADI (numbers run Začni hned → Malý → Velký → Odložit), V1 for the rows the main way needs,
 F-ZPUSOB-OSOBNI (warning: reasons that never touch „Můj start“), F-ZPUSOB-BODY for 2 cards with the same reasons (H14) or a
 `Skupina` reason that tells the scoring rule: the page prints it after „Tady začneš nejlíp:“ or „Tvoje volba:“.
@@ -108,6 +110,45 @@ def prepis_radky(rs):
     return _prehled(out, pole) if vsechny and any(pole.values()) else out
 
 
+CISLO_REF = re.compile(r"(?<!\w)((?:[Čč]ísl|[Kk]art)[^\W\d]*[ \t]+)(\d{1,2})(?!\d)(?![ \t]*(?:až|-|–))")
+
+
+def serad(rs):
+    """(rs with cards 2..N sorted by group (PORADI), inside a group in the model's order, and renumbered;
+    {old number: new number}). Card 1 stays: only its clash is left to kontrola(). Unchanged, {} when any card's Body
+    does not parse or the cards are not 1..N in one run."""
+    starts = [i for i, r in enumerate(rs) if KARTA.match(r.line)]
+    lines = [r.line for r in rs]
+    spans = [(a, _konec(lines, a)) for a in starts]
+    if len(spans) < 3 or [int(KARTA.match(rs[a].line).group(1)) for a, _ in spans] != list(range(1, len(spans) + 1)) \
+            or any(b != a2 for (_, b), (a2, _) in zip(spans, spans[1:])):
+        return rs, {}
+    karty = []
+    for n, (a, b) in enumerate(spans, 1):
+        rows = [m.group(2) for r in rs[a:b] if (m := ROW.match(r.line)) and m.group(1) == "Body"]
+        bd = body(rows[0]) if rows else None
+        if bd is None:
+            return rs, {}
+        karty.append((n, PORADI.index(skupina(bd)), rs[a:b]))
+    nove = karty[:1] + sorted(karty[1:], key=lambda c: c[1])  # a sum sort would move linked cards out of 1–3
+    if [c[0] for c in nove] == list(range(1, len(nove) + 1)):
+        return rs, {}
+    out, mapa = [], {}
+    for new, (old, _, card) in enumerate(nove, 1):
+        mapa[old] = new
+        while len(card) > 1 and not card[-1].line.strip():
+            card = card[:-1]
+        head = R(re.sub(r"^(####[ \t]+)\d+", r"\g<1>%d" % new, card[0].line), card[0].src)
+        out += [head] + card[1:] + [R("", card[-1].src)]
+    tail = rs[spans[-1][1]:]
+    return rs[:starts[0]] + out + tail, mapa
+
+
+def precisluj(line, mapa):
+    """`line` with every „číslo/karta N“ pointing to card N moved to its new number."""
+    return CISLO_REF.sub(lambda m: m.group(1) + str(mapa.get(int(m.group(2)), int(m.group(2)))), line)
+
+
 def _prehled(rs, pole):
     """`### Přehled` with its 4 group lines written again from the computed numbers; a missing part goes before way 1."""
     new = ["- **%s:** %s" % (PREHLED[k], ", ".join(map(str, pole[k])) or "žádné") for k in PREHLED]
@@ -159,11 +200,19 @@ def kontrola(p):
         elif duvody in seen:
             out.append(("F-ZPUSOB-BODY", rows["Body"][0], OSOBNI % (n, "jsou stejné jako u čísla %d" % seen[duvody])))
         seen.setdefault(duvody, n)
+    tail = [PORADI.index(k) for _, _, k in poradi[1:]]
+    serazeno = len(poradi) == len(karty) >= 3 and tail == sorted(tail)  # serad() ran: only card 1 can clash
     for (n0, _, k0), (n, hi, k) in zip(poradi, poradi[1:]):
-        if PORADI.index(k) < PORADI.index(k0):
+        if PORADI.index(k) >= PORADI.index(k0):
+            continue
+        if n0 == 1 and serazeno:
+            out.append(("F-ZPUSOB-PORADI", hi, "Číslo 1 („%s“) je ve slabší skupině než číslo 2 („%s“): na místo 1 "
+                        "dej kartu ze skupiny „%s“, pořadí ostatních i „Moje doporučení“ srovná kód."
+                        % (SKUPINY[k0], SKUPINY[k], SKUPINY[k])))
+        else:
             out.append(("F-ZPUSOB-PORADI", hi, "Čísla 1 až 10 jdou po skupinách: nejdřív „%s“, pak „%s“, „%s“ a „%s“. "
                         "Číslo %d („%s“) je za číslem %d („%s“): přečísluj karty a stejně i „Moje doporučení“ a „Jak "
                         "budu vydělávat“; přehled napíše kód." % (*(SKUPINY[x] for x in PORADI), n, SKUPINY[k], n0,
                                                                   SKUPINY[k0])))
-            break
+        break
     return out

@@ -1,9 +1,9 @@
 """Rychlý inside `cast.py krok` (plan 2026-12-02 G1–G4, G8): what code writes around the model's text of 1 step.
 
-kusy(path, cast_id, text, posledni) -> [Kus(cast_id, text, src, ceny)]: the chunks this step saves (1, or 3 for the
-last step), each with the 0-based line of the model's text every line came from and [(obor, price)] code set on the
-last round (`posledni`, zaokrouhli.krok); Úplný: the text as it is (src None), K01-P07 with its price rows
-(rychly_karty.uplny).
+kusy(path, cast_id, text, posledni) -> [Kus(cast_id, text, src, ceny, poznamky)]: the chunks this step saves (1, or 3
+for the last step), each with the 0-based line of the model's text every line came from, [(obor, price)] code set on
+the last round (`posledni`, zaokrouhli.krok) and the note lines code prints first (rychly_kapacita); Úplný: the text as
+it is (src None), K01-P07 with its price rows (rychly_karty.uplny).
 zpet(k, q, kus, text) -> (line, quote) of a finding in the model's own krok.md, which code never rewrites.
 obnov(path, dopocitej) -> True when the last 3 chunks were written again from the parts after a later change (H2).
 obnov_priklad(path, cast_id) -> True when K01-P07 was written again after the offers or the lead offer changed, so way
@@ -23,7 +23,7 @@ import zaokrouhli
 from cena_cteni import TRH_KUPCE
 from zpusoby import P07
 
-Kus = namedtuple("Kus", "cast_id text src ceny", defaults=((),))
+Kus = namedtuple("Kus", "cast_id text src ceny poznamky", defaults=((), ()))
 
 
 def _radky_planu(path, bez=()):
@@ -45,10 +45,11 @@ def kusy(path, cast_id, text, posledni=False, dukazy=()):
         return [_kus(cast_id, rychly_karty.uplny(rychly_zapis.radky(text), _Plan(_radky_planu(path, (P07,))), dukazy))]
     rs = rychly_zapis.oprav_vse(rychly_zapis.radky(text), cast.data(path))
     rs, ceny = zaokrouhli.krok(cast_id, rs, _Plan(_radky_planu(path, (cast_id,))), posledni)
+    poznamky = []
     if cast.over(cast_id, path) == P07:
         rs = rychly_karty.rozvin(rs, _Plan(_radky_planu(path, (P07,))), dukazy)
     elif cast_id == "rychly-nabidky":
-        rs = rychly_nabidky.rozvin(rs, _Plan(_radky_planu(path, (cast_id,))))
+        rs = rychly_nabidky.rozvin(rs, _Plan(_radky_planu(path, (cast_id,))), poznamky)
     elif cast_id == rychly_zaver.START:
         ted = _radky_planu(path, (cast_id,))
         if rychly_zaver.kratky(rs) or CISLA_ID not in {c for c, _, _ in cast.useky(ted)}:
@@ -56,7 +57,7 @@ def kusy(path, cast_id, text, posledni=False, dukazy=()):
             return [_kus(c, x) for c, x in rychly_zaver.rozdel(rs, rest)]
     elif cast_id == cast.PREHLED and "**Hlavní věta" not in text:
         rs = rychly_zaver.prehled(*rychly_zaver.veta(rs), _Plan(_radky_planu(path, (cast_id,))))
-    return [_kus(cast_id, rs)._replace(ceny=ceny)]
+    return [_kus(cast_id, rs)._replace(ceny=ceny, poznamky=tuple(poznamky))]
 
 
 def zpet(k, q, kus, text):

@@ -11,9 +11,9 @@ Pod nadpisem otázky je řádek česky a řádek SK slovensky: věty proč · **
 3. Čára `---`.
 4. Otázka tučně slovo od slova: `**❓ Otázka?**`
 5. 2 až 4 možnosti číslované „1.“ až „4.“, slovy člověka, krátce, jako odpověď na otázku. Ty, které se k němu nehodí, vyměň podle toho, co už napsal, ale cizí život ani částky nevymýšlej (děti, odchod z práce, „majitel autoservisu“).
-Každá možnost na vlastním řádku, pod možnosti nic nepiš. Odpověď číslem znamená slova té možnosti, víc čísel všechny, číslo se slovy obojí.
+Každá možnost na vlastním řádku, pod možnosti nic nepiš. Číslo znamená slova té možnosti, víc čísel všechny, číslo se slovy obojí. Když si výběr a vlastní slova odporují, platí slova.
 
-Vzor (v chatu bez rámečku kódu):
+Vzor (v chatu bez rámečku):
 ```
 Strejdova logistická firma může být tvůj první klient.
 
@@ -38,9 +38,9 @@ Z cíle spočítám, kolik klientů budeš potřebovat a kolik ti každý zaplat
 - Z rozpětí počítej s dolním číslem. Termín je 90 dnů, když člověk nenapíše jiný. Bez částky počítej jen na 1 klienta a strop. **Nevím:** 1. zaplacená zakázka do 90 dnů.
 
 ## 2. Co ti jde
-Lidé nejradši zaplatí za to, s čím už teď pomáháš ostatním, protože to umíš ukázat. · **S čím tě lidé nejčastěji prosí o pomoc?** · 1. S počítačem, mobilem nebo internetem. · 2. S texty, fotkami nebo příspěvky na sítě. · 3. S věcmi, kterým rozumím z práce nebo ze školy. · 4. S plánováním, organizací nebo penězi.
-- **SK:** Ľudia najradšej zaplatia za to, s čím už teraz pomáhaš ostatným, lebo to vieš ukázať. · **S čím ťa ľudia najčastejšie prosia o pomoc?** · 1. S počítačom, mobilom alebo internetom. · 2. S textami, fotkami alebo príspevkami na siete. · 3. S vecami, ktorým rozumiem z práce alebo zo školy. · 4. S plánovaním, organizáciou alebo peniazmi.
-- **Nevím:** žádný důkaz netvrď, 1. úkol je ukázka práce.
+Nejlíp prodáš náskok, který umíš ukázat. K číslu připiš, s čím přesně. · **S čím si víš rady líp než lidé kolem tebe?** · 1. S počítačem, mobilem nebo internetem. · 2. S texty, fotkami nebo příspěvky na sítě. · 3. S věcmi, kterým rozumím z práce nebo ze školy. · 4. S plánováním, organizací nebo penězi.
+- **SK:** Najlepšie predáš náskok, ktorý vieš ukázať. K číslu dopíš, s čím presne. · **S čím si vieš rady lepšie ako ľudia okolo teba?** · 1. S počítačom, mobilom alebo internetom. · 2. S textami, fotkami alebo príspevkami na siete. · 3. S vecami, ktorým rozumiem z práce alebo zo školy. · 4. S plánovaním, organizáciou alebo peniazmi.
+- **Nevím** i bez věci: žádný důkaz netvrď, 1. úkol je ukázka práce.
 
 ## 3. Co tě baví
 U práce, která tě baví, vydržíš i v týdnu, kdy se nedaří. · **Co tě baví?** · 1. Mluvit s lidmi a pomáhat jim. · 2. Vymýšlet a tvořit nové věci. · 3. Mít ve věcech pořádek a dotáhnout je do konce. · 4. Zkoumat, jak co funguje, a zkoušet novinky.
@@ -80,7 +80,7 @@ Když už něco děláš, prodáváš nebo máš nápad, napiš to a já to prov
 ## 10. Čas
 Každá hodina v plánu dostane konkrétní úkol, ať hned vidíš, jestli ti ten čas na cíl stačí. · **Kolik hodin týdně si na to najdeš?** · 1. 2 až 3 hodiny. · 2. 5 až 8 hodin. · 3. 10 hodin a víc.
 - **SK:** Každá hodina v pláne dostane konkrétnu úlohu, nech hneď vidíš, či ti ten čas na cieľ stačí. · **Koľko hodín týždenne si na to nájdeš?** · 1. 2 až 3 hodiny. · 2. 5 až 8 hodín. · 3. 10 hodín a viac.
-- Číslo, které člověk napíše, platí. Z rozpětí počítej s nižším číslem, dny a časy navrhni z hodin. **Nevím:** 5 hodin týdně.
+- Z rozpětí počítej s nižším číslem, dny a časy navrhni z hodin. **Nevím:** 5 hodin týdně.
 
 ## 11. Město
 Firmy a příklady ti najdu ve tvém městě a kraji, protože tam tě lidé znají. · **Ve kterém městě nebo kraji žiješ?** · 1. V Praze. · 2. V Brně. · 3. Jinde, napíšu kde. · 4. Nechci psát, počítej s celou zemí.

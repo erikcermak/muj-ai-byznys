@@ -6,15 +6,14 @@ import re
 from radky import QUOTE_RE, bez_vs, nadpis
 from starsi import tvar
 from tvary import KARTA
+from platce import PLATCE, skoro
 from zdroj import napoveda, slabe
-_SLOVO = r"[^\W\d_]+"
 HLAVNI = "Hlavní věta · "  # prehled row per saved part (casti.md „📋 Můj plán na 1 pohled“)
-# Row name -> (lesson word, what may stand there, what the V1 hint shows there): the payer instead of
-# „firma“/„majitel“ (SKILL.md „Když platí lidé“) and the product's sales page (cena.md). A code table: lekce-kontrola.json
-# has no slot marker yet.
+# Row name -> (lesson word, what may stand there, the V1 hint's text there): the payer instead of
+# „firma“/„majitel“ (SKILL.md „Když platí lidé“) and the product's sales page (cena.md).
 _PLATI = "<kdo platí>"
-VOLNE = {"Co to firmu stojí": ("firmu", _SLOVO, _PLATI), "Kolik firmu problém stojí": ("firmu", _SLOVO, _PLATI),
-         "Slovy majitelů": ("majitelů", _SLOVO, _PLATI),
+VOLNE = {"Co to firmu stojí": ("firmu", PLATCE, _PLATI), "Kolik firmu problém stojí": ("firmu", PLATCE, _PLATI),
+         "Slovy majitelů": ("majitelů", PLATCE, _PLATI),
          "Věta na hovor": ("hovor", r"(?:hovor|prodejní stránku)", "<hovor nebo prodejní stránku>")}
 
 
@@ -23,7 +22,7 @@ def _slova(s):
 
 
 def _jmeno(prefix):
-    """Row-name pattern: the lesson wording, with its one VOLNE slot as a single whole word."""
+    """Row-name pattern: the lesson wording, its one VOLNE slot open."""
     if prefix not in VOLNE:
         return re.escape(prefix)
     word, alt, _ = VOLNE[prefix]
@@ -178,8 +177,10 @@ def radky_karet(plan, hits, nalez, zdroje=None, pokus=1):
     out, per_obor = [], {}
     for i, s, miss in hits:
         per_obor.setdefault(id(s), (s, {}))[1].setdefault(_obor(plan, i), []).append(i)
-        out += [nalez("V1", "chyba", i + 1, plan.lines[i].strip(),
-                      "Do karty doplň řádek „**%s:**“ podle vzoru lekce." % _napoveda(r)) for r in miss]
+        for r in miss:
+            hint = "Do karty doplň řádek „**%s:**“ podle vzoru lekce." % _napoveda(r)
+            n, msg = skoro(plan, i, r["prefix"]) or (i, hint)
+            out.append(nalez("V1", "chyba", n + 1, plan.lines[n].strip(), msg))
     rx = lambda r: _radek_re(r["emoji"], r["prefix"])  # noqa: E731
     out += [nalez("V1", "chyba", n + 1, plan.lines[n].strip(), napoveda(r) % (_napoveda(r), have, need))
             for n, r, have, need in slabe(plan, hits, rx, zdroje, pokus)]

@@ -2,8 +2,6 @@
 `rychly-start` and `prehled`. The model writes „Plán v 1 větě“, the inputs only it can judge (VSTUPY, each with its
 „odhad, protože …“) and the first tasks of „Týden 1“; goal, hours, price, way and every „Hlavní věta“ are copied from the
 saved parts, the counts are the calculator's. A part the plan lacks gets no row.
-
-rozdel(rs, lines, dnes) -> [(chunk id, R lines)] · prehled(veta, src, p) -> the R lines of chunk `prehled`.
 """
 import datetime as dt
 import json
@@ -22,6 +20,7 @@ from rychly_karty import _blok, _tecka, hodnoty
 from rychly_nabidky import OBOR, cena
 from rychly_zapis import R
 import ceny_trhu
+import rychly_kapacita
 from cena_cteni import _cil, trh_kupce
 
 START = "rychly-start"
@@ -39,7 +38,7 @@ HLAVNI_VETY = (("Můj start", "Čeho chceš s AI do 90 dnů dosáhnout"), ("Jak 
 
 
 def kratky(rs):
-    """True for the short text (it holds „Plán v 1 větě“), False for a saved full part copied back."""
+    """True for the short text (it holds „Plán v 1 větě“), False for a saved part copied back."""
     return any((VNOR.match(r.line) or [None, ""])[1] == VETA for r in rs)
 
 
@@ -48,7 +47,7 @@ def _vety(text):
 
 
 def hlavni(p, want=None):
-    """{letter, obor, name, cena, vec} of the main offer from the saved parts; `want` = the letter the model named."""
+    """{letter, obor, name, cena, vec} of the main offer in the saved parts; `want` = the model's letter."""
     out = {}
     span = p.part("Moje nabídky")
     for i in range(*span) if span else ():
@@ -112,8 +111,8 @@ def _cisla(p, o, vstupy, src):
 
 
 def realny(cil, h, trh):
-    """The plain „not at the start“ sentence when the goal needs more per hour (4 × weekly hours a month) than the top
-    of the buyer market's „Hodina práce“ rows; None when it fits or nothing compares."""
+    """The „not at the start“ sentence when the goal needs more per hour (4 × weekly hours a month) than the
+    buyer market's top „Hodina práce“; None when it fits or nothing compares."""
     pasmo = ceny_trhu.hodina(trh)
     if not (cil and h and pasmo and cil["mena"] == ceny_trhu.TRHY[trh][1]):
         return None
@@ -186,6 +185,8 @@ def rozdel(rs, lines, dnes=None):
         end = _blok(rs, at)
         tyden = [R("- **" + rs[at].line.partition("**")[2], rs[at].src)] + [r for r in rs[at + 1:end] if r.line.strip()]
     o = hlavni(p, rows.get("Hlavní obor", ("", 0))[0][:1])
+    if h := rychly_kapacita.hodiny(p, o["letter"]):  # the main offer's 💰 „Hodiny na 1 klienta“ wins
+        rows["Hodiny na 1 kus"] = (h, src)
     cisla = _cisla(p, o, rows, src)
     start = _start(p, o, tyden, src, dnes or dt.date.today())
     full = lines + [""] + ["<!-- cast: cisla -->"] + [r.line for r in cisla] + ["<!-- cast: %s -->" % START] + [
@@ -194,8 +195,8 @@ def rozdel(rs, lines, dnes=None):
 
 
 def znovu(lines, casti):
-    """rozdel() again from the 3 saved chunks `casti` = {id: lines} (each input row and task kept), `lines` = the plan
-    without them, so a later change of the goal, hours, offer or price reaches every number. A longer, hand
+    """rozdel() again from the saved chunks `casti` = {id: lines}, inputs and tasks kept (`lines` = the plan
+    without them): a later change of goal, hours, offer or price reaches every number. A longer, hand
     written „Prvních 30 dní“ is left out and stays."""
     start, cisla = casti[START], casti["cisla"]
     main = next((m.group(1) for m in (re.search(r"Hlavní obor: ([A-Z])\b", x) for x in start) if m), "A")

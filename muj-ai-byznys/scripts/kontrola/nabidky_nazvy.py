@@ -86,6 +86,20 @@ def kontrola(p):
         kind = obrazky_druh.druh(nazev, vec)
         if kind not in smi:
             out.append(("F-NABIDKA-VEC", i, "Nabídka %s prodává „%s“, ale u možnosti %d „%s“ se platí takto: „%s“. "
-                        "Hotová věc každé 🏆 nabídky je ta placená věc, jen pro skupinu té nabídky." % (
-                            cid, obrazky_druh.label(kind), way["n"], way["nazev"], (prodej or way["hotova_vec"] or "").rstrip("."))))
+                        "Druh „%s“ čtu z %s." % (cid, obrazky_druh.label(kind), way["n"], way["nazev"],
+                                                (prodej or way["hotova_vec"] or "").rstrip("."), obrazky_druh.label(kind),
+                                                _odkud(kind, cid, nazev, vec))))
     return out
+
+
+def _odkud(kind, cid, nazev, vec):
+    """Which text decided `kind` and its fix: a title-only kind keeps the title's result (F-NABIDKA-NAZEV)."""
+    titul, radek = "názvu %s „%s“" % (cid, nazev), "řádku „**Hotová věc:** %s“" % vec
+    slovo = "slovo, které zní jako jiná věc než ta placená"
+    z_nazvu, z_radku = bool(nazev) and obrazky_druh.druh(nazev) == kind, obrazky_druh.druh("", vec) == kind
+    if z_nazvu and not z_radku:
+        return titul + ": v názvu nech výsledek pro skupinu a vyndej z něj " + slovo
+    if z_radku and not z_nazvu or not nazev:
+        return radek + ": přepiš ho na tu placenou věc, jen pro skupinu té nabídky"
+    return "%s i %s: řádek přepiš na tu placenou věc, jen pro skupinu té nabídky, a z názvu vyndej %s" % (
+        titul, radek, slovo)

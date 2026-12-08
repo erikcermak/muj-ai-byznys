@@ -5,6 +5,7 @@ import re
 from fractions import Fraction
 
 from cteni import MENA, MONEY, NUM
+from hodiny import cislo as _cislo, hodiny_kusu  # noqa: F401  (_cislo: other modules import it from here)
 
 BLOK = "Z čeho počítám"
 HORIZONT = 36  # months counted before a goal counts as out of reach
@@ -34,7 +35,6 @@ MESICE_SK = ("január", "február", "marec", "apríl", "máj", "jún", "júl", "
              "december")
 ZNAK = {"EUR": "€", "GBP": "£", "USD": "$"}
 LABEL = re.compile(r"Měsíc (\d+)(?:,? ([^\W\d_]+) (\d{4}))?$")
-NUM_RE = re.compile(NUM)
 VYSLEDEK = re.compile(r"(?:➜|=)\s*((?:%s) ?(?:%s))(?!\w)" % (NUM, MENA))  # a month's result: the amount after ➜ or =
 CONTENT_WORK = re.compile(r"zveřejn|natoč|video|příspěv|článek|post", re.I)
 
@@ -55,11 +55,6 @@ def tabulka():
 def najdriv(mena):
     """The 1 cost-row rule (sekce-dokumentu.md Výdaje, vyzkum.md Měny): the total first, foreign prices after it."""
     return "nejdřív součet v %s, cizí ceny až za ním i s „(asi … %s)“" % (mena, mena)
-
-
-def _cislo(s):
-    m = NUM_RE.search(s or "")
-    return Fraction(m.group(0).replace(" ", "").replace(",", ".")) if m else None
 
 
 def _castka(s):
@@ -92,7 +87,6 @@ def _json(x):
 
 def _tvar(n, tvary):
     return tvary[0] if n == 1 else tvary[1] if 2 <= n <= 4 else tvary[2]
-
 
 
 def _vstupy(p, rows, at):
@@ -151,10 +145,8 @@ def _vstupy(p, rows, at):
         v[lab] = x if x is not None else Fraction(default)
     if not v["1 platba z"]:
         err.append((rows["1 platba z"][0], "„1 platba z“ potřebuje číslo nad 0."))
-    k = rows.get("Hodiny na 1 kus", (None, ""))[1]
-    nast, mes = re.search(r"nastaven\w* (%s)" % NUM, k), re.search(r"měsíčně (%s)" % NUM, k)
-    v["h_nastaveni"] = _cislo(nast.group(1)) if nast else Fraction(0)
-    v["h_mesicne"] = _cislo(mes.group(1)) if mes else (_cislo(k) or Fraction(0)) if not nast else Fraction(0)
+    nast, mes = hodiny_kusu(rows.get("Hodiny na 1 kus", (None, ""))[1]) or (None, Fraction(0))
+    v["h_nastaveni"], v["h_mesicne"] = nast or Fraction(0), mes
     z = rows.get("Zůstane průměrně", (None, SAZBY["Zůstane průměrně"].get(v.get("za_co"), "1×")))[1]
     pct = re.search(r"odchází (%s) ?%%" % NUM, z)
     v["odchazi"] = _cislo(pct.group(1)) if pct else None

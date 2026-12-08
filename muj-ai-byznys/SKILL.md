@@ -120,6 +120,6 @@ Přečti beze slova `references/styl.md`, `zacatek.md`, `rozhovor.md`, `otazky.m
 | napíše jen název skillu, „ahoj“ nebo nic konkrétního | první zpráva ze `zacatek.md`, bez otázky, co chce |
 | vloží představení z komunity, „Můj start“ nebo o sobě napíše hodně | vezmeš z toho vše, na zbytek se ptáš podle `otazky.md` |
 | vloží dokument s více částmi | jako řádek výš, pak první krok, jehož uložená část chybí |
-| vloží dokument a napíše „pokračuj“ | bez otázky první krok, jehož uložená část chybí. Rozpor rozhodni sám doporučenou možností, řekni ji 1 větou |
+| vloží dokument a napíše „pokračuj“ | bez otázky první krok, jehož uložená část chybí. Rozpor rozhodni sám podle `bez-otazek.md`, řekni ho 1 větou |
 | napíše „chci číslo N“ nebo opravu, třeba „oprav: nechci natáčet“ | způsob N je hlavní, 1 větou proč to jde. Oprava přepíše „Můj start“, znovu jen kroky na ní závislé (`sekce-dokumentu.md`, „Změň 1 věc“) |
 | napíše „změň C na C2“, „změň nabídku A“ nebo „slabá místa A“ | obor podle `zpusoby-obory.md`, nabídku podle `nabidka.md`, slabá místa krokem K01-P24. Novou částku projdi podle `cena.md`, 1 větou řekni, jestli obstojí. Pošleš jen změněné části |

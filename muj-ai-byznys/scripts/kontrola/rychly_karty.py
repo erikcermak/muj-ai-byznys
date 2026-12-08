@@ -2,8 +2,9 @@
 card of rychly.md; `rozvin(rs, p)` (rs = rychly_zapis.R lines, p = cteni._Plan with „Můj start“) adds what the readers
 need: the `Skupina` row and „### Přehled“ from Body, „Jak získáš zákazníky a peníze“ around its sub-rows, the „Příklad“
 sentence from the goal and the card's price, „### Moje doporučení“ (ways 1–3) and the rows „### Jak budu vydělávat“
-repeats from the main card. A row the model wrote stays, except Skupina, Přehled and Příklad, which are always counted
-again, so the saved text goes through unchanged (idempotent). An amount is only ever copied, never made up.
+repeats from the main card. Cards 2–10 go in group order first (skupiny.serad). A row the model wrote stays, except
+Skupina, Přehled and Příklad, which are always counted again, so the saved text goes through unchanged (idempotent).
+An amount is only ever copied, never made up.
 """
 import re
 
@@ -232,9 +233,22 @@ def uplny(rs, p, dukazy=()):
     return _oznac(out, k)
 
 
+def _serad(rs):
+    """rs with the cards in group order (skupiny.serad); a moved card's number follows it outside the cards, and
+    „Moje doporučení“ is written again from the new ways 1–3."""
+    rs, mapa = skupiny.serad(rs)
+    if not mapa:
+        return rs
+    karty = {i for a, b in _useky(rs) if (h := nadpis(rs[a].line)) and h[0] == 4 and KARTA.match(h[1])
+             for i in range(a, b)}
+    rec = sekce(rs, "Moje doporučení")
+    pryc = set(range(*rec)) - karty if rec else set()  # sekce() runs past #### cards
+    return [r if i in karty else R(skupiny.precisluj(r.line, mapa), r.src) for i, r in enumerate(rs) if i not in pryc]
+
+
 def rozvin(rs, p, dukazy=()):
     """The R lines of K01-P07 as it is saved; see the module docblock. p = the plan without K01-P07; dukazy: uplny."""
-    rs = skupiny.prepis_radky(rs)
+    rs = skupiny.prepis_radky(_serad(rs))
     k = kontext(p if isinstance(p, _Plan) else _Plan([]))
     karty = _karty(rs)
     jak = sekce(rs, "Jak budu vydělávat")

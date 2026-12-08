@@ -13,13 +13,14 @@ from zpusoby import _cteni
 
 KROK_R = ("F-MISTA", "F-RYCHLY", "F-ZPUSOB")
 KOD_BEZ_CENY = "F-RYCHLY-CENA"  # without a readable price there is no table, no numbers and no page block
+KOD_KAPACITA = "F-RYCHLY-KAPACITA"  # an offer 1 person cannot deliver in time
 STOP = 4  # checks that may fail on such a finding
 OBOR = re.compile(r"^#{3,4}[ \t]+(?:\S+[ \t]+)?(?:Obor[ \t]+)?([A-Z])(?=\d|[ \t,]|$)")
 CENA = re.compile(r"^- \*\*Cena:\*\*[ \t]*(.*)$")
 
 
 def blokuje(kod):
-    return kod in (KOD_BEZ_CENY, "V-POCET") or (kod.startswith("F-") and not kod.startswith(KROK_R))
+    return kod in (KOD_BEZ_CENY, KOD_KAPACITA, "V-POCET") or (kod.startswith("F-") and not kod.startswith(KROK_R))
 
 
 def chybi(lines, cast_id):

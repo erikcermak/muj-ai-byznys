@@ -97,7 +97,7 @@ Zlepšení, kterého si majitel nevšimne, hodnotu nezvedne: pojmenuj každou dr
 | konec bonusu nebo pilotu | po konci opravdu zmizí |
 | signál z oboru | je na otevřené stránce s rokem |
 
-Hodiny na 1 firmu × firmy v pilotu, i když garance nastane u všech, ≤ 2 třetiny hodin týdně × týdny do termínu (třetina je na hledání klientů). Když ne, zmenši výsledek nebo počet firem. Hodiny jsou jen pro tenhle výpočet, do textu pro kupce je nepiš. Omezení (kolik) a spěch (dokdy) piš na 2 řádky. Termín patří k nabídce, ne ke službě: nikdy netvrď, že klienta později nevezmeš. Kolik míst zbývá, řekni až po 1. klientovi a jen podle pravdy. Termín neprodlužuj. Kdo ho nestihne, dostane další termín.
+Hodiny na 1 firmu × firmy v pilotu, i když garance nastane u všech, ≤ 2 třetiny hodin týdně × týdny do lhůty z nabídky (třetina je na hledání klientů). Když ne, zmenši výsledek nebo počet firem. V Rychlém, když se nevejde ani 1 klient, lhůtu prodlouží skript. Hodiny jsou jen pro tenhle výpočet, do textu pro kupce je nepiš. Omezení (kolik) a spěch (dokdy) piš na 2 řádky. Termín patří k nabídce, ne ke službě: nikdy netvrď, že klienta později nevezmeš. Kolik míst zbývá, řekni až po 1. klientovi a jen podle pravdy. Termín spěchu neprodlužuj. Kdo ho nestihne, dostane další termín.
 
 ## 7. Jak se dodání vyvíjí
 

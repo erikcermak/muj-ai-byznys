@@ -26,7 +26,7 @@ Mluv jako kamarád z komunity, který podniká. Vžij se do člověka: možná p
 - **Doptání:** `zacatek.md`, „Doptání“.
 - **Rozpory ve faktech** řeš bez otázky (vloženou volbu, která se bije s přáním, řeší `SKILL.md`) a řekni je 1 větou ve „S čím počítám“.
   - „Nechci volat“ vyhrává nad tím, co láká, protože plán proti „nechci“ nikdo nedodrží. „Nejde mi to“ vyloučí každý způsob, kde je to práce každý den nebo týden: „marketing a prodej mi nejdou“ vyloučí komunitu, kanál i předplatné s novým obsahem. Jinde to obejdi nástrojem a řekni jak.
-  - Novější zpráva platí víc než dokument. Ze 2 stejně starých čísel (hodiny, peníze) vezmi nižší.
+  - Novější zpráva platí víc než dokument. Ze 2 stejně starých čísel v různých odpovědích (hodiny, peníze) vezmi nižší.
 - **Lidem, nebo firmám:** rozhodni 1 větou podle otázek 7, 2, 4 a 9 a podle sledujících. Publikum je aspoň 500 sledujících nebo e-mailů lidí, kteří by tu věc sami koupili (maminky u trenérky, ne kupci bytů u makléře). S publikem je 1. cesta (způsob, jak se k němu klienti dostanou) vlastní obsah a e-mail. Kdo nechce prodávat firmám a publikum nemá, prodává lidem přes známé, doporučení a partnery.
 - **Cíl a hodiny:** když je cíl částka a znáš hodiny, řekni 1× ve „S čím počítám“, kolik musí vynést 1 hodina pro klienty (hodiny podle `cisla.md`, bod 6). Vymyšlený příklad: 60 000 Kč měsíčně, 5 hodin týdně. 5 × 4 = 20, polovina padne na hledání klientů, zbude 10. 60 000 ÷ 10 = 6 000 Kč na 1 hodinu. Když už mu někdo za hodinu téhle práce platí míň, řekni, že při dnešní ceně se cíl do hodin nevejde. Jinak řekni, že to rozhodnou ceny z webu. Cíl ani hodiny neměň.
 - **Kdo už podniká nebo prodává:**

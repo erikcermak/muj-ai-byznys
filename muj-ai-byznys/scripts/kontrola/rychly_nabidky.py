@@ -2,14 +2,16 @@
 the 🏆 card, 1 short block `### 💰 A` (rows VSTUPY) and the places; `rozvin(rs, p)` makes the full 💰 block of it
 (⭐ table, sums, guarantee, deposit, pitch) and the saved parts „Moje 3 obory“, „Moje nabídky“ and „Moje ceny“
 from every short block. Texts are copied from the 🏆 card and the block, amounts are the model's or their sums. A 💰
-block in the saved shape follows its own „Tvoje cena“ (rychly_cenik.srovnej), and so do its rows in „Moje ceny“.
+block in the saved shape follows its own „Tvoje cena“ (rychly_cenik.srovnej), and so do its rows in „Moje ceny“. An
+obor whose deadline the capacity code moved gets every repeat of its 💬 written again, also in a saved block sent back.
 """
 import re
 
 from cteni import SENTENCE_END
 from pocet import _f
-from radky import nadpis
+from radky import bez_vs, nadpis
 from rychly_cena import cena
+import rychly_kapacita_zapis
 from rychly_cenik import _veta_kde, casti, cenik, pitch, srovnej, veta_cena, zkraceny
 from rychly_karty import _tecka, _velke, hodnoty, sekce
 from rychly_zapis import R
@@ -133,8 +135,12 @@ def _ceny_text(c):
     return "%s%s." % (c["text"], "" if c["kus"] else ", za 1. rok %s %s" % (_f(c["rok"]), c["mena"]))
 
 
-def rozvin(rs, p):
-    """The R lines of rychly-nabidky as it is saved; see the module docblock."""
+def rozvin(rs, p, poznamky=None):
+    """The R lines of rychly-nabidky as it is saved; see the module docblock. Capacity first (rychly_kapacita_zapis.prepis), so
+    every repeat copies its „Omezení“ and deadline; its note lines go to `poznamky`."""
+    rs, notes, moved = rychly_kapacita_zapis.prepis(rs, p)
+    if poznamky is not None:
+        poznamky.extend(notes)
     vyh = vyherci(rs)
     heads = [i for i, r in enumerate(rs) if nadpis(r.line) and nadpis(r.line)[0] <= 3]
     out, bloky, ceny, hotove = rs[:heads[0]] if heads else list(rs), {}, {}, {}
@@ -151,7 +157,29 @@ def rozvin(rs, p):
     if bloky or any(hotove.values()):
         hotove = {L: b for L, b in hotove.items() if b}
         out = _s_ulozenymi(out, _ulozene(rs, vyh, {**hotove, **bloky}, p, set(hotove) - set(bloky)), bool(bloky) and set(bloky) == set(vyh))
+    out = _opakovani(out, {L: (slova(vyh[L]), ceny.get(L)) for L in moved if L in vyh})
     return _ceny_radku(out, {k: c for k, c in ceny.items() if c})
+
+
+def _opakovani(rs, nove):
+    """The repeats of 💬 code writes, again from the card of each obor in `nove` {letter: (slova, price)}: 🛡️ and 🗣️ of
+    its 💰 block, „Co udělám“, „Nabídka a garance“ and its pitch row in „Moje ceny“. Only rows that exist are replaced."""
+    out, L = [], None
+    for r in rs:
+        h, line = nadpis(r.line), r.line
+        m = (CENIK.match(h[1]) or OBOR.match(h[1])) if h else re.match(r"^- \*\*([A-Z])(?::|, .+, (věta na \w+(?: \w+)?):)\*\* ",
+                                                                            line)
+        L = m.group(1) if m else None if h else L
+        s, c = nove.get(L, ({}, None))
+        veta, kde, b = s.get("veta"), pitch(s, c) if s else "", bez_vs(line)
+        if veta and b.startswith(("🛡 **Nabídka a garance:**", "  - **Co udělám:**", "- **Nabídka a garance:**")):
+            line = line.partition(":**")[0] + ":** " + veta
+        elif kde and b.startswith("🗣 **Věta na "):
+            line = line.partition("**")[0] + "**%s:** %s" % (_veta_kde(c), kde)
+        elif kde and m and not h and m.group(2):
+            line = line.partition(":**")[0] + ":** " + kde
+        out.append(R(line, r.src))
+    return out
 
 
 def _s_ulozenymi(out, parts, vse):
