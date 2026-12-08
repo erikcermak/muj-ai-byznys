@@ -11,8 +11,9 @@ NAME = re.compile(r"[a-z]-[0-9A-Za-z][0-9A-Za-z._-]{0,80}\.(?:png|jpe?g|webp)") 
 
 
 def na_webu():
-    """True only when the web hosts this page (WEB_ENV == "web"): photos have no page-weight cap and a drawing is never
-    shown. Unset or any other value = the standalone skill. A runner property, never plan state a model could write."""
+    """True only when the web hosts this page (WEB_ENV == "web"): photos have no page-weight cap and win every slot, a
+    slot without one shows its drawing. Unset or any other value = the standalone skill. A runner property, never plan
+    state a model could write."""
     return os.environ.get(WEB_ENV) == "web"
 
 

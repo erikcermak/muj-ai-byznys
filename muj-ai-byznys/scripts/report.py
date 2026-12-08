@@ -18,7 +18,8 @@ fill is left out with 1 warning (in Rychlý a lost core section is exit 1 with i
 calendar date never reaches it (ruling 7). Rychlý without any picture: code draws the free set first (uplnost.dokresli); in
 both modes code draws the 10 ways again (uplnost.moznosti). It never publishes an unchecked page: with a plan to read,
 it first deletes its own older OUT/kratce.html (SEC-1, SEC-8). Beside the page it writes OUT/kratce-obrazky.json (every
-picture slot, uplnost.zaznam); a hosted page (MUJ_AI_BYZNYS_STRANKA=web, fotky.na_webu) never shows a drawing.
+picture slot, uplnost.zaznam); a hosted page (MUJ_AI_BYZNYS_STRANKA=web, fotky.na_webu) shows each slot's photo, else
+its free drawing (a lost Rychlý ad is drawn again, uplnost.dokresli_reklamy), and never fails for a picture.
 Exit codes: 0 ok · 1 check found a problem (render: the page was not moved into place) · 2 the plan file is missing or
 a wrong command · 3 render failure: the plan lacks a hero row or the recommended offer, or a page asset changed without
 its hash.
@@ -92,7 +93,7 @@ def _render(md, model, a):
                     print("warning: " + w)
                 pics_dir = a.obrazky or a.plan.parent / "muj-ai-byznys-obrazky"  # no flag is no way around the gate
                 web = na_webu()
-                k, sloty = uplnost.bez_kreseb(k) if web else (k, uplnost.sloty(k))
+                k, sloty = uplnost.fotky_napred(k) if web else (k, uplnost.sloty(k))
                 gone = uplnost.chybi(k, pics_dir, web) if rezim(a.plan) == "rychly" else []  # G6: never ok with a lost section
                 if gone:
                     print("\n".join("CHYBA STRANKA: " + x for x in gone))
@@ -157,6 +158,8 @@ def main(argv=None):
         own = a.plan.parent / "muj-ai-byznys-obrazky"
         a.obrazky = (uplnost.dokresli(a.plan, a.obrazky or own) if rychly else None) or a.obrazky
         uplnost.moznosti(a.plan, a.obrazky or own)
+        if rychly and na_webu():
+            uplnost.dokresli_reklamy(a.plan, a.obrazky or own)
     md = a.plan.read_text(encoding="utf-8")
     if a.step == "check":
         return _check_all(md, a)
