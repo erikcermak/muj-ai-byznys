@@ -1,8 +1,8 @@
 """Every number the short page computes: 1 way's price, goal count and slider, an offer's „víc než“ sums.
 
-spocti(model, lang) is the one computation; kratce.build places it in the slots and zobrazene(md) runs it again for
-the number trace (plan P-4), so a slot never vouches for itself. The card and every slider row are 1 call, _castky
-(owner 2026-12-05); pokryti.soucty checks the rows (jezdce). A missing input is None.
+spocti(model, lang) is the one computation; kratce.build places it in the slots, zobrazene(md) runs it again for the
+number trace (P-4): a slot never vouches for itself. Card and slider rows are 1 call, _castky; pokryti.soucty checks
+the rows. A missing input is None.
 """
 import re
 from fractions import Fraction
@@ -92,7 +92,7 @@ def radek(c, lang, i, kusy):
 
 
 def text_radku(r):
-    """1 slider row as the page says it, tags dropped."""
+    """1 slider row as the page says it, no tags."""
     return " ".join(([r["kolik"]] if r["kolik"] else []) + [a + (" " + label if label else "") for a, label in r["castky"]])
 
 
@@ -115,9 +115,9 @@ def _kdo(za, podil, w):
 
 
 def zpusob(r, offer=None, d=None, prvni=None, lang="cs"):
-    """The computed slots of 1 way; `offer`, `d` and `prvni` (the calculator's dict and first month) only for the main way.
-    The price is the door's (cena_zpusobu.py); `offer` only sets the goal (an old plan without a door price: its price
-    too). `pay`/`nastaveni` = (amount, label | None); no price shows the labelled foreign one or that it has none."""
+    """The computed slots of 1 way; `offer`, `d`, `prvni` (the calculator's dict and first month) only for the main way.
+    The price is the door's; `offer` sets the goal (an old plan without a door price: its price too), `nabidka` the
+    letter of an offer's price. `pay`/`nastaveni` = (amount, label | None); no price says the foreign one or none."""
     w, sk, rc = SLOVA[lang], r.get("skupina"), r.get("cena") or {}
     c = rc if rc.get("text") else _z_nabidky(offer["cena"]) if (offer or {}).get("cena") else None
     podil, pay, setup, n, cil = je_podil(r.get("plati")), None, None, None, ""
@@ -139,6 +139,7 @@ def zpusob(r, offer=None, d=None, prvni=None, lang="cs"):
     return {"plus": pay[0] if pay else None, "pay": pay, "nastaveni": setup, "podil": podil,
             "cena": ({"kdo": _kdo(za, podil, w)} if c else {"kdo": w["kdo_bez"]}) if pay else None,
             "cislo": bool(c), "odhad": bool((c or {}).get("odhad")),
+            "nabidka": (offer or {}).get("letter") if (c or {}).get("zdroj") == "nabidka" else None,
             "na_cil": w["na_cil"] % cil if cil and not podil else None, "kdy_text": kdy,
             "narocnost": w["snadne" if sk in pole.SNADNE else "narocne"] if sk in pole.NAME else None,
             "potencial": w["vetsi" if sk in pole.VIC else "mensi"] if sk in pole.NAME else None,
@@ -211,8 +212,7 @@ def _znovu(md):
 
 
 def zobrazene(md):
-    """The text of every number the short page may show beyond the plan's own, without the sliders: computed from `md`
-    again, plus the facts."""
+    """Every number the page may show beyond the plan's own, sliders aside: computed from `md` again, plus the facts."""
     x = _znovu(md)
     if not x:
         return ""
@@ -221,7 +221,6 @@ def zobrazene(md):
 
 
 def jezdce(md):
-    """{way number: its slider, plus `texty`, its rows as the page says them} computed from `md` again, for
-    pokryti.soucty."""
+    """{way number: its slider + `texty`, its rows as the page says them} from `md` again, for pokryti.soucty."""
     return {n: dict(z["jezdec"], texty=[text_radku(x) for x in z["jezdec"]["soucty"]])
             for n, z in ((_znovu(md) or {}).get("zpusoby") or {}).items() if z["jezdec"]}

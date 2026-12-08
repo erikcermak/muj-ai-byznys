@@ -6,13 +6,15 @@ the list and lets the slider show its row from `ul.sums` (1 row per count, kratc
 text of its own. A slot the plan lacks drops its block. `druh(r, t)` = the way's kind glyph + its surface word (obrazky_druh.label_of);
 „Jak na tom vyděláš“ (`plati`) sits on the card's face, never in the fold. Every amount carries its door label (castky,
 kratce_cisla.zpusob), in rychly_cena.karta order: „+ 2 990 € jednorázově za nastavení“ big, „+ 390 € měsíčně za údržbu“
-small under it; the list too. A slider row is the same markup (cena), so it opens on the card's own price.
+small under it; the list too. A slider row is the same markup (cena), so it opens on the card's own price. Under the
+price a note (kratce_pozn.pod_cenou) says whose the offers below are, never a 2nd amount.
 """
 import re
 from html import unescape
 
 from .html import esc, inl
 from .kratce_ikony import CHEV, DAL, ZPET, ikona, skool
+from .kratce_pozn import pod_cenou
 from .kratce_slova import pocet
 from .verze import kontrola
 import obrazky_druh  # scripts/ is on the path, as for kratce_vstup_reklam's obrazky_texty
@@ -67,13 +69,13 @@ def _cary(n):
     return '<span class="bars" aria-hidden="true">%s</span>' % "".join('<span class="%s"></span>' % ("on" if i < n else "off") for i in range(3))
 
 
-def _fakta(r, t):
+def _fakta(r, t, hlavni, obory):
     out = []
     if r.get("plus"):
         goal = '<span class="sm">%s</span>' % inl(r["na_cil"]) if r.get("na_cil") else ""
         kdo = (r.get("cena") or {}).get("kdo")
         kdo = inl(kdo) if kdo else t["plati_podil"] if r.get("podil") else t["plati"]
-        out.append('<div><dt>💰 %s</dt><dd>%s</dd></div>' % (kdo, cena(castky(r)) + goal))  # the goal counts the monthly payers
+        out.append('<div><dt>💰 %s</dt><dd>%s</dd></div>' % (kdo, cena(castky(r)) + goal + pod_cenou(r, hlavni, obory, t)))  # the goal counts the monthly payers
     if r.get("kdy_text"):
         out.append('<div><dt>⏱️ %s</dt><dd class="kdy">%s</dd></div>' % (t["kdy"], inl(r["kdy_text"])))
     if r.get("narocnost"):
@@ -129,7 +131,8 @@ def _vic(r, t):
             '<span class="t1">%s</span>%s</button>' % ("" if gain and who else " d0", inner, t["rozbal"], t["sbal"], CHEV))
 
 
-def _karta(r, main, pics, t):
+def _karta(r, hlavni, pics, t, obory=None):
+    main = r["n"] == hlavni
     pic = '<div class="pic">%s</div>' % pics.img({"letter": "m", **r["obr"]}) if r.get("obr") else ""
     field = t["pole"].get(r.get("skupina"))
     why = t["tvoje" if r.get("proc_druh") == "volba" else "nejlip"] % inl(r["proc"].rstrip(" .")) + "." if main and r.get("proc") else ""
@@ -138,7 +141,7 @@ def _karta(r, main, pics, t):
         if field or r.get("kind") else "",
         '<h3><span class="n no">%d</span><span class="nz">%s</span></h3>' % (r["n"], inl(r["nazev"])),
         '<p class="co">%s</p>' % inl(r["co_je"]) if r.get("co_je") else "", jak(r, t),
-        '<p class="why">%s</p>' % why if why else "", _fakta(r, t)))
+        '<p class="why">%s</p>' % why if why else "", _fakta(r, t, hlavni, obory)))
     unit = (r.get("cena") or {}).get("kdo")
     kz = " kz" if unit and unit != t["plati"] and r.get("plus") else ""  # the tooltip then shows the card's label
     return ('<article class="big%s%s%s" id="moznost-%d" tabindex="-1"><div class="top%s">%s<div class="tx">%s</div></div>%s%s%s<div class="ln"><p>%s</p>%s'
@@ -153,7 +156,7 @@ def html(k, pics, t):
         return ""
     n, main = len(rows), z.get("hlavni")
     head = t["h_moznosti"] % (n, pocet(n, t["moznosti"]))
-    cards = "".join(_karta(r, r["n"] == main, pics, t) for r in rows)
+    cards = "".join(_karta(r, main, pics, t, k.get("obory")) for r in rows)
     arrows = ('<div class="pnav" hidden><button class="pv-b" type="button">%s%s</button><p class="num"><span class="now">1</span> %s %d</p>'
               '<button class="nx-b" type="button">%s%s</button></div>' % (ZPET, t["zpet"], t["z"], n, t["dal"], DAL)) if n > 1 else ""
     return ('<section id="moznosti" aria-labelledby="moznosti-h"><div class="wrap"><h2 id="moznosti-h">%s 💸</h2><p class="lead">%s</p>'

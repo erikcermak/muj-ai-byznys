@@ -1,7 +1,7 @@
 """Rychlý, the last written step (plan 2026-12-02 G4): the model's short `rychly-start` text becomes the chunks `cisla`,
-`rychly-start` and `prehled`. The model writes „Plán v 1 větě“, the inputs only it can judge (VSTUPY, each with its
-„odhad, protože …“) and the first tasks of „Týden 1“; goal, hours, price, way and every „Hlavní věta“ are copied from the
-saved parts, the counts are the calculator's. A part the plan lacks gets no row.
+`rychly-start` and `prehled`. The model writes „Plán v 1 větě“, the inputs only it judges (VSTUPY, each with „odhad,
+protože …“) and „Týden 1“'s first tasks; goal, hours, price, way and every „Hlavní věta“ come from the saved parts, the
+counts from the calculator. A missing part gets no row.
 """
 import datetime as dt
 import json
@@ -21,7 +21,7 @@ from rychly_nabidky import OBOR, cena
 from rychly_zapis import R
 import ceny_trhu
 import rychly_kapacita
-from cena_cteni import _cil, trh_kupce
+from cena_cteni import _cil, hlavni_pismeno, trh_kupce
 
 START = "rychly-start"
 VETA = "Plán v 1 větě"
@@ -38,7 +38,7 @@ HLAVNI_VETY = (("Můj start", "Čeho chceš s AI do 90 dnů dosáhnout"), ("Jak 
 
 
 def kratky(rs):
-    """True for the short text (it holds „Plán v 1 větě“), False for a saved part copied back."""
+    """True for the short text (with „Plán v 1 větě“), False for a saved part copied back."""
     return any((VNOR.match(r.line) or [None, ""])[1] == VETA for r in rs)
 
 
@@ -47,7 +47,7 @@ def _vety(text):
 
 
 def hlavni(p, want=None):
-    """{letter, obor, name, cena, vec} of the main offer in the saved parts; `want` = the model's letter."""
+    """{letter, obor, name, cena, vec} of the main offer: `want` (the model's letter), else the lead."""
     out = {}
     span = p.part("Moje nabídky")
     for i in range(*span) if span else ():
@@ -59,13 +59,14 @@ def hlavni(p, want=None):
             cur = out[m.group(1)]
         elif out and "**Hotová věc:**" in p.lines[i]:
             cur["vec"] = p.lines[i].partition("**Hotová věc:**")[2].partition("·")[2].strip(" .")
-    o = out.get(want) or out.get("A") or {"letter": "A", "obor": "", "name": "", "vec": ""}
+    lead = hlavni_pismeno(p.lines, {L: [x["name"]] for L, x in out.items()})
+    o = out.get(want) or out.get(lead) or out.get("A") or dict(letter="A", obor="", name="", vec="")
     ceny = next((v for _, _, lab, v in p.rows(p.part("Moje ceny")) if re.match(r"%s, .*ceny$" % o["letter"], lab)), "")
     return dict(o, cena=cena(ceny.partition(", za 1. rok")[0]))
 
 
 def _druh(p, c):
-    """The plan's own „Druh výdělku“; only its middle word follows the price when the two do not fit."""
+    """The plan's „Druh výdělku“; only its middle word follows the price when the two disagree."""
     _, v = p.row(p.part("Jak budu vydělávat"), "Druh výdělku")
     parts = [x.strip().rstrip(".") for x in (v or "").split("·")]
     if len(parts) != 3 or not c:
@@ -111,8 +112,8 @@ def _cisla(p, o, vstupy, src):
 
 
 def realny(cil, h, trh):
-    """The „not at the start“ sentence when the goal needs more per hour (4 × weekly hours a month) than the
-    buyer market's top „Hodina práce“; None when it fits or nothing compares."""
+    """The „not at the start“ sentence when the goal per hour (4 × weekly hours a month) tops the buyer market's
+    „Hodina práce“; None when it fits or nothing compares."""
     pasmo = ceny_trhu.hodina(trh)
     if not (cil and h and pasmo and cil["mena"] == ceny_trhu.TRHY[trh][1]):
         return None
@@ -158,7 +159,7 @@ def _hlavni_veta(p, name, label, main):
 
 
 def prehled(veta, src, p, krok=None):
-    """Chunk `prehled`: the model's sentence, the first step and each saved part's own „Hlavní věta“."""
+    """Chunk `prehled`: the model's sentence, the first step and each saved part's „Hlavní věta“."""
     main = p.main_letter() or "A"
     krok = _first_step(p)[1] or krok or next((m.group(1) for m in (re.search(
         r"Můj 1\. krok: (.+?)(?: Upraveno .*)?$", x) for x in p.lines if x.startswith("**Stav:**")) if m), "")
@@ -172,7 +173,7 @@ def prehled(veta, src, p, krok=None):
 
 
 def rozdel(rs, lines, dnes=None):
-    """[(chunk id, R lines)] of the 3 last chunks from the short text; `lines` = the plan without them."""
+    """[(chunk id, R lines)] of the 3 last chunks from the short text; `lines`: the plan without them."""
     p, rows = _Plan(lines), {}
     for r in rs:
         m = VNOR.match(r.line)
@@ -195,9 +196,8 @@ def rozdel(rs, lines, dnes=None):
 
 
 def znovu(lines, casti):
-    """rozdel() again from the saved chunks `casti` = {id: lines}, inputs and tasks kept (`lines` = the plan
-    without them): a later change of goal, hours, offer or price reaches every number. A longer, hand
-    written „Prvních 30 dní“ is left out and stays."""
+    """rozdel() again from the saved chunks `casti` = {id: lines} (`lines` = the plan without them), inputs and tasks
+    kept: a new goal, hours, offer or price reaches every number; a hand-written „Prvních 30 dní“ stays."""
     start, cisla = casti[START], casti["cisla"]
     main = next((m.group(1) for m in (re.search(r"Hlavní obor: ([A-Z])\b", x) for x in start) if m), "A")
     rows = {m.group(1): m.group(2) for m in map(VNOR.match, cisla) if m}

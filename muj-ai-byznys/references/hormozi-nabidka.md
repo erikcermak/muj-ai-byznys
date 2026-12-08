@@ -4,7 +4,7 @@ U každého rozhodnutí řekni 1 větou proč. Postup a kontroly jsou v `lekce-K
 
 **3 🏆 nabídky** prodávají placenou věc hlavního způsobu („Jak budu vydělávat“), každá jen pro svou skupinu, protože stránka i obrázky ji ukazují jako jeho produkt. Název říká výsledek své skupiny, ne formát, a žádné 2 názvy nezačínají stejnými 3 slovy. Garance jmenuje výsledek své skupiny.
 
-**Cena 🏆 nabídky** se řídí úrovní z `katalog-zpusobu.md`, bod 7, stejně jako karta hlavního způsobu: pokročilý dostane řádek pro větší kupce nebo agenturu a z rozmezí horní polovinu, nikdy spodní hranici ani cenu za kus nebo hodinu, protože nabídka prodává jeho hlavní práci. Strop zůstává třetina ztráty za rok, ztrátu kvůli ceně nezvětšuj.
+**Cena 🏆 nabídky** se řídí úrovní z `katalog-zpusobu.md`, bod 7, stejně jako karta hlavního způsobu: pokročilý dostane řádek studia nebo agentury a z rozmezí horní polovinu, nikdy spodní hranici ani cenu za kus nebo hodinu, protože nabídka prodává jeho hlavní práci. Strop zůstává třetina ztráty za rok, ztrátu kvůli ceně nezvětšuj.
 
 ## 1. Která garance
 

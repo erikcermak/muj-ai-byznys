@@ -17,6 +17,12 @@ KUS = {"za měsíc": ("klienta", "klienty", "klientů"), "za kus": ("prodej", "p
        "za zakázku": ("zakázku", "zakázky", "zakázek"), "za 1 000 zhlédnutí": ("zhlédnutí",) * 3}
 
 
+AGENTURA = ("Agentura ti platí míň, než bere od svého klienta: cena %s je cena koncového klienta. Dej řádek tabulky "
+            "nebo stránku od jednotlivce nebo firmy, jinak odhad z toho, o co agentura přichází.")
+KDO_PLATI = ("Cena „%s“ je od agentury. Přidej na kartu řádek „- **Druh výdělku:** <kdo platí> · <za co> · <kudy>“. "
+             "Kdo platí: agentura, když ti platí agentura, nebo firmy, když prodáváš firmám bez agentury.")
+
+
 def _za(c):
     return "za měsíc" if c["mesicne"] else "za kus" if c["kus"] else "za zakázku"
 
@@ -61,7 +67,7 @@ def _srovnani(ceny, mena):
     x, cizi = _castka(m.group(0))
     zeme = next((z for z, rx in ZEME if re.search(rx, ceny)), MENA_ZEME.get(cizi))
     za, _ = rychly_cena.obdobi(text[m.end():])
-    slovo = {"za měsíc": "měsíčně", "za kus": "za kus", "za zakázku": "jednorázově"}.get(za)
+    slovo = za in ("za měsíc", "za kus", "za zakázku") and rychly_cena.rytmus(za != "za měsíc", za == "za měsíc", kus=za == "za kus")
     if not slovo:
         return None
     return "%s: %s %s %s" % (V[zeme][:1].upper() + V[zeme][1:] if zeme else "V zahraničí", _f(x), cizi, slovo)
@@ -80,12 +86,18 @@ def cena_zpusobu(rows, ceny, k, nazev=None, hlavni=False):
     tabulka (service, links, date) | None, srovnani (foreign anchor, display only), vady: [oprava], varovani}.
     Order: the offer that sells the way (the plan's lead offer `rec` for the main way, an offer of the same name for
     another) › the CENA_KUPCE row in the buyer's market (table, opened page with evidence, or a capped „odhad“) ›
-    an older plan's linked anchor in the goal currency › None: no number. k = kontext(p)."""
+    an older plan's linked anchor in the goal currency › None: no number. A row sold by an agency is an end-client
+    price: an agency payer never takes it, a card without „Druh výdělku“ is asked who pays. k = kontext(p)."""
     cil, trh = k["cil"], k["trh"]
     druh = _druh((rows.get("Druh výdělku") or (0, None))[1])
     o = k["rec"] if hlavni else next((x for x in k["nabidky"] if nazev and x["name"] and _klic(x["name"]) == _klic(nazev)), None)
     v = rows.get(CENA_KUPCE, (0, None))[1]
     c, vady = _radek(v, k, druh and druh["kudy"]) if v else (None, [])
+    bez = "Druh výdělku" not in rows
+    if c and c["prodejce"] == "agentura" and (bez or druh and druh["plati"] == "agentura"):
+        vady.append(KDO_PLATI % c["text"] if bez else
+                    AGENTURA % ("z tabulky" if c.get("tabulka") else "od agentury"))
+        c = None
     if o:
         out = _vysledek("nabidka", dict(o["cena"], jednou_do=o["cena"]["jednou"], mesicne_do=o["cena"]["mesicne"]), cil,
                         trh=trh)

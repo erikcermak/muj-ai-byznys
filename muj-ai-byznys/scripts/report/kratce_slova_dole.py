@@ -6,6 +6,7 @@ slova(k) -> the table of the plan's language. Same keys in both; nothing here co
 SLOVA = {
     "cs": {
         "nab_h": "Kolik ti klient zaplatí 🧾",
+        "nab_hn": "Kolik ti klient zaplatí za možnost %d 🧾", "ostatni": "Ostatní možnosti mají vlastní cenu na své kartě výš.",
         "nab_p": "Ke každému oboru máš 1 nabídku, které se těžko říká ne, a u ní vidíš, kolik ti za ni klient zaplatí.",
         "nab_p1": "Máš 1 nabídku, které se těžko říká ne, a u ní vidíš, kolik ti za ni klient zaplatí.",
         "dostane": "Co klient dostane", "hodnota": "hodnota", "celkem": "Hodnota pro klienta",
@@ -40,6 +41,7 @@ SLOVA = {
     },
     "sk": {
         "nab_h": "Koľko ti klient zaplatí 🧾",
+        "nab_hn": "Koľko ti klient zaplatí za možnosť %d 🧾", "ostatni": "Ostatné možnosti majú vlastnú cenu na svojej karte vyššie.",
         "nab_p": "Ku každému odboru máš 1 ponuku, ktorej sa ťažko hovorí nie, a pri nej vidíš, koľko ti za ňu klient zaplatí.",
         "nab_p1": "Máš 1 ponuku, ktorej sa ťažko hovorí nie, a pri nej vidíš, koľko ti za ňu klient zaplatí.",
         "dostane": "Čo klient dostane", "hodnota": "hodnota", "celkem": "Hodnota pre klienta",

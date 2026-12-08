@@ -48,7 +48,7 @@ V přemýšlení sepiš každou odpověď z rozhovoru jeho slovy a ke každé ch
 ### Jak budu vydělávat
 - **Konkrétně:** <1 věta v 1. osobě: co komu udělám>
 ```
-- Číslo 1 má navíc řádky **Čím to uděláš nejsnáz:** `Claude: <co v něm uděláš>`, **Druh výdělku:** `<firmy | lidé | platforma> · <služba měsíčně | zakázka 1× | produkt 1× | členství měsíčně> · <známí | můj obsah | tržiště | veřejné poptávky>` a **Barva produktu:** `#RRGGBB` podle produktu a kupců, ne tyrkysová ani modrá stránky (jediný kód barvy v plánu).
+- Číslo 1 má navíc řádky **Čím to uděláš nejsnáz:** `Claude: <co v něm uděláš>`, **Druh výdělku:** `<firmy | lidé | platforma | agentura> · <služba měsíčně|zakázka 1×|produkt 1×|členství měsíčně> · <známí|můj obsah|tržiště|veřejné poptávky>` a **Barva produktu:** `#RRGGBB` podle produktu a kupců, ne tyrkysová ani modrá stránky (jediný kód barvy v plánu).
 - Důvod v Body má nejvýš 6 slov, bez částky a názvu jiného AI nástroje než Claude. Učení a výhoda: <co už umíš>, <koho znáš>, nikdy body ani cíl. Body piš česky, i ve slovenském plánu, „První peníze“ a „Druh výdělku“ taky.
 - „Oslovení“ zní jako živá řeč v 1. osobě, bez „Pro vás to znamená“. Každá karta začne jinou otázkou.
 - „Za kolik to prodávají jiní“ srovná cenu za stejnou věc a platbu: u 1 až 3 ze stránky z části 4, u 4 až 10 `odhad, protože <důvod>` bez odkazu.

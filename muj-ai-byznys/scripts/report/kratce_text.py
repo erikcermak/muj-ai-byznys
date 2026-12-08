@@ -12,6 +12,7 @@ from .verze import kontrola
 
 kontrola()
 from rychly_osloveni import RADOST, VAM, ZNAMENA  # noqa: E402  1 rule: the save check and the page read a card the same way
+from rychly_cena import SLOVA as DVERE  # noqa: E402  the price door's period words, cs + sk
 
 MESIC = ("led(?:en|na|nu)|únor[au]?|březen|březn[au]|duben|dubn[au]|květen|květn[au]|červenec|července?|červenci|červen|červn[au]|"
          "srpen|srpn[au]|září|říjen|říjn[au]|listopadu?|prosinec|prosinc[ei]|január[ai]?|február[ai]?|marec|marc[ai]|apríl[ai]?|"
@@ -135,9 +136,10 @@ SLOVA = {
            "kolik_klientu": "Koľko klientov budeš mať?", "kolik_kusu": "Koľko %s mesačne predáš?", "kusy": "%d %s mesačne:",
            "obr": "Ako môže vyzerať: %s", "cta": "Ďalšie informácie", "odhad": "odhad",
            "bez_ceny": "miestnu cenu plán zatiaľ nemá", "srovnani": "%s, len pre porovnanie", "kdo_bez": "Cena"}}
-# The calculator's and the code's Czech phrases -> Slovak, the longer first.
-_SK = (("do 1 měsíce", "do 1 mesiaca"), ("za 1 až 3 měsíce", "o 1 až 3 mesiace"), ("za 3 až 6 měsíců", "o 3 až 6 mesiacov"),
-       ("za víc než 6 měsíců", "o viac ako 6 mesiacov"), ("měsíčně", "mesačne"), ("měsíci", "mesiaci"), ("klientů", "klientov"),
+# The calculator's and the code's Czech phrases -> Slovak, the longer first; the period words are the door's.
+_SK = tuple(sorted({(c, DVERE["sk"][k]) for k, c in DVERE["cs"].items() if c != DVERE["sk"][k]}, key=lambda x: (-len(x[0]), x))) + (
+       ("do 1 měsíce", "do 1 mesiaca"), ("za 1 až 3 měsíce", "o 1 až 3 mesiace"), ("za 3 až 6 měsíců", "o 3 až 6 mesiacov"),
+       ("za víc než 6 měsíců", "o viac ako 6 mesiacov"), ("měsíci", "mesiaci"), ("klientů", "klientov"),
        ("klienty", "klientov"), ("zakázek", "zákaziek"), ("zakázky", "zákazky"), ("zakázku", "zákazku"), ("prodejů", "predajov"),
        ("prodeje", "predaje"), ("prodej", "predaj"), ("členů", "členov"), ("členy", "členov"), ("kusů", "kusov"))
 _VE = re.compile(r"\bve (?=\d)")

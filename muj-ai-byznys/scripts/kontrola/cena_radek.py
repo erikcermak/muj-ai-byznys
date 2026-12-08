@@ -1,7 +1,8 @@
 """The CENA_KUPCE row of 1 way card: its price in the buyer's market, or the oprava that refuses it.
 
 _radek(v, k, kudy) -> (price | None, [oprava]): a table service, an opened page saved as evidence, or an „odhad“ under
-strop_odhadu (⅓ of the buyer's loss). A foreign price only for a „tržiště“ way outside the table markets, converted.
+strop_odhadu (⅓ of the buyer's loss), its seller in „prodejce“ (a PRODEJCE word | None). A foreign price only for a
+„tržiště“ way outside the table markets, converted.
 doklad(text, url, trh, dukazy) -> the evidence row behind a page price, or None (its „videno“ dates the saved row).
 s_datem(v, k, kudy, dukazy) -> `v` with „, viděno M/RRRR“ of that row when it is an accepted page price (R12 needs a
 year), else `v`; a dated row stays as it is.
@@ -27,6 +28,12 @@ VZOR_K = ("„- **%s:** <služba z `ceny-v-cesku.md` nebo `ceny-na-slovensku.md`
 _PREVOD = re.compile(r"\((?:asi|zhruba) ([^()]*)\)")
 _VIDENO = re.compile(r",? viděno [\d./ -]+$")  # the date the save step appends to a page row
 _TABULKA = re.compile(r"^tabulka „(?P<s>[^“]+)“ (?P<u>https?://\S+?(?: https?://\S+?)*),? viděno (?P<d>[\d. ]+)$")
+
+
+def _prodava(r):
+    """The seller of table row `r`: its service name's „…, <prodejce>“ tail, else None."""
+    tail = r["sluzba"].rpartition(", ")[2]
+    return tail if tail in PRODEJCE else None
 
 
 def _cizi(text, mena):
@@ -78,7 +85,7 @@ def _radek(v, k, kudy):
     kde = V.get(trh, trh)
     if len(kusy) == 2 and kusy[1] == trh and ceny_trhu.najdi(kusy[0], trh):  # the short table form, code fills it in
         r = ceny_trhu.najdi(kusy[0], trh)
-        return dict(r["cena"], tabulka=r), []
+        return dict(r["cena"], tabulka=r, prodejce=_prodava(r)), []
     if len(kusy) < 3:
         return None, ["Řádek „%s“ piš přesně %s." % (CENA_KUPCE, VZOR_K)]
     text, zeme, zdroj = kusy[0], kusy[1], " · ".join(kusy[2:])
@@ -110,7 +117,7 @@ def _radek(v, k, kudy):
         if not r or r["text"] != rychly_cena.rozmezi(text)["text"] or not set(t["u"].split()) <= set(r["odkazy"]):
             return None, ["Službu „%s“ s touto cenou a odkazem tabulka `%s` nemá: napiš jen „<služba> · %s“, cenu doplní "
                           "skript." % (t["s"], ceny_trhu.TABULKY.get(trh, ""), trh)]
-        return dict(c, tabulka=r), []
+        return dict(c, tabulka=r, prodejce=_prodava(r)), []
     if zdroj.casefold().startswith("odhad"):
         ztrata = rychly_cena.ztrata(" ".join(_PREVOD.sub("", zdroj).split()))
         if not ztrata or ztrata[1] != c["mena"]:
@@ -119,7 +126,7 @@ def _radek(v, k, kudy):
         if strop_odhadu(c, ztrata[0]):
             return None, ["Odhad „%s“ je víc než ⅓ toho, o co kupec přichází (%s %s za rok): sniž ho, cena za kus nejvýš ⅓ "
                           "měsíční ztráty." % (c["text"], _f(ztrata[0]), ztrata[1])]
-        return dict(c, odhad=True), vady
+        return dict(c, odhad=True, prodejce=None), vady
     m = re.match(r"^(\S+) (https?://\S+)", _VIDENO.sub("", zdroj))
     if not m or m.group(1) not in PRODEJCE:
         return None, ["Za trh piš, kdo prodává (1 z %s), hned za tím odkaz otevřené stránky, nebo „odhad, protože …“."
@@ -127,7 +134,7 @@ def _radek(v, k, kudy):
     if k["dukazy"] is not None and not doklad(text, m.group(2), zeme, k["dukazy"]):
         return None, ["Částka „%s“ není ve větě uložené přes `stranka.py --najdi --trh %s` z %s: ulož ji, nebo dej službu z "
                       "tabulky." % (text, ceny_trhu.TRHY[zeme][0], m.group(2))]
-    return c, vady
+    return dict(c, prodejce=m.group(1)), vady
 
 
 

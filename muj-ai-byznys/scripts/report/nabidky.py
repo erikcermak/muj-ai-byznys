@@ -15,7 +15,6 @@ PRICE_ROWS = (("Tvoje cena", "^Tvoje cena$"), ("Místo slevy", "^Místo slevy$")
               ("Věta na …", "^Věta na "))
 # The client's view, never struck (audit #8).
 VALUE = "Hodnota, kterou ukážeš klientovi"
-QUOTED = re.compile(r"„([^“]+)“")
 # rozhrani §4: grid label -> P21 table row (⭐ column) or P20 row of the letter's offer block.
 LABELS = (("Komu", "table", "Pro koho"), ("Slib", "p20", "Nabídka"), ("Bonus", "bonus", "Bonus zdarma"),
           ("Garance", "guarantee", ("Když to nevyjde", "Podmínka")), ("Omezení", "p21", "Omezení"),
@@ -29,6 +28,7 @@ PRICE_LABELS = ("Cena za kus", "Nastavení jednorázově")
 MONTHLY = "Měsíčně"
 kontrola()
 from rychly_cena import SLOVA  # noqa: E402  the price door: the page says „Měsíčně za údržbu“, the plan „Měsíčně“
+from cena_cteni import hlavni_pismeno  # noqa: E402  the 1 lead-offer reader of the door and the page
 
 
 def offers_of(plan):
@@ -72,10 +72,9 @@ class Nabidky:
         row = r.row("Hlavní obor, nabídka a cesta") if r else None
         if row is None:
             raise Chyba("V plánu chybí řádek „Hlavní obor, nabídka a cesta“ v části „Prvních 30 dní“.")
-        for q in QUOTED.findall(row.text):
-            hit = next((o["letter"] for o in self.offers if q in o["names"]), None)
-            if hit:
-                return hit
+        hit = hlavni_pismeno([self.p.lines[row.line - 1]], {o["letter"]: o["names"] for o in self.offers})
+        if hit:
+            return hit
         raise Chyba("Řádek „Hlavní obor, nabídka a cesta“ nemá v „…“ název žádné nabídky z části „Moje nabídky“.")
 
     def p21(self, L):

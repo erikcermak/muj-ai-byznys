@@ -10,7 +10,7 @@ Co se prodává teď, doloží blok V1 ve `vyzkum.md`.
 4. „Potom“ = co stejný klient koupí dál. Bez něj to napiš jako nevýhodu: každý měsíc bude potřeba nový klient.
 5. „Ukázka hotové věci“ je `<druh> · <věc>`, podle něj se kreslí obrázky i stránka. Druh = co kupec vidí hned: video, reklama, posts, kurz, komunita, ebook, tabulka, planovac, tisk, email, chat, hlas, agent, web, report, balicek, mapy, schuzky nebo obraz.
 6. „Jak ti zaplatí“ má každá z 10 karet: 1 věta `<co prodáš> · <kde to lidi uvidí> · <jak to koupí>`, ať je vidět cesta k penězům.
-7. **Úroveň určuje způsoby i cenu, ne to, jak vysvětluješ.** Pokročilý má techniku 4 až 5 (`otazky.md`), nebo už prodává práci z katalogu, sám nebo ve své firmě (otázky 2, 7 a 9). Jemu dej hlavně dražší práci (zakázky na míru, agenty, měsíční správu) a z ceníku řádek pro větší kupce nebo agenturu. Levnou cenu za kus nebo hodinu mu dej nejvýš u 2 karet. Málo hodin = méně klientů za vyšší cenu, ne levnější práce. Začátečníkovi nech rychlé způsoby.
+7. **Úroveň určuje způsoby i cenu, ne to, jak vysvětluješ.** Pokročilý má techniku 4 až 5 (`otazky.md`), nebo už prodává práci z katalogu, sám nebo ve své firmě (otázky 2, 7 a 9). Jemu dej hlavně dražší práci (zakázky na míru, agenty, měsíční správu) a z ceníku řádek studia nebo agentury. Levnou cenu za kus nebo hodinu mu dej nejvýš u 2 karet. Málo hodin = méně klientů za vyšší cenu, ne levnější práce. Začátečníkovi nech rychlé způsoby.
 8. **Známí na každé kartě.** Důvod v „První peníze“ vysvětlí dobu přes 1. klienta: kdo z lidí, které člověk sám jmenoval (otázky 5 a 7), tady pomůže a jak. Když nikdo, napiš, odkud 1. klient přijde: tržiště, veřejné poptávky nebo jeho obsah.
 
 ## Weby, aplikace a data pro firmy

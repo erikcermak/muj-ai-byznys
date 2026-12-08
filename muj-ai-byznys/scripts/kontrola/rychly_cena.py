@@ -5,7 +5,7 @@ cena(text) -> {text, jednou, mesicne, kus, rok, mena} of a whole „Cena“ row 
 (Fraction) | None. obdobi(after) -> the „Příklad“ period of the words right after an amount | None. ztrata(text) ->
 (yearly loss, currency) of the „Kolik … problém stojí“ row | None. blizko(jednou, mesicne) -> True for a setup near the
 monthly amount, which no offer may have. The prose rewrite of a price: cena_prepis.py.
-karta(parts) -> casti() in card order. rozmezi(text) -> a way's or a price table's price (cena() shapes; each amount
+karta(parts) -> casti() in card order. rytmus(...) -> casti()'s period words alone. rozmezi(text) -> a way's or a price table's price (cena() shapes; each amount
 may be „A až B“, „A–B“, „A Kč až B Kč“ or „od A“; a one-off also „za zakázku“; a piece „za kus“ or a JEDNOTKY unit like
 „za fotku“) | None: low ends in jednou/mesicne, high ends in *_do, `jednotka` the piece's unit, `otevrena` an open top.
 tvar(c) -> the shape rules 1 price breaks (blizko, stavba), the same for offers and ways.
@@ -136,6 +136,12 @@ def karta(parts):
 def popis(jednou, mesicne, mena, lang="cs", kus=False, jednotka=None):
     """The price as 1 line: „2 990 € jednorázově za nastavení a 390 € měsíčně za údržbu“."""
     return (" %s " % SLOVA[lang]["a"]).join("%s %s" % c for c in casti(jednou, mesicne, mena, lang, kus, jednotka))
+
+
+def rytmus(jednou, mesicne, lang="cs", kus=False, jednotka=None):
+    """How often 1 price is paid, its casti() labels without amounts: „jednorázově“, „měsíčně“, „za kus“ or
+    „jednorázově za nastavení a měsíčně za údržbu“; "" without a price."""
+    return (" %s " % SLOVA[lang]["a"]).join(x for _, x in casti(jednou, mesicne, "", lang, kus, jednotka))
 
 
 def vada(text):

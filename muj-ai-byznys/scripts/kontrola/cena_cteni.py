@@ -2,7 +2,7 @@
 
 The card grammar (CENY anchor rows, the „Příklad“ sentence PRIKLAD/PRVNI with G5 and its writer prvni_veta,
 „Druh výdělku“ _druh), the goal (_cil), the buyer's market (trh_kupce), the plan's 💰 offers (nabidky, the lead one
-_rec) and kontext(p, dukazy), the dict every cena_zpusobu.cena_zpusobu call of 1 plan shares. Never imports zpusoby or the door.
+hlavni_pismeno) and kontext(p, dukazy), the dict every cena_zpusobu.cena_zpusobu call of 1 plan shares. Never imports zpusoby or the door.
 """
 import math
 import re
@@ -95,6 +95,11 @@ def castka_vety(v):
 
 def nabidky(p):
     """[{letter, name, cena (rychly_cena.cena), ztrata (yearly, currency) | None}] of the plan's 💰 blocks, in order."""
+    return [o for o in _bloky(p) if o["cena"]]
+
+
+def _bloky(p):
+    """Every 💰 block, a price it does not say readably too (cena None)."""
     out, cur = [], None
     for x in p.lines:
         h = nadpis(x)
@@ -103,7 +108,7 @@ def nabidky(p):
             cur = {"letter": m.group(1), "name": m.group(2), "cena": None, "ztrata": None, "listek": {}} if m else None
             out += [cur] if cur else []
         elif cur is not None:
-            t = re.match(r"^(?:💰 )?\*\*(?:💰 )?Tvoje cena:\*\*[ \t]*(.+?)\.?(?:[ \t]+Kupující dostane .*)?$", x)
+            t = re.match(r"^(?:- )?(?:💰 )?\*\*(?:💰 )?Tvoje cena:\*\*[ \t]*(.+?)\.?(?:[ \t]+Kupující dostane .*)?$", x)
             if t and not cur["cena"]:  # the whole value, else its 1st sentence after the column name („Doporučený, …“)
                 cur["cena"] = rychly_cena.cena(t.group(1)) or rychly_cena.cena(
                     re.sub(r"^[^\d,]+, ", "", t.group(1).split(". ")[0]).rstrip("."))
@@ -116,15 +121,26 @@ def nabidky(p):
         n, m = map(o.pop("listek").get, "NM")
         o["cena"] = o["cena"] or rychly_cena.cena(" a ".join(
             ["%s %s" % (n, "nastavení" if m else "jednorázově")] * bool(n) + ["%s měsíčně" % m] * bool(m)))
-    return [o for o in out if o["cena"]]
+    return out
 
 
 
-def _rec(p, offers):
-    """The offer the plan leads with: named in „Hlavní obor, nabídka a cesta“ (as the page's hero), else the 1st."""
-    row = next((x for x in p.lines if "**Hlavní obor, nabídka a cesta:**" in x), "")
-    names = re.findall(r"„([^“]+)“", row)
-    return next((o for q in names for o in offers if o["name"] and q == o["name"]), offers[0] if offers else None)
+def hlavni_pismeno(lines, nazvy):
+    """The letter of the offer the plan leads with, the 1 reader of the door, the page model and Rychlý's last step:
+    the 1st „…“ of the „Hlavní obor, nabídka a cesta“ row that is a name in `nazvy` ({key: its names}, by _klic), else None."""
+    row = next((x for x in lines if re.search(r"\*\*\W*Hlavní obor, nabídka a cesta:\*\*", x)), "")  # an icon may lead
+    return next((L for q in re.findall(r"„([^“]+)“", row) for L, names in nazvy.items()
+                 if _klic(q) in {_klic(x) for x in names if x}), None)
+
+
+def _rec(p, bloky):
+    """The lead offer: the priced 💰 block the row names (a same name: the later), else the last priced one of its
+    letter; the 1st priced only when the row names no 💰 block."""
+    offers = [o for o in bloky if o["cena"]]
+    i = hlavni_pismeno(p.lines, {i: [bloky[i]["name"]] for i in reversed(range(len(bloky)))})
+    if i is None:
+        return offers[0] if offers else None
+    return bloky[i] if bloky[i]["cena"] else next((o for o in reversed(offers) if o["letter"] == bloky[i]["letter"]), None)
 
 
 
@@ -143,8 +159,9 @@ def trh_kupce(p, cil):
 def kontext(p, dukazy=None):
     """What every way price of 1 plan shares: {cil, trh, nabidky, rec, dukazy, nova}. `dukazy` = evidence rows (None:
     the page, which has none: a typed price is then trusted as saved); `nova` = the plan carries TRH_KUPCE."""
-    offers, cil = nabidky(p), _cil(p)
-    return {"cil": cil, "trh": trh_kupce(p, cil), "nabidky": offers, "rec": _rec(p, offers), "dukazy": dukazy,
+    bloky, cil = _bloky(p), _cil(p)
+    offers = [o for o in bloky if o["cena"]]
+    return {"cil": cil, "trh": trh_kupce(p, cil), "nabidky": offers, "rec": _rec(p, bloky), "dukazy": dukazy,
             "nova": any(re.match(r"^- \*\*%s:\*\*" % TRH_KUPCE, x) for x in p.lines)}
 
 

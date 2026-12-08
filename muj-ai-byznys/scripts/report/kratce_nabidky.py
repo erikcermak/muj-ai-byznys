@@ -1,8 +1,8 @@
-"""Offers of the short page, „Kolik ti klient zaplatí“: html(k, pics, t) -> section#nabidky or "".
+"""Offers of the short page, „Kolik ti klient zaplatí za možnost N“: html(k, pics, t) -> section#nabidky or "".
 
 1 card per obor; only the recommended one has the gold frame. A missing field drops its line. The lead names the way the
-offers sell in 1 sentence with 1 link (and the free → paid ladder when its customers come from its own content). The
-card's picture is its product only (kratce.sloty); ads never sit here. The price says setup apart from upkeep
+offers sell in 1 sentence with 1 link (and the free → paid ladder when its customers come from its own content); a 2nd
+says the other ways have their own prices when one of their cards shows its number (kratce_pozn.ma_cislo). The card's picture is its product only (kratce.sloty); ads never sit here. The price says setup apart from upkeep
 (cenik.casti) in the way card's order. The guarantee's name and the limit stand under the price; the full guarantee rules stay in the fold,
 without the name. Nothing on a card is said twice (owner 2026-12-04).
 """
@@ -11,6 +11,7 @@ import re
 import obrazky_druh
 from .html import esc, inl
 from .kratce_ikony import CHEV, skool
+from .kratce_pozn import ma_cislo
 from .kratce_slova_dole import slova
 from .verze import kontrola
 
@@ -42,7 +43,8 @@ def _obrazek(o, pics, w):
 
 
 def uvod(k, t, w, one):
-    """The lead: which way the offers sell, 1 link to its card; the plain sentence without a chosen way."""
+    """The lead: which way the offers sell, 1 link to its card, and that the other ways have own prices when one shows
+    its number; None without a chosen way."""
     z = k.get("zpusoby") or {}
     r = next((x for x in z.get("radky") or [] if x["n"] == z.get("hlavni")), None)
     if not r:
@@ -51,9 +53,11 @@ def uvod(k, t, w, one):
     lad = ""
     if d.get("kudy") == "můj obsah" and r.get("kind") and d.get("plati") != "platforma":  # a platform payer is named by the plan only
         za = w["za_ty1" if one else "za_ty"]
-        lad = w["zdarma"] % (obrazky_druh.label(r["kind"], t["jazyk"]), za.get(d.get("plati") or "lidé", za["lidé"]))
+        plati = {"agentura": "firmy"}.get(d.get("plati"), d.get("plati"))  # an agency is a firm that pays
+        lad = w["zdarma"] % (obrazky_druh.label(r["kind"], t["jazyk"]), za.get(plati or "lidé", za["lidé"]))
     link = '<a href="#moznost-%d">%s „%s“</a>' % (r["n"], esc(w["moznost"] % r["n"]), inl(r["nazev"]))
-    return (w["prodava1" if one else "prodava"] % link) + (": " + esc(lad) if lad else "") + "."
+    dalsi = " " + esc(w["ostatni"]) if any(ma_cislo(x) for x in z["radky"] if x is not r) else ""
+    return (w["prodava1" if one else "prodava"] % link) + (": " + esc(lad) if lad else "") + "." + dalsi
 
 
 def _podminky(o, w):
@@ -129,7 +133,9 @@ def html(k, pics, t):
     if not obory:
         return ""
     w, one = slova(k), len(obory) == 1
+    lead = uvod(k, t, w, one)
+    h = w["nab_hn"] % k["zpusoby"]["hlavni"] if lead else w["nab_h"]  # the offers sell the main way: the heading names it
     return ('%s<div class="o3w o3-%d">%s</div><div class="ln"><p>%s</p>%s</div></div></section>'
-            % (hlava("nabidky", w["nab_h"], w["nab_p1" if one else "nab_p"], uvod(k, t, w, one)), min(len(obory), 3),
+            % (hlava("nabidky", h, w["nab_p1" if one else "nab_p"], lead), min(len(obory), 3),
                "".join(_karta(o, k, pics, t, w) for o in obory), esc(w["nab_dal1" if one else "nab_dal"]),
                skool(t["cta_nabidka"])))

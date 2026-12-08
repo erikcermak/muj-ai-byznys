@@ -122,7 +122,7 @@ V části bude:
 • Co budu prodávat: službu, vlastní produkt, nebo cizí produkt za provizi
 • Proč: jen moje slova z části „Můj start“, nikdy věty z tohoto zadání
 • Jak mi budou platit: na 1 řádku 1 až 3 části, nejdřív ta s cenou, u každé kdo platí, za co a jak často, bez částky, část placená jen podílem s „navíc, do cíle nepočítám“
-• Druh výdělku: 3 údaje oddělené „ · “ pro část, která nese cíl: kdo platí (firmy, lidé, nebo platforma), za co (služba měsíčně, zakázka 1×, produkt 1×, členství měsíčně, provize za prodej, nebo sazba platformy za kus) a kudy kupující přijdou (známí, můj obsah, tržiště, nebo veřejné poptávky), třeba „lidé · produkt 1× · můj obsah“
+• Druh výdělku: 3 údaje oddělené „ · “ pro část, která nese cíl: kdo platí (firmy, lidé, platforma, nebo agentura, která mou práci prodává dál), za co (služba měsíčně, zakázka 1×, produkt 1×, členství měsíčně, provize za prodej, nebo sazba platformy za kus) a kudy kupující přijdou (známí, můj obsah, tržiště, nebo veřejné poptávky), třeba „lidé · produkt 1× · můj obsah“
 • Za kolik to prodávají jiní: cena, sazba nebo odhad, název nabídky, celý odkaz jako text a rok
 • Hodiny týdně: jen číslo z části „Můj start“, a když tam není, řádek vynech beze slova
 • Na později: 2 další způsoby
