@@ -1,8 +1,8 @@
 # Když už „Moje nabídky“ existují
 
-Nové nabídky dělá krok `K01-P20` podle `lekce-K01-P20.md`. Tenhle soubor platí jen pro nabídky z vloženého dokumentu a pro změny po plánu.
+Nové nabídky dělá krok `K01-P20` podle `lekce-K01-P20.md`. Tenhle soubor platí jen pro změny po plánu a pro kontrolu nabídek z vloženého dokumentu, které se v kroku `K01-P20` stanou 🏆 (`zpusoby-obory.md`, „Vložený dokument“).
 
-**Kontrola vložených nabídek** (`SKILL.md`). Název, způsob i výběr nech. Ke každé hodnocení 4 částí a kroky lekce `lekce-K01-P20.md`. Řádek oprav, jen když poruší krok lekce, a pošli jen opravené. Co dokument neukládá (nástroje, hodiny, 2. bonus), doplň v chatu. Peníze zpět nebo platba jen za výsledek v dokumentu zůstane, navrhni k ní náhradu z tabulky 1 v `hormozi-nabidka.md`. Hledej, jen když to oprava chce.
+**Kontrola vložených nabídek** (`SKILL.md`). Název, způsob, garanci i výběr nech. Ke každé hodnocení 4 částí a kroky lekce `lekce-K01-P20.md`. Řádek oprav, jen když poruší krok lekce. Co dokument neukládá (nástroje, hodiny, 2. bonus), doplň v kroku. Peníze zpět nebo platba jen za výsledek v dokumentu zůstane, navrhni k ní náhradu z tabulky 1 v `hormozi-nabidka.md`. Hledej, jen když to oprava chce.
 
 **„Změň nabídku B“.** Vezmi 🥈 nabídku oboru B, dodělej ji na celou kartu podle `lekce-K01-P20.md` a přepiš jen B. Když 🥈🥉 nejsou, udělej je nejdřív. Řekni, že se mění i ceny B.
 

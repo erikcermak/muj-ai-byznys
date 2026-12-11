@@ -18,7 +18,7 @@ Každý fakt je v plánu 1×: co nese uložená část, nad čarou neopakuj dosl
 - **Co člověk dělat nechce** (volat, natáčet se), v plánu není. Když se prodejní hovor obejít nedá, nabídni 1× nad čarou: „Napiš „nácvik“ a zahraju majitele.“
 - **Řádek Stav** je v plánu 1×, hned pod čarou kroku `prvnich-30-dni`, nad „Prvních 30 dní“, s konečnými hodnotami: hotové všechny části, bez „Další část“, Hlavní obor, Můj 1. krok (první krok plánu podle `SKILL.md` slovo od slova, s dnem a časem) a datum. Co je hotové, poznáš v novém chatu podle nadpisů v dokumentu, protože platí dokument.
 - **Další kroky** (`vzory-plan.md`) přijdou za krokem `dodani`, za uloženou částí, oddělené jen prázdným řádkem.
-- **Když dokument už má hotové části**, začni prvním krokem, jehož uložená část chybí. Hotové části opiš beze změny, jen s opravami z kontroly.
+- **Když dokument už má hotové části**, udělej všechny kroky a drž v nich volby člověka podle `zpusoby-obory.md`, „Vložený dokument“.
 - **Komunitu AI Tvůrci** jmenuj jen ve větách, které ji v souborech mají slovo od slova, a nejvýš 1× v části Co AI udělá s tvou prací. Bez nátlaku, slibu příjmu a spěchu („jen dnes“).
 
 ## Závěrečné věty

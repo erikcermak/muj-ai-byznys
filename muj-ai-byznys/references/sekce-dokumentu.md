@@ -106,7 +106,7 @@ Poslední krok, jen v souboru plánu. Každá hodnota kromě „Plán v 1 větě
 - Vyplněná je, když má povinné řádky: části z lekcí pro všechny 3 obory, části navíc pro hlavní obor; chybějící písmena doplň.
 - Starší tvar uznej: nadpis „A, název oboru: jméno“, jiné pořadí, hvězdy nebo body v hodnocení, bez „Web“, méně problémů. Rozpětí ve „věta na hovor“ nahraď 1 číslem a řekni proč. Bez řádků „Druh výdělku“, „Co udělá AI“, „Co uděláš ty“, „Příklad“, „První peníze“, „Hotová věc“, „Dárek“, „Cena“, „Jak to vyrobím s AI“ a „Čas na 1 hotovou věc“ je část hotová, doplň je, jen když ji předěláváš.
 - Sekce 2×: platí úplnější, při shodě ta níž. Řekni to.
-- **Kontrola vložených částí:** u vložené nabídky ukaž hodnocení 4 částí podle `lekce-K01-P20.md` a 3 nejslabší místa, u oborů jen to, co neprošlo, ceny podle `cena.md`. U opraveného řádku 1 věta proč, co prošlo, opiš beze změny. Když se vložená volba bije s tím, co člověk chce nebo nechce, zeptej se: nechat, nebo změnit, a co doporučuješ.
+- **Kontrola vložených částí:** vložená část je volba člověka, kterou drží každý krok (`zpusoby-obory.md`, „Vložený dokument“). U vložené nabídky ukaž v kroku `K01-P20` hodnocení 4 částí, ceny podle `cena.md`. U opraveného řádku 1 věta proč, ostatní volby nech beze změny. Když se vložená volba bije s tím, co člověk chce nebo nechce, zeptej se: nechat, nebo změnit, a co doporučuješ; po „pokračuj“ rozhodni podle `bez-otazek.md`.
 
 ## „Změň 1 věc“: co předělat
 Celá tabulka je v `zmen-1-vec.md`: přečti ji, než sekci předěláš.
